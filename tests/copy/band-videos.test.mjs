@@ -36,3 +36,9 @@ test('band header picks the phone file on small screens and never preloads', () 
   assert.match(read('app/bands/[slug]/page.js'), /mobileSrc=\{band\.heroVideoMobile\}/)
   assert.doesNotMatch(read('components/band/BandHero.js'), /preload="auto"/)
 })
+
+test('a skipped phone source does not switch the video off', () => {
+  const header = read('components/BandHeaderVideo.js')
+  assert.match(header, /event\.target === event\.currentTarget/)
+  assert.doesNotMatch(header, /<video[^>]*\n(?:[^>]*\n)*?\s*onError=\{\(\) => setFailed\(true\)\}/)
+})

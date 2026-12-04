@@ -44,7 +44,11 @@ export default function BandHeaderVideo({ src, mobileSrc, poster, objectPosition
         aria-hidden="true"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onError={() => setFailed(true)}
+        // A skipped <source> (the phone file on desktop) fires "error" too, and
+        // React bubbles it here. Only the video's own error turns motion off.
+        onError={(event) => {
+          if (event.target === event.currentTarget) setFailed(true)
+        }}
       >
         {mobileSrc && <source src={mobileSrc} type="video/mp4" media={MOBILE_VIDEO_QUERY} />}
         <source src={src} type="video/mp4" onError={() => setFailed(true)} />
