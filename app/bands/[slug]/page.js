@@ -51,6 +51,7 @@ export default async function BandPage({ params }) {
           <BandHeaderVideo
             key={band.slug}
             src={band.heroVideo}
+            mobileSrc={band.heroVideoMobile}
             poster={band.heroPhoto}
             objectPosition={band.heroObjectPosition || 'center'}
           />
