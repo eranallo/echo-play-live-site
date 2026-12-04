@@ -5,6 +5,7 @@ import HomeUpcomingShows, { HomeUpcomingShowsLoading } from '@/components/HomeUp
 import FanReviews from '@/components/FanReviews'
 import LatestRecap from '@/components/LatestRecap'
 import VenuesPlayed from '@/components/VenuesPlayed'
+import CoreValues from '@/components/CoreValues'
 import { Page } from '@/components/SiteParts'
 import { bandsList } from '@/lib/bands'
 import { performances } from '@/lib/public/performances.mjs'
@@ -56,6 +57,8 @@ export default function HomePage() {
           </div>
         </section>
       </div>
+
+      <div className="home-values shell"><CoreValues /></div>
 
       <section className="home-bands shell" aria-labelledby="home-bands-heading">
         <div className="scene-section-bar"><h2 id="home-bands-heading">Our bands</h2><Link href="/bands">Meet the bands →</Link></div>

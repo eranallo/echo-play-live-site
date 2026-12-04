@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Page, Intro, BookingCta } from '@/components/SiteParts'
+import CoreValues from '@/components/CoreValues'
 export default function AboutPage() {
   return (
     <Page section="about">
@@ -50,27 +51,9 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-      <section className="shell section-bottom three-columns">
-        {[
-          [
-            'The music',
-            'We put in the rehearsal time because these songs matter to us. We want to play them well.',
-          ],
-          [
-            'The people',
-            'We appreciate the fans who come out and the venues and crews who make it possible. We’re glad to be part of this scene.',
-          ],
-          [
-            'The work',
-            'From booking through load-out, we work through the details with you. Clear communication makes a difference.',
-          ],
-        ].map(([title, copy]) => (
-          <article className="content-panel" key={title}>
-            <h2>{title}</h2>
-            <p>{copy}</p>
-          </article>
-        ))}
-      </section>
+      <div className="shell section-bottom">
+        <CoreValues id="about-values-heading" aside="Fort Worth, TX" />
+      </div>
       <section className="shell section-bottom">
         <div className="content-panel">
           <p className="eyebrow">More from Evan & Aaron</p>
