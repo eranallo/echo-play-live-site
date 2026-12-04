@@ -3,6 +3,7 @@ import { getMusician } from '@/lib/musicians'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { sharePortrait } from '@/lib/public/share-portrait.mjs'
+import { resolveMemberPhoto } from '@/lib/member-photos.mjs'
 
 export const runtime = 'nodejs'
 export const alt = 'Echo Play Live musician'
@@ -20,7 +21,10 @@ export default async function OpengraphImage({ params }) {
   ])
   const name = member?.name || 'Echo Play Live'
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
-  const portrait = await sharePortrait(member?.photo)
+  // The page uses a stable site address; the share card needs Airtable's current link.
+  const ref = member?.photo?.ref
+  const source = ref ? await resolveMemberPhoto({ ...ref, size: 'large' }) : null
+  const portrait = await sharePortrait(ref ? (source ? { thumb: source } : null) : member?.photo)
   const render = (photoSrc) => new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', background: '#11191D', color: '#F5F0E8', fontFamily: 'Cabinet Grotesk', fontWeight: 700 }}>
       <div style={{ width: 440, height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#202C32' }}>
