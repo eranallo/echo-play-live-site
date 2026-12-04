@@ -14,8 +14,9 @@ export default function PrivacyPage() {
         <p>
           When you send an inquiry, we collect the name, email address, and event details you
           provide. Resend delivers your inquiry to eranallo@echoplay.live, and we use our Google
-          Workspace email to review it and respond. New website booking inquiries are not saved
-          in Airtable. Sending an inquiry does not confirm a booking or subscribe you to email updates.
+          Workspace email to review it and respond. A copy of each inquiry is also saved in our
+          Airtable booking records so it isn&apos;t lost if an email goes astray. Sending an inquiry
+          does not confirm a booking or subscribe you to email updates.
         </p>
         {validNewsletterForm(newsletterForm) && (
           <>

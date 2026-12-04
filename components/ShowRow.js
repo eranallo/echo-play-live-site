@@ -36,7 +36,7 @@ export default function ShowRow({ show }) {
       </div>
       {show.state === 'canceled' ? (
         <span className="muted">Canceled</span>
-      ) : (show.ticket || show.reservation) ? (
+      ) : (show.ticket || show.reservation || show.rsvp) ? (
         <div className="show-purchase-actions"><ShowPurchaseLinks show={show} /></div>
       ) : null}
     </article>

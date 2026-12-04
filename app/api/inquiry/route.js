@@ -37,12 +37,18 @@ export async function POST(request) {
   } catch {
     return Response.json({ error: 'Please send a valid inquiry.' }, { status: 400, headers })
   }
+  // Only production emails Evan or writes leads to Airtable, so previews and
+  // local runs never create a real inquiry.
+  const production = process.env.VERCEL_ENV === 'production'
   const result = await sendInquiry(body, {
     bands: bandsList,
-    apiKey: process.env.VERCEL_ENV === 'production' ? process.env.RESEND_API_KEY : undefined,
+    apiKey: production ? process.env.RESEND_API_KEY : undefined,
     from: process.env.BOOKING_EMAIL_FROM,
     reserve: reserveBookingSend,
-    log: (event) => console.info('[booking-email]', event),
+    airtableToken: production
+      ? process.env.AIRTABLE_API_TOKEN || process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN
+      : undefined,
+    log: (event) => console.info('[booking-inquiry]', event),
   })
   return Response.json(result.body, { status: result.status, headers })
 }
