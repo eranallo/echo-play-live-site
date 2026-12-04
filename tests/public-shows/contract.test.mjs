@@ -7,6 +7,7 @@ import {
   buildPublicShowFormula,
   buildPublicShows,
   chicagoDate,
+  normalizeFacebookEventUrl,
   prepareShowRows,
   publicShowToEventJsonLd,
   validDateOnly,
@@ -143,6 +144,7 @@ test('only allowlisted public fields survive and canceled shows suppress tickets
         'state',
         'ticket',
         'reservation',
+        'rsvp',
         'ticketNote',
         'timeZone',
         'venue',
@@ -357,6 +359,64 @@ test('unsafe reservation links are omitted without hiding a valid ticket link', 
     assert.equal(show.reservation, null)
     assert.deepEqual(showPurchaseLinks(show).map(link => link.label), ['Buy Tickets'])
   }
+})
+
+test('a Facebook event link adds an RSVP button after any ticket or table links', () => {
+  for (const [ticket, facebook, labels] of [
+    [null, null, []],
+    [null, 'https://www.facebook.com/events/1234567890/', ['RSVP on Facebook']],
+    ['https://tickets.invalid/show', 'https://www.facebook.com/events/1234567890/', ['Buy Tickets', 'RSVP on Facebook']],
+  ]) {
+    const record = clone(fixture.sourceRecords[0])
+    record.fields[SHOW_FIELD_IDS.ticketUrl] = ticket
+    record.fields[SHOW_FIELD_IDS.reservationUrl] = null
+    record.fields[SHOW_FIELD_IDS.facebookEventUrl] = facebook
+    const show = buildPublicShows({ rows: prepareShowRows([record], '2026-08-28').rows, ...hydratedMaps(), approvedBands: fixture.approvedBands }).shows[0]
+    const links = showPurchaseLinks(show)
+    assert.deepEqual(links.map(link => link.label), labels)
+    if (facebook) {
+      assert.deepEqual(show.rsvp, { label: 'RSVP on Facebook', url: facebook })
+      assert.equal(links.at(-1).event, 'Facebook RSVP click')
+    } else {
+      assert.equal(show.rsvp, null)
+    }
+    assert.deepEqual(publicShowToEventJsonLd(show).offers, ticket ? { '@type': 'Offer', url: ticket } : undefined, 'an RSVP is not a ticket offer')
+    record.fields[SHOW_FIELD_IDS.status] = 'Cancelled'
+    const canceled = buildPublicShows({ rows: prepareShowRows([record], '2026-08-28').rows, ...hydratedMaps(), approvedBands: fixture.approvedBands }).shows[0]
+    assert.equal(canceled.rsvp, null)
+  }
+})
+
+test('only real Facebook event pages become RSVP buttons, without tracking parameters', () => {
+  for (const [input, output] of [
+    ['https://www.facebook.com/events/1234567890/?acontext=%7B%7D&ref=share', 'https://www.facebook.com/events/1234567890/'],
+    ['https://facebook.com/events/1234567890', 'https://facebook.com/events/1234567890'],
+    ['https://m.facebook.com/events/1234567890/#top', 'https://m.facebook.com/events/1234567890/'],
+    ['https://fb.me/e/AbC123', 'https://fb.me/e/AbC123'],
+    ['  https://www.facebook.com/events/1234567890/  ', 'https://www.facebook.com/events/1234567890/'],
+    ['http://www.facebook.com/events/1234567890/', null],
+    ['https://www.facebook.com/echoplaylive', null],
+    ['https://www.facebook.com/events/1234567890/../../login', null],
+    ['https://facebook.com.evil.invalid/events/1234567890/', null],
+    ['https://evil.invalid/www.facebook.com/events/1234567890/', null],
+    ['https://user:pw@www.facebook.com/events/1234567890/', null],
+    ['https://www.facebook.com:8443/events/1234567890/', null],
+    ['javascript:alert(1)', null],
+    ['', null],
+    [null, null],
+  ]) assert.equal(normalizeFacebookEventUrl(input), output, String(input))
+})
+
+test('two different Facebook links on one shared show drop the button but keep the show', () => {
+  const records = clone(fixture.sourceRecords.slice(5, 7))
+  records[0].fields[SHOW_FIELD_IDS.facebookEventUrl] = 'https://www.facebook.com/events/111/'
+  records[1].fields[SHOW_FIELD_IDS.facebookEventUrl] = 'https://www.facebook.com/events/222/'
+  let built = buildPublicShows({ rows: prepareShowRows(records, '2026-08-28').rows, ...hydratedMaps(), approvedBands: fixture.approvedBands })
+  assert.equal(built.shows.length, 1)
+  assert.equal(built.shows[0].rsvp, null)
+  records[1].fields[SHOW_FIELD_IDS.facebookEventUrl] = null
+  built = buildPublicShows({ rows: prepareShowRows(records, '2026-08-28').rows, ...hydratedMaps(), approvedBands: fixture.approvedBands })
+  assert.equal(built.shows[0].rsvp.url, 'https://www.facebook.com/events/111/')
 })
 
 test('grouped shows combine matching links and ignore different internal ticket amounts', () => {
