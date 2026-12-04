@@ -51,9 +51,9 @@ export function BookingCta() {
           <br />a show.
         </h2>
         <p>
-          Send us the date, venue and what you’re planning.
-          <br className="desktop-break" /> We’ll check availability and help you find the right
-          band.
+          Send us your date, venue and the kind of night you want.
+          <br className="desktop-break" /> We’ll check the calendars and put together the right
+          band for it.
         </p>
         <Link className="button" href="/contact">
           Let’s talk booking <span aria-hidden="true">↗</span>

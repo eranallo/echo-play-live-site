@@ -34,7 +34,7 @@ export const metadata = {
     template: '%s | Echo Play Live',
   },
   description:
-    'DFW tribute and cover band management. Home of So Long Goodnight, The Dick Beldings, Jambi, and Elite. Live, full-band performances. Book a band for your venue, festival, or event.',
+    'Four tribute and cover bands out of DFW, run by musicians: So Long Goodnight, The Dick Beldings, Jambi and Elite. Find a show or book a band for your venue, festival or event.',
   authors: [{ name: 'Echo Play Live' }],
   creator: 'Echo Play Live',
   alternates: {
@@ -51,14 +51,14 @@ export const metadata = {
     images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Echo Play Live' }],
     title: 'Echo Play Live | Tribute & Cover Band Management · DFW',
     description:
-      'DFW tribute and cover band management. Live, full-band performances. Book a band for your venue, festival, or event.',
+      'Four tribute and cover bands out of DFW, run by musicians. Find a show or book a band for your venue, festival or event.',
   },
   twitter: {
     card: 'summary_large_image',
     images: ['/opengraph-image.png'],
     title: 'Echo Play Live | Tribute & Cover Band Management · DFW',
     description:
-      'DFW tribute and cover band management. Live, full-band performances. Book a band for your venue, festival, or event.',
+      'Four tribute and cover bands out of DFW, run by musicians. Find a show or book a band for your venue, festival or event.',
   },
   robots: {
     index: true,
@@ -83,7 +83,7 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       image: `${SITE_URL}/opengraph-image.png`,
-      description: 'DFW tribute and cover band management. Live, full-band performances.',
+      description: 'Four tribute and cover bands out of DFW, run by musicians.',
       foundingDate: '2023',
       founder: { '@type': 'Person', name: 'Evan Ranallo' },
       address: {

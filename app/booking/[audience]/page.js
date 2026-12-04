@@ -40,7 +40,7 @@ export default async function BuyerPage({ params }) {
     <section className="shell section-bottom">
       <p className="eyebrow">Booking with Echo Play Live</p><h2 className="section-title">Here’s how we get started.</h2>
       <div className="kit-planning-grid">{page.steps.map(([title, body], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
-      <p className="form-note">Availability, pricing and production are confirmed for your event. Sending an inquiry doesn’t reserve a date.</p>
+      <p className="form-note">We confirm availability, pricing and production for each event. Sending an inquiry doesn’t lock in the date.</p>
     </section>
     <VenuesPlayed />
     <FanReviews />

@@ -16,8 +16,8 @@ export default function AboutPage() {
         }
       >
         <p>
-          We’re based in Fort Worth, Texas, and manage four tribute and cover bands. We’re musicians
-          ourselves, and we handle the business side so our bands can focus on playing.
+          We’re based in Fort Worth, Texas, and we book four tribute and cover bands. We’re musicians
+          ourselves, so we handle the business side and let our bands focus on playing.
         </p>
       </Intro>
       <section className="shell section-bottom">
@@ -36,15 +36,15 @@ export default function AboutPage() {
         <h2>How we got here.</h2>
         <div className="text-body">
           <p>
-            Evan Ranallo started Echo Play Live in 2023. Our roster includes So Long Goodnight, The
-            Dick Beldings, Jambi and Elite. Each band has its own history and plays music its
+            Evan Ranallo started Echo Play Live in 2023. Today we book So Long Goodnight, The Dick
+            Beldings, Jambi and Elite. Each band has its own history and plays music its
             members love, from 90s alternative and 2000s emo to TOOL and Deftones.
           </p>
           <p>
-            We know how much goes into a show before anyone takes the stage. We care about being
-            prepared, communicating with the venue and working with the production team. We want
-            people to have a great time, and we want the people putting it together to enjoy working
-            with us.
+            We know how much goes into a show before anyone takes the stage. So we rehearse, show up
+            on time and keep the venue and production team in the loop. We want the crowd to have a
+            great night, and we want the people putting it together to want us back. If we can’t do
+            a show right, we’ll tell you up front.
           </p>
           <Link className="text-link" href="/musicians">
             Meet the musicians →
