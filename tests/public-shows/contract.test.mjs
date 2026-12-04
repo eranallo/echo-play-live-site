@@ -387,8 +387,17 @@ test('a Facebook event link adds an RSVP button after any ticket or table links'
   }
 })
 
-test('only real Facebook event pages become RSVP buttons, without tracking parameters', () => {
+test('only Facebook event links become RSVP buttons, without tracking parameters', () => {
   for (const [input, output] of [
+    ['https://www.facebook.com/share/1KjvHC7Yt3/', 'https://www.facebook.com/share/1KjvHC7Yt3/'],
+    ['https://www.facebook.com/share/1KrkPfvzhD/?mibextid=wwXIfr', 'https://www.facebook.com/share/1KrkPfvzhD/'],
+    ['https://m.facebook.com/share/e/1AbCdEf9/', 'https://m.facebook.com/share/e/1AbCdEf9/'],
+    ['https://www.facebook.com/share/p/1AbCdEf9/', null],
+    ['https://www.facebook.com/share/r/1AbCdEf9/', null],
+    ['https://www.facebook.com/share/v/1AbCdEf9/', null],
+    ['https://www.facebook.com/share/', null],
+    ['https://www.facebook.com/share/1KjvHC7Yt3/extra', null],
+    ['https://facebook.com.evil.invalid/share/1KjvHC7Yt3/', null],
     ['https://www.facebook.com/events/1234567890/?acontext=%7B%7D&ref=share', 'https://www.facebook.com/events/1234567890/'],
     ['https://facebook.com/events/1234567890', 'https://facebook.com/events/1234567890'],
     ['https://m.facebook.com/events/1234567890/#top', 'https://m.facebook.com/events/1234567890/'],
