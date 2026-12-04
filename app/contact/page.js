@@ -13,11 +13,11 @@ export default async function ContactPage({ searchParams }) {
     <Page section="booking" sidebar={<aside className="portal-sidebar"><PortalBox title="Booking desk">
           <h2>Not sure which band?</h2>
           <p>
-            Tell us about your audience and the music you want to hear. We can help you choose a
+            Tell us about your crowd and the music you want to hear. We’ll help you pick the right
             band for your venue, festival, private party or corporate event.
           </p>
           <p><Link className="text-link" href="/bands#find-band">Find your band ↗</Link></p>
-          <p>Prefer email? Get in touch with Evan.</p>
+          <p>Prefer email? Send it straight to Evan.</p>
           <div className="direct-contact">
             <strong>Booking for all four bands</strong>
             <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL} ↗</a>

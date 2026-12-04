@@ -43,7 +43,7 @@ export default function HomePage() {
           </div>
           <div className="home-path-body">
             <h3>Book a band for your stage.</h3>
-            <p>Send us the date, venue and what you’re planning. We’ll help you find the right band.</p>
+            <p>Send us your date, venue and the kind of night you want. We’ll check the calendars and put together the right band for it.</p>
             <ul className="home-includes">
               {bookingIncludes.map(([title, detail]) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
             </ul>
@@ -88,7 +88,7 @@ export default function HomePage() {
           </section>
           <section className="scene-panel scene-about">
             <div className="scene-section-bar"><h2>About us</h2><span>Fort Worth, TX</span></div>
-            <div><h2>We’re musicians, too.</h2><p>We handle booking and coordination for our bands. Our goal is to put on a great show and make things easier for the venues, crews and people we work with.</p><Link className="text-link" href="/about">Get to know Echo Play Live →</Link></div>
+            <div><h2>We’re musicians, too.</h2><p>Echo Play Live is run by players. We book the shows and sort out the details, so our bands can focus on the music and the venues and crews we work with get a band that shows up ready.</p><Link className="text-link" href="/about">Get to know Echo Play Live →</Link></div>
           </section>
         </aside>
 

@@ -14,7 +14,7 @@ const notes = {
   press: ['Press desk', 'Bios, photography, logos and complete band kits for venues, promoters and media.', 'Request production materials →', '/contact'],
   booking: ['Booking desk', 'Send Evan your date, venue and the music you have in mind. We’ll work through availability and the details with you.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
   requests: ['How requests work', 'Choose a band, suggest something new or vote for a song you’d like us to bring back. Your picks help us decide what to learn.', 'Explore the bands →', '/bands'],
-  about: ['Echo Play Live', 'Fort Worth, Texas. Established in 2023. Four tribute and cover bands, managed by musicians.', 'Meet the musicians →', '/musicians'],
+  about: ['Echo Play Live', 'Fort Worth, Texas, since 2023. Four tribute and cover bands, run by musicians.', 'Meet the musicians →', '/musicians'],
   musicians: ['Meet the players', 'Get to know the musicians, the instruments they play and the bands they’re part of.', 'All musician profiles →', '/musicians'],
   event: ['Plan your night', 'Find the venue, show time and available ticket or table reservation links in the show details.', 'All announced shows →', '/shows'],
   recap: ['From the show', 'Photos and moments from the stage. Find another date and come see us again.', 'Find a show →', '/shows'],

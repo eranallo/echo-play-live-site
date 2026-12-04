@@ -12,11 +12,11 @@ const formats = {
     '90s alternative and grunge from a Fort Worth band that has been playing together for more than a decade.',
   ],
   jambi: [
-    'A TOOL tribute experience',
+    'A dedicated TOOL tribute',
     'TOOL’s music takes work. We put in the rehearsal time to get the rhythms, dynamics and feel right.',
   ],
   elite: [
-    'A Deftones tribute experience',
+    'A Texas tribute to Deftones',
     'A Fort Worth Deftones tribute playing the heavy riffs and quieter songs since 2017.',
   ],
 }
