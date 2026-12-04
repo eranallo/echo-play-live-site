@@ -34,3 +34,8 @@ test('the values sit between the booking paths and the bands on the home page', 
   const bands = page.indexOf('home-bands shell')
   assert.ok(paths > 0 && paths < values && values < bands)
 })
+
+test('the About page drops the older three panels the values replace', () => {
+  const about = read('app/about/page.js')
+  assert.doesNotMatch(about, /'The music'|'The people'|'The work'/)
+})
