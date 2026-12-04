@@ -40,7 +40,7 @@ export default function HomePage() {
       <div className="scene-columns shell">
         <aside className="scene-sidebar" aria-label="Explore the bands">
           <section className="scene-panel">
-            <div className="scene-section-bar"><h2>Artist directory</h2><span>{String(bandsList.length).padStart(2,'0')}</span></div>
+            <div className="scene-section-bar"><h2>Artist directory</h2><span>{bandsList.length} bands</span></div>
             <div className="scene-roster">
               {bandsList.map(band => <Link href={`/bands/${band.slug}`} key={band.slug}>
                 <Image src={`/press/bands/${band.slug}/cover.jpg`} alt="" width={52} height={52} sizes="52px" style={{objectFit:'cover'}} />

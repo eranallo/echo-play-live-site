@@ -63,7 +63,7 @@ export function BookingCta() {
     </section>
   )
 }
-export function BandCard({ band, index = 0 }) {
+export function BandCard({ band }) {
   return (
     <Link className={`band-card portal-roster-card band-${band.slug}`} href={`/bands/${band.slug}`}>
       <div className="portal-band-art">
@@ -71,7 +71,6 @@ export function BandCard({ band, index = 0 }) {
           alt={band.slug === 'the-dick-beldings' ? 'The Dick Beldings band portrait' : `${band.name} performing live`}
           fill sizes="(max-width: 900px) 90vw, 480px"
           style={{ objectFit: 'cover', objectPosition: band.heroObjectPosition || 'center' }} />
-        <span className="portal-card-index">0{index + 1}</span>
       </div>
       <div className="portal-band-copy">
         <p className="eyebrow">{band.tributeArtistName ? `${band.tributeArtistName} tribute` : band.genre?.slice(0, 2).join(' / ')}</p>

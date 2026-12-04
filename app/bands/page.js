@@ -25,8 +25,8 @@ export default function BandsPage() {
       <section className="shell section-bottom">
         <div className="scene-section-bar portal-module-heading"><h2>The roster</h2><span>{bandsList.length} bands</span></div>
         <div className="band-grid">
-          {bandsList.map((band, index) => (
-            <BandCard key={band.slug} band={band} index={index} />
+          {bandsList.map((band) => (
+            <BandCard key={band.slug} band={band} />
           ))}
         </div>
       </section>

@@ -112,7 +112,19 @@ export default async function BandPage({ params }) {
             )}
           </h2>
         </div>
-        <p>{band.description}</p>
+        <div className="band-description-body">
+          <p>{band.description}</p>
+          {band.facts?.length > 0 && (
+            <ul className="band-facts" aria-label={`${band.name} at a glance`}>
+              {band.facts.map((fact) => (
+                <li key={fact.label}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
       {performance && <PerformanceVideo performance={performance} slug={slug} />}
       {gallery?.photos.length > 0 && <BandPhotoGallery name={band.name} slug={slug} photos={gallery.photos} />}

@@ -55,7 +55,6 @@
 .portal-main .portal-roster-card { display:block; min-height:0; background:var(--warm-white); border:1px solid var(--line); border-radius:2px; color:var(--ink); overflow:hidden; }
 .portal-band-art { height:188px; position:relative; overflow:hidden; background:var(--night); }
 .portal-band-art img { transition:transform 400ms var(--scene-ease); }
-.portal-card-index { position:absolute; top:10px; left:10px; background:var(--amber); color:var(--night); padding:3px 7px; font:700 11px/1.4 var(--ff-label); }
 .portal-band-copy { padding:15px; }
 .portal-main .portal-roster-card .eyebrow { color:var(--muted); font-size:10px; margin:0 0 7px; }
 .portal-main .portal-roster-card h2 { font-size:25px; line-height:1.12; color:var(--night); }
@@ -85,7 +84,7 @@
 .portal-main .band-description { display:block; }
 .portal-main .band-description>div:first-child:not(.text-body),.portal-main .band-description>h2:first-child { margin-bottom:15px; }
 .portal-main .band-description h2 { font-size:25px; line-height:1.2; }
-.portal-main .band-description>p { font-size:15px; line-height:1.75; }
+.portal-main .band-description>p,.portal-main .band-description-body>p { font-size:15px; line-height:1.75; }
 .portal-main .band-description .eyebrow { margin-bottom:8px; }
 .portal-main #experience>div:first-child,.portal-main .kit-overview>div:first-child { margin:-18px -18px 17px; padding:12px 15px; background:var(--surface); border-bottom:1px solid var(--line); }
 .portal-main .performance-player { width:100%; min-width:0; min-height:0; border-radius:2px; }
@@ -269,3 +268,18 @@
 .public-page :is(.band-upcoming,.booking-essentials,.fan-signup,.band-chooser,#overview,#sound,#materials,#planning) {
   scroll-margin-top:0;
 }
+
+/* Venues our bands have played (booking pages). Logos are drawn for dark rooms. */
+.venue-logo-grid { list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; }
+.venue-logo-grid li { background:var(--night); border:1px solid var(--line); aspect-ratio:1; display:flex; align-items:center; justify-content:center; padding:10px; }
+.venue-logo-grid img { width:100%; height:100%; object-fit:contain; }
+.venue-name-list { margin-top:16px; color:var(--muted); font-size:13px; line-height:1.7; max-width:90ch; }
+/* Confirmed band facts beside the band description. */
+.band-facts { list-style:none; margin:18px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.band-facts li { border:1px solid var(--line); padding:10px 14px; min-width:120px; }
+.band-facts strong { display:block; font-size:22px; font-weight:700; line-height:1.1; color:var(--ink); }
+.band-facts span { display:block; margin-top:4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.booking-includes { margin:18px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+.booking-includes li { border:1px solid var(--line); padding:16px; }
+.booking-includes h3 { font-size:17px; margin-bottom:6px; }
+.booking-includes p { color:var(--muted); font-size:14px; line-height:1.6; }
