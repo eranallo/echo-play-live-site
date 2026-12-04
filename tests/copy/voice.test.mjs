@@ -31,3 +31,11 @@ test('site description says who we are, not "band management"', () => {
 test('About page keeps the promise to be upfront when we cannot do a show right', () => {
   assert.match(read('app/about/page.js'), /we’ll tell you up front/)
 })
+
+test('site descriptions say DFW, matching the booking FAQ (Evan, Dec 4 2026)', () => {
+  for (const path of ['app/layout.js', 'app/about/layout.js']) {
+    const text = read(path)
+    assert.match(text, /out of DFW/)
+    assert.doesNotMatch(text, /out of Fort Worth/)
+  }
+})
