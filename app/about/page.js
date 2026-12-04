@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Page, Intro, BookingCta } from '@/components/SiteParts'
+import CoreValues from '@/components/CoreValues'
 export default function AboutPage() {
   return (
     <Page section="about">
@@ -50,6 +51,9 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+      <div className="shell section-bottom">
+        <CoreValues id="about-values-heading" aside="Fort Worth, TX" />
+      </div>
       <section className="shell section-bottom three-columns">
         {[
           [
