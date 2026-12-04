@@ -161,7 +161,7 @@ h1,h2,h3,h4 { font-family:var(--ff-display); font-weight:700; letter-spacing:-.0
 .band-subnav a:hover { background:#fff; color:#0875ad; }
 .band-description { grid-template-columns:1fr 1.3fr; gap:32px; }
 .band-description h2 { font-size:29px; line-height:1.15; }
-.band-description>p { font-size:15px; line-height:1.7; }
+.band-description>p,.band-description-body>p { font-size:15px; line-height:1.7; }
 .band-listen { padding:24px; border:1px solid #c8d1d7; border-radius:2px; background:#f0f4f6; }
 .band-listen h3 { font-size:26px; }
 .band-listen>.muted { font-size:14px; }

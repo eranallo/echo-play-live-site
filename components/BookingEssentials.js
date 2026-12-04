@@ -43,31 +43,26 @@ export default function BookingEssentials({ band, compact = false }) {
         </article>
         <article>
           <span>02 / The set</span>
-          <h3>
-            {band.slug === 'so-long-goodnight'
-              ? 'Planning a full night?'
-              : 'How long should we play?'}
-          </h3>
+          <h3>Up to 3 hours.</h3>
           <p>
-            {band.slug === 'so-long-goodnight'
-              ? 'Tell us your schedule and the music you have in mind. We’ll discuss the set length and breaks with you.'
-              : 'Let us know your schedule. We’ll work through the set length, breaks and any music you have in mind.'}
+            One long set or several with breaks, up to 3 hours in all. Tell us your schedule and the
+            music you have in mind.
           </p>
         </article>
         <article>
           <span>03 / The location</span>
-          <h3>Fort Worth & beyond.</h3>
+          <h3>DFW, and anywhere in the country.</h3>
           <p>
-            We’re based in DFW and consider shows outside the area, too. Send us your venue and city
-            so we can discuss travel.
+            We’re based in DFW and travel nationwide when the show makes sense. Send us your venue
+            and city so we can talk through travel.
           </p>
         </article>
         <article>
           <span>04 / The production</span>
-          <h3>Let’s talk production.</h3>
+          <h3>Your sound, or ours.</h3>
           <p>
-            Let us know what sound and lighting your venue provides. We’ll work through the rest
-            with you. Ask us for the current stage plot and input list.
+            We play on your venue’s sound, or bring our own system and engineer for an added fee.
+            Ask us for the current stage plot and input list.
           </p>
         </article>
       </div>
