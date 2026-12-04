@@ -19,6 +19,8 @@ test('the home page offers fans and bookers equal paths', () => {
 test('the hero uses a real crowd photo that ships with the site', () => {
   assert.ok(existsSync(new URL(`public${HOME_HERO.image}`, root)))
   assert.ok(HOME_HERO.imageAlt.length > 10)
+  assert.equal(HOME_HERO.title, 'Live music the way it should feel.')
+  assert.doesNotMatch(HOME_HERO.intro, /danc/i)
 })
 
 test('all four public bands show, hidden bands never do', () => {
