@@ -1,17 +1,11 @@
 /* Fonts are self-hosted via next/font (see app/layout.js); the families are
    exposed as --font-* CSS variables on <html> and consumed by --ff-* below. */
 
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tailwind-v3-base.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
 @config "../tailwind.config.js";
-
-/* Tailwind 4 changed a few browser defaults. These keep the Tailwind 3 ones,
-   so the site looks exactly as it did before the upgrade. */
-@layer base {
-  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-gray-200, currentcolor); }
-  input::placeholder, textarea::placeholder { color: var(--color-gray-400); }
-  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
-  dialog { margin: auto; }
-}
 
 /* ─────────────────────────────────────────────────────────────────────
    DESIGN TOKENS for Echo Play Live
