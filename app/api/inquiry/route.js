@@ -2,6 +2,7 @@ import { bandsList } from '@/lib/bands'
 import { rateLimit } from '@/lib/ratelimit'
 import { sendInquiry } from '@/lib/inquiry-service.mjs'
 import { reserveBookingSend } from '@/lib/booking-quota.mjs'
+import { alertDetails, sendSiteAlert } from '@/lib/site-alerts.mjs'
 export async function POST(request) {
   const headers = { 'Cache-Control': 'no-store' }
   const origin = request.headers.get('origin')
@@ -50,5 +51,9 @@ export async function POST(request) {
       : undefined,
     log: (event) => console.info('[booking-inquiry]', event),
   })
+  // The booker is told to email Evan directly; this makes sure he also knows
+  // the form itself is failing.
+  if (result.status >= 500)
+    await sendSiteAlert(alertDetails('booking', { path: '/api/inquiry', status: result.status }))
   return Response.json(result.body, { status: result.status, headers })
 }

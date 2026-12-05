@@ -7,7 +7,7 @@ import TrackedLink from '@/components/TrackedLink'
 import ShowPurchaseLinks from '@/components/ShowPurchaseLinks'
 import FanSignup from '@/components/FanSignup'
 import { getPublicShow } from '@/lib/public/show-detail'
-import { showPath, showTitle, showDate, showTime } from '@/lib/public/show-presentation.mjs'
+import { showPath, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
 import { publicShowToEventJsonLd } from '@/lib/public/shows-contract.mjs'
 
 export const dynamic = 'force-dynamic'
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   const { show } = await getPublicShow(id)
   if (!show) return { title: 'Show unavailable', robots: { index: false, follow: false } }
   const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${show.date}T12:00:00Z`))
-  return pageMetadata({ title: `${show.state === 'canceled' ? 'Canceled: ' : ''}${showTitle(show)} · ${date}`, description: `${show.state === 'canceled' ? 'This show has been canceled. ' : ''}${showDate(show)} · ${showTime(show)}. See the lineup and venue details.`, path: showPath(show), image: `/social/${show.bands[0].slug}.png`, imageAlt: show.bands.map(band => band.name).join(' + ') })
+  return pageMetadata({ title: `${show.state === 'canceled' ? 'Canceled: ' : ''}${showTitle(show)} · ${date}`, description: `${show.state === 'canceled' ? 'This show has been canceled. ' : ''}${showDate(show)} · ${showTime(show)}. See the lineup and venue details.`, path: showPath(show), image: showShareImagePath(show), imageAlt: show.bands.map(band => band.name).join(' + ') })
 }
 
 export default async function EventPage({ params }) {
