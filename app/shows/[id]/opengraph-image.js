@@ -39,7 +39,7 @@ export default async function ShowOpengraphImage({ params }) {
   const render = withPhoto => new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#11191D', color: '#F5F0E8', fontFamily: 'DM Sans' }}>
       {withPhoto && <img src={withPhoto} width={1200} height={630} style={{ position: 'absolute', top: 0, left: 0, objectFit: 'cover' }} alt="" />}
-      <div style={{ position: 'absolute', top: 0, left: 0, width: 1200, height: 630, display: 'flex', background: withPhoto ? 'linear-gradient(90deg, rgba(17,25,29,0.96) 0%, rgba(17,25,29,0.88) 55%, rgba(17,25,29,0.45) 100%)' : '#11191D' }} />
+      <div style={{ position: 'absolute', top: 0, left: 0, width: 1200, height: 630, display: 'flex', background: withPhoto ? 'linear-gradient(90deg, rgba(17,25,29,0.95) 0%, rgba(17,25,29,0.78) 45%, rgba(17,25,29,0.2) 100%)' : '#11191D' }} />
       <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '46px 56px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
           <img src={logoSrc} width={78} height={78} alt="" />
