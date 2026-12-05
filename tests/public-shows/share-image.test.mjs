@@ -33,4 +33,5 @@ test('show pages point their share preview at the show image, not the band image
   assert.doesNotMatch(page, /\/social\/\$\{show\.bands/)
   const image = await readFile(new URL('../../app/shows/[id]/opengraph-image.js', import.meta.url), 'utf8')
   assert.match(image, /\/\^\[a-z0-9-\]\{1,60\}\$\//, 'band photo path is limited to plain slugs')
+  assert.match(image, /hero-video-poster\.jpg/, 'uses the text-free live shot, not the band social card')
 })

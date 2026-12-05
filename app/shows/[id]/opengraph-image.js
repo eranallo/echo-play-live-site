@@ -11,12 +11,13 @@ export const contentType = 'image/png'
 
 const SLUG = /^[a-z0-9-]{1,60}$/
 
-// The headliner's band photo when we have one; the share card still works without it.
+// The headliner's live shot (the band page's video poster, which has no text
+// on it) when we have one; the share card still works without it.
 async function bandPhoto(slug) {
   if (!SLUG.test(slug || '')) return null
   try {
-    const data = await readFile(path.join(process.cwd(), 'public/social', `${slug}.png`))
-    return `data:image/png;base64,${data.toString('base64')}`
+    const data = await readFile(path.join(process.cwd(), 'public/bands', slug, 'hero-video-poster.jpg'))
+    return `data:image/jpeg;base64,${data.toString('base64')}`
   } catch {
     return null
   }

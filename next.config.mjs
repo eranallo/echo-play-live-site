@@ -39,6 +39,7 @@ const nextConfig = {
     '/api/press/[slug]/photo': [
       './public/press/bands/*/cover.jpg',
     ],
+    '/shows/[id]/opengraph-image': ['./public/bands/*/hero-video-poster.jpg'],
   },
   async redirects() {
     return [{ source: '/book', destination: '/contact', permanent: true }]
