@@ -7,6 +7,8 @@ import './portal-pages.css'
 import localFont from 'next/font/local'
 import SiteMeasurement from '@/components/SiteMeasurement'
 import SiteMotion from '@/components/SiteMotion'
+import PageProgress from '@/components/PageProgress'
+import { BOOKING_EMAIL } from '@/lib/public/booking.mjs'
 
 import { bandsList } from '@/lib/bands'
 
@@ -60,17 +62,14 @@ export const metadata = {
     description:
       'Four tribute and cover bands out of DFW, run by musicians. Find a show or book a band for your venue, festival or event.',
   },
+  // Pages are indexable by default. Saying "index" here would also print it on
+  // the not-found page, next to the "noindex" Next.js adds there.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 },
   },
 }
+
+export const viewport = { themeColor: '#11191D' }
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -85,6 +84,8 @@ const jsonLd = {
       image: `${SITE_URL}/opengraph-image.png`,
       description: 'Four tribute and cover bands out of DFW, run by musicians.',
       foundingDate: '2023',
+      email: BOOKING_EMAIL,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'booking', email: BOOKING_EMAIL, areaServed: 'US' },
       founder: { '@type': 'Person', name: 'Evan Ranallo' },
       address: {
         '@type': 'PostalAddress',
@@ -129,6 +130,7 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <PageProgress />
         {children}
         <SiteMotion />
         <SiteMeasurement />

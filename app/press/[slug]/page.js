@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const kit = getBandKit(slug)
   if (!kit) return { title: 'Band kit not found' }
-  return pageMetadata({ title: `${kit.name} · Band Kit`, description: kit.intro, path: `/press/${slug}`, image: `/social/${slug}.png`, imageAlt: kit.name })
+  return pageMetadata({ title: `${kit.name} · Band Kit`, description: `Everything a venue, promoter or writer needs on ${kit.name}: bio, photos, logo, live video, a PDF band kit and the booking contact.`, path: `/press/${slug}`, image: `/social/${slug}.png`, imageAlt: kit.name })
 }
 
 export default async function BandKitPage({ params }) {

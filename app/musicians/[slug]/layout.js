@@ -20,8 +20,11 @@ export async function generateMetadata({ params }) {
   const bandsLine = m.bands.map(b => b.name).join(', ')
   const instrLine = m.instruments.join(' / ')
   const parts = [instrLine, bandsLine].filter(Boolean).join(' · ')
-  const description = m.bioShort
-    || (parts ? `${m.name} — ${parts}. Echo Play Live roster.` : `${m.name} — Echo Play Live roster.`)
+  const intro = m.bioShort || (parts ? `${m.name}: ${parts}.` : `Meet ${m.name}.`)
+  // Short bios leave search results with one thin line, so say what's on the page.
+  const description = intro.length < 90
+    ? `${intro} Meet the musicians behind Echo Play Live’s tribute and cover bands in DFW.`
+    : intro
 
   return pageMetadata({ title: m.name, description: description.length > 170 ? description.slice(0, 167).trimEnd() + '…' : description, path: `/musicians/${m.slug}`, image: `/musicians/${m.slug}/opengraph-image`, imageAlt: `${m.name} · Echo Play Live`, type: 'profile' })
 }

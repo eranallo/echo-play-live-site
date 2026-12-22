@@ -14,6 +14,9 @@ for (const path of [
   '/podcast',
   '/musicians',
   '/privacy',
+  '/terms',
+  '/thank-you',
+  '/manifest.webmanifest',
   '/sitemap.xml',
   '/robots.txt',
 ]) {

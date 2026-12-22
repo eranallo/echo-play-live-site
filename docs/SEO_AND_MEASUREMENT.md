@@ -2,6 +2,15 @@
 
 Released implementation scope: distinct titles, descriptions, canonical URLs and Open Graph/Twitter previews for each public page; four original-brand share cards; publication-gated event metadata and sitemap entries; noindex on QR utility hubs and hidden bands. Repeat event titles include dates. Source fields supply venue address, age policy and doors when available. Missing prices, end times and policies are not invented.
 
+## Website checklist, December 22, 2026
+
+- **Titles:** `pageMetadata` writes the full title, including "| Echo Play Live". A nested layout that sets a title switches off the root layout's ending for pages below it, which is why musician, press and show pages were missing it.
+- **Indexing:** pages are indexable by default. Don't add `index: true` to the root layout; it also prints on the not-found page and contradicts its `noindex`.
+- **Loading:** `PageProgress` shows a thin bar while the next page loads. Don't add a `loading.js` above band, show or musician pages; missing ones would answer 200 instead of 404.
+- **Thank-you page:** a sent booking inquiry opens `/thank-you` (noindex, not in the sitemap). The details live only in page memory, never in the address or browser storage. `epl:inquiry-sent` still fires once, after a confirmed send.
+- **Phone header:** the logo and "Book a band" stay pinned at the top; the two rows of tabs scroll away. The cookie choice keeps the bottom of the screen to itself.
+- **Terms:** `/terms` covers the website only. Show agreements cover the shows. Update the date on the page when the wording changes.
+
 ## Search topics
 
 | Page | Primary topic |

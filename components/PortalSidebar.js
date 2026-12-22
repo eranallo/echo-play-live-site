@@ -20,6 +20,7 @@ const notes = {
   recap: ['From the show', 'Photos and moments from the stage. Find another date and come see us again.', 'Find a show →', '/shows'],
   podcast: ['Behind the music', 'Conversations about cover bands, tributes and the DFW music scene with Evan Ranallo and Aaron Allen.', 'Meet Echo Play Live →', '/about'],
   upload: ['Your show footage', 'Choose the show and send photos or videos to the band. Files stay private; permission to repost is your choice.', 'How we handle your files →', '/privacy'],
+  terms: ['Questions?', 'Not sure about something here? Get in touch with Evan.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
   privacy: ['Your information', 'Questions about a submission, your choices or your information? Get in touch with Evan.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
 }
 
@@ -43,7 +44,7 @@ export default function PortalSidebar({ section = 'bands', band }) {
     </> : <PortalBox title={note[0]}>
       <p>{note[1]}</p><Link className="text-link" href={note[3]}>{note[2]}</Link>
     </PortalBox>}
-    {section !== 'privacy' && section !== 'upload' && <PortalBox title={band ? 'More from the roster' : 'Artist directory'}>
+    {!['privacy', 'terms', 'upload'].includes(section) && <PortalBox title={band ? 'More from the roster' : 'Artist directory'}>
       <div className="portal-directory">{publicBandPresentation.filter(item => item.slug !== band?.slug).map(item => <Link key={item.slug} href={`/bands/${item.slug}`}>
         <img src={`/press/bands/${item.slug}/cover.jpg`} width="40" height="40" alt="" loading="lazy" />
         <span>{item.name}</span><span aria-hidden="true">›</span>
