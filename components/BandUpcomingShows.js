@@ -14,9 +14,10 @@ export default async function BandUpcomingShows({ slug, name, sectionId = 'shows
           <p className="eyebrow">See {name} live</p>
           <h2 className="section-title">Upcoming shows</h2>
         </div>
-        <Link className="text-link" href={`/shows?band=${slug}`} prefetch={false}>
-          All announced dates ↗
-        </Link>
+        <div className="inline-links">
+          <Link href={`/shows?band=${slug}`} prefetch={false}>All announced dates ↗</Link>
+          <Link href={`/shows?band=${slug}#follow-calendar`} prefetch={false}>Follow the calendar ↗</Link>
+        </div>
       </div>
       {shows.length ? (
         shows.map((show) => <ShowRow key={show.id} show={show} />)

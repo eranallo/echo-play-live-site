@@ -5,6 +5,7 @@ import { Page, Intro } from './SiteParts'
 import { PortalBox } from './PortalSidebar'
 import ShowRow from './ShowRow'
 import FanSignup from './FanSignup'
+import CalendarFollow from './CalendarFollow'
 
 export default function ShowsClient({ publicBands = [], shows = [], state = 'ready' }) {
   const searchParams = useSearchParams()
@@ -29,7 +30,7 @@ export default function ShowsClient({ publicBands = [], shows = [], state = 'rea
             onClick={() => setFilter(band.slug)}>{band.name}</button>)}
         </div>
       </PortalBox>
-      <PortalBox title="Show updates"><p>New dates appear here as they’re announced.</p><a className="text-link" href="#stay-in-loop">Join the mailing list →</a></PortalBox>
+      <PortalBox title="Show updates"><p>New dates appear here as they’re announced.</p><div className="inline-links"><a href="#follow-calendar">Follow our calendar →</a><a href="#stay-in-loop">Join the mailing list →</a></div></PortalBox>
     </aside>
   }>
     <Intro eyebrow="Upcoming shows" title="Come see us play."><p>Here’s where we’re playing next. We’d love to see you out.</p></Intro>
@@ -45,6 +46,7 @@ export default function ShowsClient({ publicBands = [], shows = [], state = 'rea
           : <Link className="button" href="/bands">Explore the bands →</Link>}
       </div>}
     </section>
+    <CalendarFollow band={publicBands.find(band => band.slug === filter)} key={`calendar-${filter}`} />
     <FanSignup bandSlug={filter === 'all' ? '' : filter} key={filter} />
   </Page>
 }

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test tests/public-shows/*.test.mjs tests/inquiry/*.test.mjs tests/copy/*.test.mjs",
-    "check:routes": "node tests/inquiry/route-audit.mjs"
+    "check:routes": "node tests/inquiry/route-audit.mjs",
+    "check:pages": "node tests/pages/show-page-audit.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

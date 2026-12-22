@@ -1,6 +1,8 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import ShowPurchaseLinks from './ShowPurchaseLinks'
-import { showPath, showTime } from '@/lib/public/show-presentation.mjs'
+import { otherActsText, showPath, showTime } from '@/lib/public/show-presentation.mjs'
+import { bandCardPhoto } from '@/lib/public/band-photos.mjs'
 
 export default function ShowRow({ show }) {
   const date = new Date(`${show.date}T12:00:00Z`)
@@ -19,6 +21,13 @@ export default function ShowRow({ show }) {
           }).format(date)}
         </span>
       </time>
+      {/* The show title right after it is the same link, so this one stays out
+          of the tab order and away from screen readers. */}
+      <Link className="show-photos" href={showPath(show)} prefetch={false} tabIndex={-1} aria-hidden="true" data-count={Math.min(show.bands.length, 4)}>
+        {show.bands.slice(0, 4).map((band) => (
+          <span key={band.slug}><Image src={bandCardPhoto(band.slug)} alt="" fill quality={60} sizes="120px" style={{ objectFit: 'cover', objectPosition: 'center 30%' }} /></span>
+        ))}
+      </Link>
       <div className="show-info">
         <h2>
           <Link href={showPath(show)} prefetch={false}>
@@ -26,6 +35,7 @@ export default function ShowRow({ show }) {
           </Link>
           {show.state === 'canceled' && <span className="show-canceled">Canceled</span>}
         </h2>
+        {otherActsText(show) && <p className="show-with">{otherActsText(show)}</p>}
         <p>{show.venue.name}</p>
         <p className="show-note">
           {showTime(show)}

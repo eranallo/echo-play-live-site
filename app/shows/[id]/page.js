@@ -8,7 +8,7 @@ import TrackedLink from '@/components/TrackedLink'
 import ShowPurchaseLinks from '@/components/ShowPurchaseLinks'
 import FanSignup from '@/components/FanSignup'
 import { getPublicShow } from '@/lib/public/show-detail'
-import { showAddress, showPath, showPurchaseLinks, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
+import { otherActsText, showAddress, showPath, showPurchaseLinks, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
 import { chicagoDate, publicShowToEventJsonLd } from '@/lib/public/shows-contract.mjs'
 import { bandCardPhoto } from '@/lib/public/band-photos.mjs'
 import { getPerformance } from '@/lib/public/performances.mjs'
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   const { show } = await getPublicShow(id)
   if (!show) return { title: 'Show unavailable', robots: { index: false, follow: false } }
   const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${show.date}T12:00:00Z`))
-  return pageMetadata({ title: `${show.state === 'canceled' ? 'Canceled: ' : ''}${showTitle(show)} · ${date}`, description: `${show.state === 'canceled' ? 'This show has been canceled. ' : ''}${showDate(show)} · ${showTime(show)}. See the lineup and venue details.`, path: showPath(show), image: showShareImagePath(show), imageAlt: show.bands.map(band => band.name).join(' + ') })
+  return pageMetadata({ title: `${show.state === 'canceled' ? 'Canceled: ' : ''}${showTitle(show)} · ${date}`, description: `${show.state === 'canceled' ? 'This show has been canceled. ' : ''}${showDate(show)} · ${showTime(show)}. ${otherActsText(show) ? `${otherActsText(show)}. ` : ''}See the lineup and venue details.`, path: showPath(show), image: showShareImagePath(show), imageAlt: show.bands.map(band => band.name).join(' + ') })
 }
 
 export default async function EventPage({ params }) {
@@ -37,6 +37,9 @@ export default async function EventPage({ params }) {
   const canceled = show.state === 'canceled'
   const today = show.date === chicagoDate()
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([show.venue.name, show.venue.address].filter(Boolean).join(', '))}`
+  // Without a write-up the lineup is just our bands, in their own words.
+  const lineup = show.lineup || show.bands
+  const others = otherActsText(show)
   const hasEntryLink = showPurchaseLinks(show).some((link) => link.event !== 'Facebook RSVP click')
   return (
     <Page section="event">
@@ -68,6 +71,7 @@ export default async function EventPage({ params }) {
         </div>
         <p className="eyebrow">{canceled ? 'Canceled show' : today ? 'Playing today' : 'Upcoming show'}</p>
         <h1>{show.bands.map((band) => band.name).join(' + ')}</h1>
+        {others && <p className="event-with">{others}</p>}
         <p className="event-venue">{show.venue.name}</p>
         <div className="event-facts">
           <div>
@@ -113,18 +117,25 @@ export default async function EventPage({ params }) {
         <ShareShow title={showTitle(show)} path={showPath(show)} showId={show.id} />
       </section>
       <section className="shell section-bottom event-more">
+        {show.about && !canceled && (
+          <div className="content-panel event-about">
+            <p className="eyebrow">About the show</p>
+            <h2>What to expect.</h2>
+            {show.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        )}
         <div className="content-panel">
           <p className="eyebrow">The lineup</p>
-          <h2>{show.bands.length === 1 ? 'Meet the band.' : 'Meet the bands.'}</h2>
-          {show.bands.map((band) => (
-            <div className="event-band" key={band.slug}>
-              <h3>{band.name}</h3>
-              <p>{getBand(band.slug)?.description}</p>
-              <div className="inline-links">
+          <h2>{lineup.length === 1 ? 'Meet the band.' : 'Meet the bands.'}</h2>
+          {lineup.map((band) => (
+            <div className="event-band" key={band.name}>
+              <h3>{band.name}{band.note && <span className="event-band-note"> · {band.note}</span>}</h3>
+              {(band.text || band.slug) && <p>{band.text || getBand(band.slug)?.description}</p>}
+              {band.slug && <div className="inline-links">
                 <Link href={`/bands/${band.slug}`}>About the band ↗</Link>
                 {getPerformance(band.slug) && <Link href={`/bands/${band.slug}#watch`}>Watch them live ↗</Link>}
                 <Link href={`/requests?band=${band.slug}`}>Request a song ↗</Link>
-              </div>
+              </div>}
             </div>
           ))}
         </div>

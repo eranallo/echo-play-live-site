@@ -137,6 +137,7 @@ export default function LinkHub({ hub }) {
           <div className="scene-section-bar hub-section-bar"><h2>Band links & fan desk</h2></div>
           <Suspense fallback={null}><LatestRecap band={company ? undefined : hub.slug} compact /></Suspense>
           {uploadsEnabled() && <Link className="hub-link" href={company?'/upload':`/upload?band=${hub.slug}`} prefetch={false}><span><strong>Share your photos & videos</strong><small>Got a good shot from a show? Send it to us.</small></span><span aria-hidden="true">↑</span></Link>}
+          <Link className="hub-link" href={`${showsHref(hub)}#follow-calendar`} prefetch={false}><span><strong>Follow our calendar</strong><small>New dates show up on your phone.</small></span><span aria-hidden="true">↗</span></Link>
           {hub.links.map(([label, detail, href]) => (
             <TrackedLink
               key={href}
