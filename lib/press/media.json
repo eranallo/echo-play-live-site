@@ -1,0 +1,399 @@
+{
+  "so-long-goodnight": {
+    "credits": {
+      "default": "Jules Villalobos",
+      "band.jpg": "Not recorded"
+    },
+    "pair": [
+      "live-vocals.jpg",
+      "live-front.jpg"
+    ],
+    "photos": [
+      {
+        "file": "band.jpg",
+        "label": "Full band",
+        "detail": "Band portrait",
+        "alt": "The five members of So Long Goodnight standing together in dark jackets under blue light",
+        "focus": [
+          50,
+          5
+        ]
+      },
+      {
+        "file": "live-vocals.jpg",
+        "label": "Vocals",
+        "detail": "James Harrah at Haltom Theater",
+        "alt": "So Long Goodnight’s James Harrah singing as fans reach toward the stage",
+        "focus": [
+          50,
+          40
+        ]
+      },
+      {
+        "file": "live-front.jpg",
+        "label": "Vocals, guitar and drums",
+        "detail": "At Haltom Theater",
+        "alt": "So Long Goodnight’s singer and guitarist at the front of the stage with the drums behind them",
+        "focus": [
+          50,
+          45
+        ]
+      },
+      {
+        "file": "live-crowd.jpg",
+        "label": "On stage with the crowd",
+        "detail": "At Texas Live!",
+        "alt": "So Long Goodnight on stage at Texas Live! with fans in the foreground",
+        "focus": [
+          50,
+          40
+        ]
+      },
+      {
+        "file": "detail.jpg",
+        "label": "Vocals, from below",
+        "detail": "At Texas Live!",
+        "alt": "So Long Goodnight’s vocalist leaning into the microphone",
+        "focus": [
+          50,
+          30
+        ]
+      },
+      {
+        "file": "cover.jpg",
+        "label": "Bass and guitar",
+        "detail": "Kevin Scott and Paul Seidler",
+        "alt": "So Long Goodnight’s bassist and guitarist playing together",
+        "focus": [
+          50,
+          42
+        ]
+      },
+      {
+        "file": "stage.jpg",
+        "label": "The view from the stage",
+        "detail": "At Texas Live!",
+        "alt": "So Long Goodnight facing the Texas Live! crowd from the stage",
+        "focus": [
+          50,
+          40
+        ]
+      }
+    ],
+    "logos": [
+      {
+        "file": "stacked-color",
+        "label": "Stacked, full color",
+        "on": "dark",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "stacked-white",
+        "label": "Stacked, white",
+        "on": "dark",
+        "formats": [
+          "png"
+        ]
+      },
+      {
+        "file": "stacked-black",
+        "label": "Stacked, black",
+        "on": "light",
+        "formats": [
+          "png"
+        ]
+      },
+      {
+        "file": "one-line-color",
+        "label": "One line, full color",
+        "on": "dark",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "one-line-white",
+        "label": "One line, white",
+        "on": "dark",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "one-line-black",
+        "label": "One line, black",
+        "on": "light",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      }
+    ]
+  },
+  "the-dick-beldings": {
+    "credits": {
+      "default": "Jeremy Morgan / HDP"
+    },
+    "pair": [
+      "band-outdoors.jpg",
+      "detail.jpg"
+    ],
+    "photos": [
+      {
+        "file": "band.jpg",
+        "label": "Full band",
+        "detail": "With the band banner",
+        "alt": "The Dick Beldings standing together in front of their colorful band banner",
+        "focus": [
+          50,
+          28
+        ]
+      },
+      {
+        "file": "band-outdoors.jpg",
+        "label": "Full band, outdoors",
+        "detail": "Plain, bright background",
+        "alt": "All five members of The Dick Beldings standing together outdoors",
+        "focus": [
+          50,
+          30
+        ]
+      },
+      {
+        "file": "detail.jpg",
+        "label": "Live on stage",
+        "detail": "At Magnolia Motor Lounge",
+        "alt": "The Dick Beldings playing beneath blue and yellow stage lights",
+        "focus": [
+          50,
+          35
+        ]
+      },
+      {
+        "file": "stage.jpg",
+        "label": "The view from the stage",
+        "detail": "Black and white",
+        "alt": "A black-and-white view from The Dick Beldings’ stage into the crowd",
+        "focus": [
+          50,
+          40
+        ]
+      }
+    ],
+    "logos": [
+      {
+        "file": "badge-color",
+        "label": "Badge, full color",
+        "on": "light",
+        "formats": [
+          "png"
+        ]
+      }
+    ]
+  },
+  "jambi": {
+    "credits": {
+      "default": "Jules Villalobos"
+    },
+    "pair": [
+      "live-vocals.jpg",
+      "live-guitar.jpg"
+    ],
+    "photos": [
+      {
+        "file": "band.jpg",
+        "label": "Full band",
+        "detail": "With the crowd at Granada Theater",
+        "alt": "All four members of Jambi posing with the Granada Theater crowd behind them",
+        "focus": [
+          50,
+          72
+        ]
+      },
+      {
+        "file": "cover.jpg",
+        "label": "Live on stage",
+        "detail": "At Granada Theater",
+        "alt": "Jambi performing beneath blue and white beams at Granada Theater",
+        "focus": [
+          50,
+          45
+        ]
+      },
+      {
+        "file": "live-vocals.jpg",
+        "label": "Vocals",
+        "detail": "At Granada Theater",
+        "alt": "Jambi’s vocalist leaning into the microphone under orange light",
+        "focus": [
+          50,
+          30
+        ]
+      },
+      {
+        "file": "live-guitar.jpg",
+        "label": "Guitar",
+        "detail": "At Granada Theater",
+        "alt": "Jambi’s guitarist playing in front of bright white stage lights",
+        "focus": [
+          50,
+          40
+        ]
+      },
+      {
+        "file": "live-drums.jpg",
+        "label": "Drums",
+        "detail": "At Granada Theater",
+        "alt": "Jambi’s drummer playing under warm stage light",
+        "focus": [
+          50,
+          45
+        ]
+      },
+      {
+        "file": "detail.jpg",
+        "label": "Guitar silhouette",
+        "detail": "At Granada Theater",
+        "alt": "Jambi’s guitarist silhouetted against a blue spotlight",
+        "focus": [
+          50,
+          35
+        ]
+      }
+    ],
+    "logos": [
+      {
+        "file": "logo-white",
+        "label": "White",
+        "on": "dark",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "logo-dark",
+        "label": "Dark",
+        "on": "light",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      }
+    ]
+  },
+  "elite": {
+    "credits": {
+      "default": "Jules Villalobos"
+    },
+    "pair": [
+      "band-live.jpg",
+      "detail.jpg"
+    ],
+    "photos": [
+      {
+        "file": "band.jpg",
+        "label": "Full band",
+        "detail": "With the crowd at Granada Theater",
+        "alt": "All four members of Elite posing with the Granada Theater crowd behind them",
+        "focus": [
+          50,
+          72
+        ]
+      },
+      {
+        "file": "band-live.jpg",
+        "label": "Full band, live",
+        "detail": "At Granada Theater",
+        "alt": "All four members of Elite on stage beneath crossing beams of light",
+        "focus": [
+          50,
+          60
+        ]
+      },
+      {
+        "file": "cover.jpg",
+        "label": "Live on stage",
+        "detail": "At Granada Theater",
+        "alt": "Elite on stage beneath white and amber lights at Granada Theater",
+        "focus": [
+          50,
+          35
+        ]
+      },
+      {
+        "file": "detail.jpg",
+        "label": "Vocals",
+        "detail": "At Granada Theater",
+        "alt": "Elite’s vocalist at the front of the stage under white lights",
+        "focus": [
+          50,
+          35
+        ]
+      },
+      {
+        "file": "live-drums.jpg",
+        "label": "From behind the drums",
+        "detail": "At Granada Theater",
+        "alt": "The view over Elite’s drummer to the vocalist and the crowd",
+        "focus": [
+          50,
+          50
+        ]
+      },
+      {
+        "file": "stage.jpg",
+        "label": "From the balcony",
+        "detail": "At Granada Theater",
+        "alt": "A wide view of Elite’s stage and audience from the balcony",
+        "focus": [
+          50,
+          55
+        ]
+      }
+    ],
+    "logos": [
+      {
+        "file": "logo-white",
+        "label": "White",
+        "on": "dark",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "logo-black",
+        "label": "Black",
+        "on": "light",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "name-only-white",
+        "label": "Name only, white",
+        "on": "dark",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "file": "name-only-black",
+        "label": "Name only, black",
+        "on": "light",
+        "formats": [
+          "png",
+          "svg"
+        ]
+      }
+    ]
+  }
+}

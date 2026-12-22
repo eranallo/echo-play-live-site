@@ -1,6 +1,6 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { crc32 } from 'node:zlib'
-import { bandKits } from '../lib/press/kit-content.mjs'
+import { bandKits, bioText, downloadName, KIT_EDITION, kitShortLink } from '../lib/press/kit-content.mjs'
 
 // Stored ZIP entries: PDFs/JPEGs/PNGs are already compressed. Standard headers
 // keep this build independent of a system zip command or an extra runtime package.
@@ -35,10 +35,16 @@ if (requestedSlugs.some(slug => !bandKits.some(kit => kit.slug === slug))) {
   throw new Error('Unknown band requested. Use a public band slug or omit arguments for all kits.')
 }
 for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlugs.includes(kit.slug))) {
-  const entries = []
-  for (const [source, name] of [[`press/kits/${kit.slug}.pdf`, 'band-kit.pdf'], ...['logo.png', 'cover.jpg', 'detail.jpg', 'stage.jpg'].map(file => [`press/bands/${kit.slug}/${file}`, file])]) entries.push([`${kit.slug}/${name}`, await readFile(new URL(source, publicRoot))])
-  entries.push([`${kit.slug}/bio.txt`, Buffer.from(`${kit.name}\n${kit.label}\n\n${kit.bio}\n\nBooking: ${kit.bookingEmail}\nhttps://echoplay.live/press/${kit.slug}\n`)])
-  entries.push([`${kit.slug}/READ-ME.txt`, Buffer.from(`${kit.name} — Echo Play Live press materials\nSeptember 2026\n\nIncludes the band kit, biography, logo and three selected images.\nKeep logos proportional and unaltered. Contact ${kit.bookingEmail} for higher-resolution photos, current stage plots and input lists.\n\nCurrent materials: https://echoplay.live/press/${kit.slug}\n`)])
+  // The same photos and logos as the download page, sorted into folders.
+  const asset = async (folder, file) => [`${kit.slug}/${folder}/${downloadName(kit.slug, file)}`, await readFile(new URL(`press/bands/${kit.slug}/${file}`, publicRoot))]
+  const entries = [
+    [`${kit.slug}/${kit.slug}-band-kit.pdf`, await readFile(new URL(`press/kits/${kit.slug}.pdf`, publicRoot))],
+    [`${kit.slug}/${kit.slug}-bio.txt`, Buffer.from(bioText(kit))],
+    ...(await Promise.all(kit.photos.map(({ file }) => asset('photos', file)))),
+    ...(await Promise.all(kit.logos.flatMap(({ files }) => files.map(({ file }) => asset('logos', file))))),
+  ]
+  const photoList = kit.photos.map(({ file, label, detail }) => `- ${downloadName(kit.slug, file)}: ${label}. ${detail}.`).join('\n')
+  entries.push([`${kit.slug}/READ-ME.txt`, Buffer.from(`${kit.name} press materials\nEcho Play Live, ${KIT_EDITION}\n\nPHOTOS\n${photoList}\n\nLOGOS\nPlease keep the shape and colors as they are.\n\nNEED SOMETHING ELSE?\nEmail ${kit.bookingEmail} for the current stage plot, input list, live video or a different file.\n\nThe latest files are always at https://${kitShortLink(kit.slug)}\n`)])
   await writeFile(new URL(`press/packs/${kit.slug}.zip`, publicRoot), archive(entries))
   console.log(`Built ${kit.slug} press pack (${entries.length} files)`)
 }

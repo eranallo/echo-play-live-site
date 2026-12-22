@@ -1,0 +1,261 @@
+{
+  "bands/elite/band-live.jpg": {
+    "bytes": 933221,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/elite/band.jpg": {
+    "bytes": 863046,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/elite/cover.jpg": {
+    "bytes": 747744,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/elite/detail.jpg": {
+    "bytes": 746233,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/elite/live-drums.jpg": {
+    "bytes": 1309965,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/elite/logo.png": {
+    "bytes": 9743,
+    "width": 962,
+    "height": 404
+  },
+  "bands/elite/logos/logo-black.png": {
+    "bytes": 95604,
+    "width": 3000,
+    "height": 1259
+  },
+  "bands/elite/logos/logo-black.svg": {
+    "bytes": 8196
+  },
+  "bands/elite/logos/logo-white.png": {
+    "bytes": 95002,
+    "width": 3000,
+    "height": 1259
+  },
+  "bands/elite/logos/logo-white.svg": {
+    "bytes": 8196
+  },
+  "bands/elite/logos/name-only-black.png": {
+    "bytes": 28018,
+    "width": 3000,
+    "height": 900
+  },
+  "bands/elite/logos/name-only-black.svg": {
+    "bytes": 916
+  },
+  "bands/elite/logos/name-only-white.png": {
+    "bytes": 25904,
+    "width": 3000,
+    "height": 900
+  },
+  "bands/elite/logos/name-only-white.svg": {
+    "bytes": 916
+  },
+  "bands/elite/stage.jpg": {
+    "bytes": 1198142,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/band.jpg": {
+    "bytes": 920449,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/cover.jpg": {
+    "bytes": 645799,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/detail.jpg": {
+    "bytes": 389281,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/live-drums.jpg": {
+    "bytes": 555658,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/live-guitar.jpg": {
+    "bytes": 454820,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/live-vocals.jpg": {
+    "bytes": 409964,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/jambi/logo.png": {
+    "bytes": 28721,
+    "width": 1200,
+    "height": 263
+  },
+  "bands/jambi/logos/logo-dark.png": {
+    "bytes": 38147,
+    "width": 3000,
+    "height": 657
+  },
+  "bands/jambi/logos/logo-dark.svg": {
+    "bytes": 4255
+  },
+  "bands/jambi/logos/logo-white.png": {
+    "bytes": 80070,
+    "width": 3000,
+    "height": 656
+  },
+  "bands/jambi/logos/logo-white.svg": {
+    "bytes": 4255
+  },
+  "bands/so-long-goodnight/band.jpg": {
+    "bytes": 538806,
+    "width": 3000,
+    "height": 1687
+  },
+  "bands/so-long-goodnight/cover.jpg": {
+    "bytes": 1419497,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/so-long-goodnight/detail.jpg": {
+    "bytes": 1036701,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/so-long-goodnight/live-crowd.jpg": {
+    "bytes": 894825,
+    "width": 3000,
+    "height": 1620
+  },
+  "bands/so-long-goodnight/live-front.jpg": {
+    "bytes": 709512,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/so-long-goodnight/live-vocals.jpg": {
+    "bytes": 805296,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/so-long-goodnight/logo.png": {
+    "bytes": 333913,
+    "width": 1200,
+    "height": 817
+  },
+  "bands/so-long-goodnight/logos/one-line-black.png": {
+    "bytes": 153394,
+    "width": 3000,
+    "height": 601
+  },
+  "bands/so-long-goodnight/logos/one-line-black.svg": {
+    "bytes": 223302
+  },
+  "bands/so-long-goodnight/logos/one-line-color.png": {
+    "bytes": 414451,
+    "width": 3000,
+    "height": 601
+  },
+  "bands/so-long-goodnight/logos/one-line-color.svg": {
+    "bytes": 224068
+  },
+  "bands/so-long-goodnight/logos/one-line-white.png": {
+    "bytes": 158188,
+    "width": 3000,
+    "height": 601
+  },
+  "bands/so-long-goodnight/logos/one-line-white.svg": {
+    "bytes": 223265
+  },
+  "bands/so-long-goodnight/logos/stacked-black.png": {
+    "bytes": 157432,
+    "width": 2683,
+    "height": 1824
+  },
+  "bands/so-long-goodnight/logos/stacked-color.png": {
+    "bytes": 1003357,
+    "width": 3000,
+    "height": 2042
+  },
+  "bands/so-long-goodnight/logos/stacked-color.svg": {
+    "bytes": 228749
+  },
+  "bands/so-long-goodnight/logos/stacked-white.png": {
+    "bytes": 228095,
+    "width": 2293,
+    "height": 1560
+  },
+  "bands/so-long-goodnight/stage.jpg": {
+    "bytes": 1443222,
+    "width": 3000,
+    "height": 2000
+  },
+  "bands/the-dick-beldings/band-outdoors.jpg": {
+    "bytes": 556278,
+    "width": 2048,
+    "height": 1365
+  },
+  "bands/the-dick-beldings/band.jpg": {
+    "bytes": 638413,
+    "width": 2048,
+    "height": 1365
+  },
+  "bands/the-dick-beldings/cover.jpg": {
+    "bytes": 727677,
+    "width": 2048,
+    "height": 1365
+  },
+  "bands/the-dick-beldings/detail.jpg": {
+    "bytes": 850374,
+    "width": 2048,
+    "height": 1365
+  },
+  "bands/the-dick-beldings/logo.png": {
+    "bytes": 2028232,
+    "width": 1200,
+    "height": 1197
+  },
+  "bands/the-dick-beldings/logos/badge-color.png": {
+    "bytes": 3083452,
+    "width": 3000,
+    "height": 2994
+  },
+  "bands/the-dick-beldings/stage.jpg": {
+    "bytes": 639022,
+    "width": 2048,
+    "height": 1365
+  },
+  "kits/elite.pdf": {
+    "bytes": 793188
+  },
+  "kits/jambi.pdf": {
+    "bytes": 786132
+  },
+  "kits/so-long-goodnight.pdf": {
+    "bytes": 1037823
+  },
+  "kits/the-dick-beldings.pdf": {
+    "bytes": 1761588
+  },
+  "packs/elite.zip": {
+    "bytes": 6858829
+  },
+  "packs/jambi.zip": {
+    "bytes": 4292824
+  },
+  "packs/so-long-goodnight.zip": {
+    "bytes": 10906218
+  },
+  "packs/the-dick-beldings.zip": {
+    "bytes": 7532785
+  }
+}

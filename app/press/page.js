@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Page, Intro } from '@/components/SiteParts'
-import { bandKits, kitPdfPath, kitAssetPath } from '@/lib/press/kit-content.mjs'
+import { bandKits, kitAssetPath, kitDownloadsPath } from '@/lib/press/kit-content.mjs'
 import { FAQ_PRESS } from '@/lib/faqs'
-import TrackedLink from '@/components/TrackedLink'
 export default function PressPage() {
   return (
     <Page section="press">
@@ -33,15 +32,11 @@ export default function PressPage() {
                 aria-label={`Explore ${kit.name} band kit`}
               >
                 <Image
-                  src={kitAssetPath(kit.slug, 'cover.jpg')}
-                  alt={
-                    kit.slug === 'the-dick-beldings'
-                      ? 'The Dick Beldings band portrait'
-                      : `${kit.name} live on stage`
-                  }
+                  src={kitAssetPath(kit.slug, kit.bandPhoto.file)}
+                  alt={kit.bandPhoto.alt}
                   fill
                   sizes="(max-width: 650px) 90vw, (max-width: 900px) 65vw, (max-width: 1100px) 150px, 480px"
-                  style={{ objectFit: 'cover', objectPosition: kit.coverPosition }}
+                  style={{ objectFit: 'cover', objectPosition: `${kit.bandPhoto.focus[0]}% ${kit.bandPhoto.focus[1]}%` }}
                 />
               </Link>
               <div className="press-kit-copy">
@@ -52,15 +47,9 @@ export default function PressPage() {
                   <Link className="button" href={`/press/${kit.slug}`}>
                     View band kit ↗
                   </Link>
-                  <TrackedLink
-                    className="text-link"
-                    href={kitPdfPath(kit.slug)}
-                    event="Press download"
-                    band={kit.slug}
-                    download
-                  >
-                    3-page PDF ↓
-                  </TrackedLink>
+                  <Link className="text-link" href={kitDownloadsPath(kit.slug)}>
+                    Photos, logos & bio ↓
+                  </Link>
                 </div>
               </div>
             </article>
