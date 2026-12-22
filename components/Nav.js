@@ -19,7 +19,7 @@ export default function Nav() {
     <header className="site-header">
       <div className="nav-inner">
         <Link className="wordmark" href="/" aria-label="Echo Play Live home">
-          <BrandLogo size={44} />
+          <BrandLogo size={44} compact />
           <span className="scene-wordmark">Echo Play Live</span>
         </Link>
         <div className="nav-actions">
