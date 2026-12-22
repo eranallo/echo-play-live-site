@@ -11,7 +11,7 @@ const desktop = [...bands.matchAll(/heroVideo: '([^']+)'/g)].map((m) => m[1])
 const mobile = [...bands.matchAll(/heroVideoMobile: '([^']+)'/g)].map((m) => m[1])
 
 test('every band with a hero video also has a lighter phone version', () => {
-  assert.equal(desktop.length, 3)
+  assert.equal(desktop.length, 4)
   assert.equal(mobile.length, desktop.length)
   for (const src of desktop) {
     assert.ok(mobile.includes(src.replace('hero.mp4', 'hero-mobile.mp4')), src)

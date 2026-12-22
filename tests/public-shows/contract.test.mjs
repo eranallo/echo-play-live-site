@@ -145,6 +145,7 @@ test('only allowlisted public fields survive and canceled shows suppress tickets
         'ticket',
         'reservation',
         'rsvp',
+        'slug',
         'ticketNote',
         'timeZone',
         'venue',

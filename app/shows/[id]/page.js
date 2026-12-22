@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/public/seo.mjs'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Page } from '@/components/SiteParts'
 import ShareShow from '@/components/ShareShow'
@@ -7,8 +8,11 @@ import TrackedLink from '@/components/TrackedLink'
 import ShowPurchaseLinks from '@/components/ShowPurchaseLinks'
 import FanSignup from '@/components/FanSignup'
 import { getPublicShow } from '@/lib/public/show-detail'
-import { showPath, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
-import { publicShowToEventJsonLd } from '@/lib/public/shows-contract.mjs'
+import { showAddress, showPath, showPurchaseLinks, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
+import { chicagoDate, publicShowToEventJsonLd } from '@/lib/public/shows-contract.mjs'
+import { bandCardPhoto } from '@/lib/public/band-photos.mjs'
+import { getPerformance } from '@/lib/public/performances.mjs'
+import { getBand } from '@/lib/bands'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -27,7 +31,13 @@ export default async function EventPage({ params }) {
   if (!result.ok) throw new Error('Show details are temporarily unavailable')
   if (!result.show) notFound()
   const show = result.show
+  // Older links (coded, or shared before a venue or lineup change) forward to
+  // the current address. Temporary on purpose: the address can change again.
+  if (id !== showAddress(show)) redirect(showPath(show))
   const canceled = show.state === 'canceled'
+  const today = show.date === chicagoDate()
+  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([show.venue.name, show.venue.address].filter(Boolean).join(', '))}`
+  const hasEntryLink = showPurchaseLinks(show).some((link) => link.event !== 'Facebook RSVP click')
   return (
     <Page section="event">
       <script
@@ -40,7 +50,23 @@ export default async function EventPage({ params }) {
         <Link className="text-link" href="/shows" prefetch={false}>
           ← All shows
         </Link>
-        <p className="eyebrow">{canceled ? 'Canceled show' : 'Upcoming show'}</p>
+        <div className="event-photos" data-count={show.bands.length}>
+          {show.bands.map((band) => (
+            <div className="event-photo" key={band.slug}>
+              <Image
+                src={bandCardPhoto(band.slug)}
+                alt={band.name}
+                fill
+                priority
+                quality={60}
+                sizes={show.bands.length === 1 ? '(max-width: 1100px) 100vw, 960px' : '(max-width: 1100px) 50vw, 480px'}
+                style={{ objectFit: 'cover', objectPosition: 'center 30%' }}
+              />
+              {show.bands.length > 1 && <span aria-hidden="true">{band.name}</span>}
+            </div>
+          ))}
+        </div>
+        <p className="eyebrow">{canceled ? 'Canceled show' : today ? 'Playing today' : 'Upcoming show'}</p>
         <h1>{show.bands.map((band) => band.name).join(' + ')}</h1>
         <p className="event-venue">{show.venue.name}</p>
         <div className="event-facts">
@@ -48,11 +74,12 @@ export default async function EventPage({ params }) {
             <span>Date</span>
             <strong>{showDate(show)}</strong>
           </div>
+          {show.doorsTime && <div><span>Doors</span><strong>{showTime({ ...show, startTime: show.doorsTime })}</strong></div>}
           <div>
             <span>Start time</span>
             <strong>{showTime(show)}</strong>
           </div>
-          {show.doorsTime && <div><span>Doors</span><strong>{showTime({ ...show, startTime: show.doorsTime })}</strong></div>}
+          {show.venue.ageRestriction && <div><span>Ages</span><strong>{show.venue.ageRestriction}</strong></div>}
         </div>
         {canceled ? (
           <div className="quiet-state">
@@ -60,50 +87,55 @@ export default async function EventPage({ params }) {
             <p>For ticket or refund questions, contact the ticket provider or venue.</p>
           </div>
         ) : (
-          <div className="button-row event-actions">
-            <ShowPurchaseLinks show={show} />
-            <TrackedLink
-              className="button button-outline"
-              href={`${showPath(show)}/calendar`}
-              event="Calendar download"
-              showId={show.id}
-              download
-            >
-              {show.startTime ? 'Add to calendar ↓' : 'Save the date ↓'}
-            </TrackedLink>
-          </div>
+          <>
+            <div className="button-row event-actions">
+              <ShowPurchaseLinks show={show} secondaryClassName="button button-outline" />
+              <TrackedLink
+                className="button button-outline"
+                href={`${showPath(show)}/calendar`}
+                event="Calendar download"
+                showId={show.id}
+                download
+              >
+                {show.startTime ? 'Add to calendar ↓' : 'Save the date ↓'}
+              </TrackedLink>
+              <a className="button button-outline" href={directions} target="_blank" rel="noopener noreferrer">
+                Get directions ↗
+              </a>
+            </div>
+            {!hasEntryLink && (
+              <p className="form-note event-note">
+                We don’t have a ticket link for this one yet. Check with {show.venue.name} before you head out.
+              </p>
+            )}
+          </>
         )}
         <ShareShow title={showTitle(show)} path={showPath(show)} showId={show.id} />
       </section>
       <section className="shell section-bottom event-more">
         <div className="content-panel">
           <p className="eyebrow">The lineup</p>
-          <h2>Meet the bands.</h2>
-          <div className="inline-links">
-            {show.bands.map((band) => (
-              <Link key={band.slug} href={`/bands/${band.slug}`}>
-                {band.name} ↗
-              </Link>
-            ))}
-          </div>
+          <h2>{show.bands.length === 1 ? 'Meet the band.' : 'Meet the bands.'}</h2>
+          {show.bands.map((band) => (
+            <div className="event-band" key={band.slug}>
+              <h3>{band.name}</h3>
+              <p>{getBand(band.slug)?.description}</p>
+              <div className="inline-links">
+                <Link href={`/bands/${band.slug}`}>About the band ↗</Link>
+                {getPerformance(band.slug) && <Link href={`/bands/${band.slug}#watch`}>Watch them live ↗</Link>}
+                <Link href={`/requests?band=${band.slug}`}>Request a song ↗</Link>
+              </div>
+            </div>
+          ))}
         </div>
         <div className="content-panel">
           <p className="eyebrow">Before you go</p>
           <h2>Plan your night.</h2>
-          {show.venue.address && <p>{show.venue.address}</p>}
-          {show.venue.ageRestriction && <p>Venue age policy: {show.venue.ageRestriction}</p>}
+          <p>{[show.venue.name, show.venue.address].filter(Boolean).join(' · ')}</p>
           <p>
             Check with the venue for the latest entry requirements, parking, and accessibility
             information.
           </p>
-          <a
-            className="text-link"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([show.venue.name, show.venue.address].filter(Boolean).join(', '))}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Find {show.venue.name} on Maps ↗
-          </a>
         </div>
       </section>
       <FanSignup bandSlug={show.bands.length === 1 ? show.bands[0].slug : ''} />

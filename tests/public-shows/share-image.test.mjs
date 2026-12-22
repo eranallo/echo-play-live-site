@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
+import { bandsList } from '../../lib/bands.js'
 import { showCardText, showShareImagePath } from '../../lib/public/show-presentation.mjs'
 
 const show = {
@@ -34,4 +35,10 @@ test('show pages point their share preview at the show image, not the band image
   const image = await readFile(new URL('../../app/shows/[id]/opengraph-image.js', import.meta.url), 'utf8')
   assert.match(image, /\/\^\[a-z0-9-\]\{1,60\}\$\//, 'band photo path is limited to plain slugs')
   assert.match(image, /hero-video-poster\.jpg/, 'uses the text-free live shot, not the band social card')
+})
+
+test('every band on the site has a photo for its share image', async () => {
+  for (const { slug } of bandsList.filter((band) => !band.hidden)) {
+    await access(new URL(`../../public/bands/${slug}/hero-video-poster.jpg`, import.meta.url))
+  }
 })

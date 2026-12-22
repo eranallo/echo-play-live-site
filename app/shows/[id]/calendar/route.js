@@ -1,5 +1,6 @@
 import { getPublicShow } from '@/lib/public/show-detail'
 import { showCalendar } from '@/lib/public/show-calendar.mjs'
+import { showAddress } from '@/lib/public/show-presentation.mjs'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 export async function GET(request, { params }) {
@@ -12,7 +13,7 @@ export async function GET(request, { params }) {
     headers: {
       ...headers,
       'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': `attachment; filename="echo-play-live-${id}.ics"`,
+      'Content-Disposition': `attachment; filename="echo-play-live-${showAddress(result.show)}.ics"`,
     },
   })
 }
