@@ -44,7 +44,8 @@ export default async function BandPage({ params }) {
           }
           fill
           priority
-          sizes="100vw"
+          fetchPriority="high"
+          sizes="(max-width: 1000px) 100vw, 1000px"
           style={{ objectFit: 'cover', objectPosition: band.heroObjectPosition || 'center' }}
         />
         {band.heroVideo && (
@@ -52,8 +53,7 @@ export default async function BandPage({ params }) {
             key={band.slug}
             src={band.heroVideo}
             mobileSrc={band.heroVideoMobile}
-            poster={band.heroPhoto}
-            objectPosition={band.heroObjectPosition || 'center'}
+            objectPosition={band.heroVideoPosition || band.heroObjectPosition || 'center'}
           />
         )}
         <div className="shell">

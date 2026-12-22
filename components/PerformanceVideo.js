@@ -39,7 +39,7 @@ export default function PerformanceVideo({ performance, slug, sectionId = 'watch
             onLoad={(event) => event.currentTarget.focus()}
           />
         ) : (
-          <button ref={playButton} className="performance-play" onClick={play} aria-label={`Play ${title}`}>
+          <button ref={playButton} className="performance-play" onClick={play} aria-label={`Watch the performance: ${title}`}>
             <Image src={performance.poster} alt="" fill sizes="(max-width: 760px) 92vw, 1120px" style={{ objectFit: 'cover' }} />
             <span className="performance-shade" />
             <span className="performance-play-icon" aria-hidden="true">▶</span>

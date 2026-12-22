@@ -13,13 +13,15 @@
 | Photo and logo lists, labels and alt text | `lib/press/media.json` |
 | Real pixel and file sizes (generated, don't edit) | `lib/press/media-sizes.json` |
 
-**Photo rule:** the first photo in every band's list is `band.jpg`, labeled "Full band", and it must show the whole band. It leads the kit page, download page, PDF and press hub, and it is what `/api/press/<band>/photo` sends. Label every other photo for what it really shows. `cover.jpg` is website artwork (home page, QR pages, sidebar), so it doesn't need to be the full band.
+**Photo rule:** the first photo in every band's list is `band.jpg`, labeled "Full band", and it must show the whole band. It leads the kit page, download page, PDF and press hub, and it is what `/api/press/<band>/photo` sends. Label every other photo for what it really shows. `cover.jpg` is website artwork, so it doesn't need to be the full band.
+
+**Photo on cards, side menus, QR pages and link previews:** `lib/public/band-photos.mjs` picks it. It uses `cover.jpg` unless a band names another file. So Long Goodnight uses `band.jpg`, because its `cover.jpg` shows only Paul and Kevin.
 
 **To change a photo, logo, fact or bio:**
 
 1. Edit the files above. Add photos up to 3000 pixels wide and never enlarge them.
-2. Change `KIT_REVISION` every time a photo or logo is replaced under the same file name. Otherwise the pages keep showing the saved copy of the old picture. For a new edition, also update `KIT_EDITION` and each `modifiedDate`.
-3. Run these in order: `node scripts/build-band-kits.mjs`, `node scripts/build-press-packs.mjs`, `node scripts/build-press-sizes.mjs`. If a `logo.png` or `cover.jpg` changed, also run `node scripts/build-social-images.mjs`.
+2. Change `KIT_REVISION` (in `lib/press/revision.mjs`) every time a photo or logo is replaced under the same file name. Otherwise the pages keep showing the saved copy of the old picture. For a new edition, also update `KIT_EDITION` and each `modifiedDate`.
+3. Run these in order: `node scripts/build-band-kits.mjs`, `node scripts/build-press-packs.mjs`, `node scripts/build-press-sizes.mjs`. If a `logo.png`, `cover.jpg` or So Long Goodnight's `band.jpg` changed, also run `node scripts/build-social-images.mjs`.
 4. Look at every PDF page, then run `npm test`. `tests/copy/press-kits.test.mjs` catches wrong sizes, files missing from a ZIP, private details and broken easy links.
 
 **Keep out of the kits:** phone numbers, rates, W-9s, contracts, photo credits (Evan, September 14), any mention of backing tracks, and stage plots or riders that aren't final. The December 2026 tech riders are drafts, so the kits ask people to email for the stage plot and input list.

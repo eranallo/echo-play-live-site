@@ -1,5 +1,7 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { publicBandPresentation } from '@/lib/public/bands-presentation'
+import { bandCardPhoto } from '@/lib/public/band-photos.mjs'
 
 export function PortalBox({ title, children, className = '' }) {
   return <section className={`portal-box ${className}`}>
@@ -45,7 +47,7 @@ export default function PortalSidebar({ section = 'bands', band }) {
     </PortalBox>}
     {section !== 'privacy' && section !== 'upload' && <PortalBox title={band ? 'More from the roster' : 'Artist directory'}>
       <div className="portal-directory">{publicBandPresentation.filter(item => item.slug !== band?.slug).map(item => <Link key={item.slug} href={`/bands/${item.slug}`}>
-        <img src={`/press/bands/${item.slug}/cover.jpg`} width="40" height="40" alt="" loading="lazy" />
+        <Image src={bandCardPhoto(item.slug)} width={40} height={40} alt="" />
         <span>{item.name}</span><span aria-hidden="true">›</span>
       </Link>)}</div>
     </PortalBox>}

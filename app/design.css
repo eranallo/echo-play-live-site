@@ -669,6 +669,11 @@ img {
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.band-header-video.is-playing {
+  opacity: 1;
 }
 .band-header-motion {
   position: absolute;
@@ -957,6 +962,10 @@ img {
   display: block;
   font-size: 13px;
   margin: 0 0 10px;
+}
+/* The signup panel is dark, where the usual muted gray disappears. */
+.fan-signup-form .muted {
+  color: inherit;
 }
 .fan-signup-form > input {
   width: 100%;

@@ -32,7 +32,6 @@ test('band header picks the phone file on small screens and never preloads', () 
   const header = read('components/BandHeaderVideo.js')
   assert.match(header, /preload="none"/)
   assert.match(header, /media=\{MOBILE_VIDEO_QUERY\}/)
-  assert.match(header, /poster=\{poster\}/)
   assert.match(read('app/bands/[slug]/page.js'), /mobileSrc=\{band\.heroVideoMobile\}/)
   assert.doesNotMatch(read('components/band/BandHero.js'), /preload="auto"/)
 })
@@ -41,4 +40,13 @@ test('a skipped phone source does not switch the video off', () => {
   const header = read('components/BandHeaderVideo.js')
   assert.match(header, /event\.target === event\.currentTarget/)
   assert.doesNotMatch(header, /<video[^>]*\n(?:[^>]*\n)*?\s*onError=\{\(\) => setFailed\(true\)\}/)
+})
+
+test('the band photo loads first and the video waits for the page', () => {
+  const header = read('components/BandHeaderVideo.js')
+  // A poster would download the full-size photo a second time.
+  assert.doesNotMatch(header, /poster=/)
+  assert.match(header, /addEventListener\('load'/)
+  assert.match(header, /onPlaying=\{\(\) => setStarted\(true\)\}/)
+  assert.match(read('app/bands/[slug]/page.js'), /priority\s+fetchPriority="high"/)
 })

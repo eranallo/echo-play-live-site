@@ -21,8 +21,8 @@ export default function HomePage() {
   return (
     <Page className="scene-home">
       <section className="home-hero" aria-labelledby="home-title">
-        <Image src={HOME_HERO.image} alt={HOME_HERO.imageAlt} fill priority
-          sizes="(max-width: 1280px) 100vw, 1280px" style={{ objectFit: 'cover', objectPosition: 'center 40%' }} />
+        <Image src={HOME_HERO.image} alt={HOME_HERO.imageAlt} fill priority fetchPriority="high"
+          sizes="(max-width: 1280px) 100vw, 1280px" style={{ objectFit: 'cover', objectPosition: HOME_HERO.imagePosition }} />
         <div className="home-hero-copy">
           <p className="eyebrow">{HOME_HERO.eyebrow}</p>
           <h1 id="home-title">{HOME_HERO.title}</h1>
