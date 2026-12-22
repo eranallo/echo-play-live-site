@@ -45,6 +45,7 @@ export default async function BandPage({ params }) {
           fill
           priority
           fetchPriority="high"
+          quality={60}
           sizes="(max-width: 1000px) 100vw, 1000px"
           style={{ objectFit: 'cover', objectPosition: band.heroObjectPosition || 'center' }}
         />

@@ -21,7 +21,7 @@ export default function HomePage() {
   return (
     <Page className="scene-home">
       <section className="home-hero" aria-labelledby="home-title">
-        <Image src={HOME_HERO.image} alt={HOME_HERO.imageAlt} fill priority fetchPriority="high"
+        <Image src={HOME_HERO.image} alt={HOME_HERO.imageAlt} fill priority fetchPriority="high" quality={60}
           sizes="(max-width: 1280px) 100vw, 1280px" style={{ objectFit: 'cover', objectPosition: HOME_HERO.imagePosition }} />
         <div className="home-hero-copy">
           <p className="eyebrow">{HOME_HERO.eyebrow}</p>
@@ -66,7 +66,7 @@ export default function HomePage() {
           {bands.map((band) => <li key={band.slug}>
             <Link className="home-band-card" href={band.href}>
               <span className="home-band-image">
-                <Image src={band.image} alt="" fill sizes="(max-width: 650px) 92vw, (max-width: 1000px) 46vw, 300px" style={{ objectFit: 'cover' }} />
+                <Image src={band.image} alt="" fill sizes="(max-width: 380px) 92vw, (max-width: 1000px) 46vw, 300px" style={{ objectFit: 'cover' }} />
                 <span className="scene-feature-tag">{band.kind}</span>
               </span>
               <span className="home-band-text">

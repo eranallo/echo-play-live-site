@@ -56,6 +56,8 @@ const nextConfig = {
     ]
   },
   images: {
+    // 60 is for the big header photos, which sit under a dark overlay.
+    qualities: [60, 75],
     localPatterns: [
       { pathname: '/**', search: '' },
       { pathname: '/press/bands/**', search: `?v=${KIT_REVISION}` },
