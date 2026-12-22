@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 import { newsletterForm, validNewsletterForm } from './lib/public/newsletter-config.mjs'
-import { KIT_REVISION } from './lib/press/kit-content.mjs'
+import { bandKits, KIT_REVISION, kitDownloadsPath } from './lib/press/kit-content.mjs'
 
 const CSP = [
   "default-src 'self'",
@@ -37,12 +37,20 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/press/[slug]': ['./public/press/kits/*.pdf'],
     '/api/press/[slug]/photo': [
-      './public/press/bands/*/cover.jpg',
+      './public/press/bands/*/band.jpg',
     ],
     '/shows/[id]/opengraph-image': ['./public/bands/*/hero-video-poster.jpg'],
   },
   async redirects() {
-    return [{ source: '/book', destination: '/contact', permanent: true }]
+    // Easy band kit links for emails. Temporary redirects, so they can point somewhere new later.
+    const epk = (name, slug) => ({ source: `/epk/${name}`, destination: kitDownloadsPath(slug), permanent: false })
+    return [
+      { source: '/book', destination: '/contact', permanent: true },
+      { source: '/epk', destination: '/press', permanent: false },
+      ...bandKits.map(({ slug }) => epk(slug, slug)),
+      epk('slgn', 'so-long-goodnight'),
+      epk('dick-beldings', 'the-dick-beldings'),
+    ]
   },
   images: {
     localPatterns: [
