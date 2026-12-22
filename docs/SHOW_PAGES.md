@@ -13,11 +13,11 @@ Each published show has its own page with a band photo, date, doors, start time,
 
 ## Where the buttons come from
 
-| Button | Airtable field in SHOWS |
+| Button | What it needs in the Airtable SHOWS table |
 |---|---|
-| Buy Tickets | Ticket link |
-| Table Reservation | Table reservation link |
-| RSVP on Facebook | Facebook event link |
+| Buy Tickets | The ticket link |
+| Table Reservation | The table reservation link |
+| RSVP on Facebook | The Facebook event link |
 | Get directions | The venue's name and address |
 
 Tickets come first and get the filled button. With no ticket or table link, the page tells people to check with the venue. When two bands share a bill, put the same links on both rows.
