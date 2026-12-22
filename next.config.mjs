@@ -46,6 +46,9 @@ const nextConfig = {
     const epk = (name, slug) => ({ source: `/epk/${name}`, destination: kitDownloadsPath(slug), permanent: false })
     return [
       { source: '/book', destination: '/contact', permanent: true },
+      // The booking form lives at /contact, but people type these.
+      { source: '/booking', destination: '/contact', permanent: false },
+      { source: '/bookings', destination: '/contact', permanent: false },
       { source: '/epk', destination: '/press', permanent: false },
       ...bandKits.map(({ slug }) => epk(slug, slug)),
       epk('slgn', 'so-long-goodnight'),
@@ -53,6 +56,8 @@ const nextConfig = {
     ]
   },
   images: {
+    // 60 is for the big header photos, which sit under a dark overlay.
+    qualities: [60, 75],
     localPatterns: [
       { pathname: '/**', search: '' },
       { pathname: '/press/bands/**', search: `?v=${KIT_REVISION}` },

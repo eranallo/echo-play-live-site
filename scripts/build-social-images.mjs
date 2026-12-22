@@ -2,6 +2,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { createElement as h } from 'react'
 import { ImageResponse } from 'next/og.js'
 import { bandKits } from '../lib/press/kit-content.mjs'
+import { bandCardPhoto } from '../lib/public/band-photos.mjs'
 
 const font = await readFile('app/fonts/CabinetGrotesk-Bold.ttf')
 const bodyFont = await readFile('app/fonts/DMSans-Regular.ttf')
@@ -10,7 +11,7 @@ const data = async (file, type = 'png') => `data:image/${type};base64,${(await r
 await mkdir('public/social', { recursive: true })
 for (const kit of bandKits) {
   const [photo, logo, seal] = await Promise.all([
-    data(`public/press/bands/${kit.slug}/cover.jpg`, 'jpeg'),
+    data(`public${bandCardPhoto(kit.slug).split('?')[0]}`, 'jpeg'),
     data(`public/press/bands/${kit.slug}/logo.png`),
     data('public/brand/epl-seal-white.png'),
   ])

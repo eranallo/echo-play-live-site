@@ -6,9 +6,14 @@ import { useEffect, useRef, useState } from 'react'
 // everything else gets the 720p file. The first <source> that matches wins.
 export const MOBILE_VIDEO_QUERY = '(max-width: 900px)'
 
-export default function BandHeaderVideo({ src, mobileSrc, poster, objectPosition }) {
+// The band photo sits underneath and shows first. The video waits until the page
+// has finished loading, then fades in once it is really playing, so it never
+// competes with the photo for a slow phone connection.
+export default function BandHeaderVideo({ src, mobileSrc, objectPosition }) {
   const videoRef = useRef(null)
   const [motionAllowed, setMotionAllowed] = useState(false)
+  const [pageLoaded, setPageLoaded] = useState(false)
+  const [started, setStarted] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -20,7 +25,17 @@ export default function BandHeaderVideo({ src, mobileSrc, poster, objectPosition
     return () => preference.removeEventListener('change', update)
   }, [])
 
-  if (!motionAllowed || failed) return null
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      setPageLoaded(true)
+      return
+    }
+    const loaded = () => setPageLoaded(true)
+    window.addEventListener('load', loaded, { once: true })
+    return () => window.removeEventListener('load', loaded)
+  }, [])
+
+  if (!motionAllowed || !pageLoaded || failed) return null
 
   function togglePlayback() {
     const video = videoRef.current
@@ -33,8 +48,7 @@ export default function BandHeaderVideo({ src, mobileSrc, poster, objectPosition
     <>
       <video
         ref={videoRef}
-        className="band-header-video"
-        poster={poster}
+        className={`band-header-video${started ? ' is-playing' : ''}`}
         style={{ objectPosition }}
         autoPlay
         muted
@@ -43,6 +57,7 @@ export default function BandHeaderVideo({ src, mobileSrc, poster, objectPosition
         preload="none"
         aria-hidden="true"
         onPlay={() => setPlaying(true)}
+        onPlaying={() => setStarted(true)}
         onPause={() => setPlaying(false)}
         // A skipped <source> (the phone file on desktop) fires "error" too, and
         // React bubbles it here. Only the video's own error turns motion off.
@@ -56,7 +71,6 @@ export default function BandHeaderVideo({ src, mobileSrc, poster, objectPosition
       <button
         type="button"
         className="band-header-motion"
-        aria-label={playing ? 'Pause background video' : 'Play background video'}
         onClick={togglePlayback}
       >
         <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>
