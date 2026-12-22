@@ -178,7 +178,7 @@ export default function LinkHub({ hub }) {
         <HubShare name={hub.name} path={hub.path} slug={hub.slug} />
         <footer className="hub-footer">
           <Link href="/" aria-label="Echo Play Live home">
-            <BrandLogo variant="white" size={65} />
+            <BrandLogo variant="white" size={65} compact />
           </Link>
           <p>Thanks for supporting live music.</p>
           <Link href="/">Visit echoplay.live ↗</Link>

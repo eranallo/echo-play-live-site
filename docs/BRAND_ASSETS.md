@@ -1,5 +1,11 @@
 # Echo Play Live brand assets
 
+## Small website logo
+
+**Approved by Evan, September 9, 2026; published December 22, 2026.** Use the cleaner seal only where the logo is small, and the original vector everywhere else. The 44px header logo and the 65px QR page footer mark use `BrandLogo compact`, which loads `public/brand/epl-seal-small-white.svg`. The site footer, press downloads, PDFs, share images and icons keep the original artwork.
+
+The small seal is built from the original file with `node scripts/build-small-logo.mjs`: same lettering, date and woven records, with six fine groove lines removed and the remaining strokes slightly heavier.
+
 ## Selected website treatment — September 9, 2026
 
 **Approved by Evan:** Cabinet Grotesk as the primary website font and the After Hours palette. **Web implementation choice:** DM Sans as its secondary for body copy, navigation, forms and controls. This supersedes the September 7 website type/color treatment below; original artwork and source files remain authoritative and preserved.
