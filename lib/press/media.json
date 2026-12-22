@@ -2,32 +2,41 @@
   "so-long-goodnight": {
     "credits": {
       "default": "Jules Villalobos",
-      "band.jpg": "Not recorded",
-      "live-front.jpg": "Not recorded"
+      "band.jpg": "Not recorded"
     },
     "pair": [
-      "detail.jpg",
-      "live-crowd.jpg"
+      "live-vocals.jpg",
+      "live-front.jpg"
     ],
     "photos": [
       {
         "file": "band.jpg",
         "label": "Full band",
-        "detail": "All five on stage at The District",
-        "alt": "All five members of So Long Goodnight on stage in front of a large screen with the band’s logo",
+        "detail": "Band portrait",
+        "alt": "The five members of So Long Goodnight standing together in dark jackets under blue light",
         "focus": [
           50,
-          100
+          5
+        ]
+      },
+      {
+        "file": "live-vocals.jpg",
+        "label": "Vocals",
+        "detail": "James Harrah at Haltom Theater",
+        "alt": "So Long Goodnight’s James Harrah singing as fans reach toward the stage",
+        "focus": [
+          50,
+          40
         ]
       },
       {
         "file": "live-front.jpg",
-        "label": "Vocals, guitar, bass and drums",
-        "detail": "At The District",
-        "alt": "So Long Goodnight’s singer and guitarist raising their arms in front of the band’s logo on a big screen",
+        "label": "Vocals, guitar and drums",
+        "detail": "At Haltom Theater",
+        "alt": "So Long Goodnight’s singer and guitarist at the front of the stage with the drums behind them",
         "focus": [
           50,
-          70
+          45
         ]
       },
       {
@@ -42,7 +51,7 @@
       },
       {
         "file": "detail.jpg",
-        "label": "Vocals",
+        "label": "Vocals, from below",
         "detail": "At Texas Live!",
         "alt": "So Long Goodnight’s vocalist leaning into the microphone",
         "focus": [

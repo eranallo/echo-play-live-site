@@ -1,6 +1,6 @@
 # Band kits
 
-**Current edition: December 2026** (`KIT_REVISION` `20261222-full-band`). The newest release notes are at the bottom of this file.
+**Current edition: December 2026** (`KIT_REVISION` `20261222-regular-lineup`). The newest release notes are at the bottom of this file.
 
 ## How the kits work now
 
@@ -18,7 +18,7 @@
 **To change a photo, logo, fact or bio:**
 
 1. Edit the files above. Add photos up to 3000 pixels wide and never enlarge them.
-2. For a new edition, update `KIT_EDITION`, `KIT_REVISION` and each `modifiedDate`.
+2. Change `KIT_REVISION` every time a photo or logo is replaced under the same file name. Otherwise the pages keep showing the saved copy of the old picture. For a new edition, also update `KIT_EDITION` and each `modifiedDate`.
 3. Run these in order: `node scripts/build-band-kits.mjs`, `node scripts/build-press-packs.mjs`, `node scripts/build-press-sizes.mjs`. If a `logo.png` or `cover.jpg` changed, also run `node scripts/build-social-images.mjs`.
 4. Look at every PDF page, then run `npm test`. `tests/copy/press-kits.test.mjs` catches wrong sizes, files missing from a ZIP, private details and broken easy links.
 
@@ -97,8 +97,9 @@ All 12 final PDF pages were rendered and visually inspected. The only rendered d
 
 Evan asked for the kits to match what venues ask for by email, after noticing that So Long Goodnight's "high-resolution press photo" showed only Paul and Kevin.
 
-- **Photos:** each kit now leads with a real full-band photo, and every photo is labeled and can be downloaded on its own. So Long Goodnight's comes from The District at Willow Park (November 13, 2026). It was cropped, and two young bystanders in the background were covered with grass and shrubs from the same photo. Nobody in the band was changed. Jambi's and Elite's come from Granada Theater (July 10, 2026). The Dick Beldings' is the same portrait from a cleaner original.
+- **Photos:** each kit now leads with a real full-band photo, and every photo is labeled and can be downloaded on its own. So Long Goodnight's is the January 2024 band portrait from Evan's 2025 press kit, and its other new live photos come from Haltom Theater (June 12, 2026). Jambi's and Elite's come from Granada Theater (July 10, 2026). The Dick Beldings' is the same portrait from a cleaner original.
+- **Fill-in musicians:** kits show and list the regular lineup only. Robin Ranallo fills in on vocals for So Long Goodnight, so the kit features James Harrah (Evan, December 22). Don't use photos from The District show, because Robin sang that night.
 - **Photos left out:** Jambi shots with the guest cellist, because the cellist isn't in the band, and Legacy Hall shots, which are only about 1,000 pixels wide.
 - **Logos:** Jambi's 2026 logo replaces the old one in the kit, PDF, ZIP, QR page and share image. White is a one-color copy made from the master. Elite and Jambi SVGs were converted from the master EPS and AI files and compared with the original artwork. The Dick Beldings only have a full-color PNG, since no vector or one-color master was found.
-- **Facts:** lineups match the website's musician pages. "Stages played" lists only shows marked Completed in Airtable. "O'Sheas" and "Granada Theater" follow the venues' own spelling.
+- **Facts:** lineups list regular members. The musicians page can also include fill-ins. "Stages played" lists only shows marked Completed in Airtable. "O'Sheas" and "Granada Theater" follow the venues' own spelling.
 - **PDFs:** page 3 is now a quick facts page. Pictures are sized for the page, which took the files from 2.5 to 4.6 MB down to 0.8 to 1.8 MB.
