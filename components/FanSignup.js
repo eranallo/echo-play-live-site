@@ -6,7 +6,7 @@ import { newsletterForm, validNewsletterForm } from '@/lib/public/newsletter-con
 import TrackedLink from './TrackedLink'
 import { track } from '@/lib/track'
 
-export default function FanSignup({ bandSlug = '', compact = false }) {
+export default function FanSignup({ bandSlug = '', compact = false, heading, intro }) {
   const id = useId()
   const [state, setState] = useState('idle')
   const [error, setError] = useState('')
@@ -43,13 +43,13 @@ export default function FanSignup({ bandSlug = '', compact = false }) {
         <div>
           <p className="eyebrow">Show updates</p>
           <h2>
-            {selected
+            {heading || (selected
               ? `Get ${selected.shortName} updates.`
-              : 'We’ll let you know when we’re playing.'}
+              : 'We’ll let you know when we’re playing.')}
           </h2>
           <p>
             {enabled
-              ? 'Choose the bands you want to hear from, and we’ll email you show announcements and news.'
+              ? intro || 'Choose the bands you want to hear from, and we’ll email you show announcements and news.'
               : 'Follow your favorites on Bandsintown for their next show announcement.'}
           </p>
         </div>

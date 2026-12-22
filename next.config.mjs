@@ -49,6 +49,9 @@ const nextConfig = {
       // The booking form lives at /contact, but people type these.
       { source: '/booking', destination: '/contact', permanent: false },
       { source: '/bookings', destination: '/contact', permanent: false },
+      { source: '/calendar', destination: '/shows#follow-calendar', permanent: false },
+      { source: '/shop', destination: '/merch', permanent: false },
+      { source: '/store', destination: '/merch', permanent: false },
       { source: '/epk', destination: '/press', permanent: false },
       ...bandKits.map(({ slug }) => epk(slug, slug)),
       epk('slgn', 'so-long-goodnight'),

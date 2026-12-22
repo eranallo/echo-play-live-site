@@ -14,6 +14,7 @@ import PerformanceVideo from '@/components/PerformanceVideo'
 import { getPerformance } from '@/lib/public/performances.mjs'
 import { getBandGallery } from '@/lib/public/gallery.mjs'
 import BandPhotoGallery from '@/components/BandPhotoGallery'
+import FanPhotos from '@/components/FanPhotos'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 export default async function BandPage({ params }) {
@@ -130,6 +131,7 @@ export default async function BandPage({ params }) {
       </section>
       {performance && <PerformanceVideo performance={performance} slug={slug} />}
       {gallery?.photos.length > 0 && <BandPhotoGallery name={band.name} slug={slug} photos={gallery.photos} />}
+      {!band.hidden && <FanPhotos slug={slug} name={band.name} />}
       <section className="shell section-bottom" id="music">
         <BandExperienceDetails band={clientBand} />
         <div className="follow-bands">
