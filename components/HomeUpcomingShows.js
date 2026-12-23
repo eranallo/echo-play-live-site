@@ -21,7 +21,7 @@ export default async function HomeUpcomingShows() {
         </div>
       )}
       <Link className="home-path-foot" href="/shows#stay-in-loop" prefetch={false}>
-        <span aria-hidden="true">✉</span> Get show updates by email →
+        Get show updates by email →
       </Link>
     </section>
   )

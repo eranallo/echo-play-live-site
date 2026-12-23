@@ -680,7 +680,7 @@ body {
 
 /* ─── INTERVIEW <details> OPEN/CLOSED STATE (Phase 19) ─────────────── */
 /* Rotates the '+' summary toggle to look like '×' when the section is open.
-   Also kills the default ▶ marker so our custom toggle is the only affordance. */
+   Also kills the default triangle marker so our custom toggle is the only affordance. */
 .interview-block summary::-webkit-details-marker {
   display: none;
 }

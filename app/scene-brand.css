@@ -129,7 +129,6 @@ h1,h2,h3,h4 { font-family:var(--ff-display); font-weight:700; font-synthesis:non
 .link-hub { --c-bg:var(--warm-white); --c-text:var(--night); --c-text-muted:var(--muted); --c-border:var(--line); background:var(--warm-white); color:var(--night); }
 .hub-cover::after { background:linear-gradient(180deg,#11191d33,var(--warm-white)); }
 .hub-home,.hub-all-shows,.hub-social a,.hub-footer>a { color:var(--slate); }
-.hub-logo,.hub-roster-band>div { background:var(--night); border-color:var(--slate); }
 .hub-label,.hub-link small,.hub-roster-band small,.hub-share-content p,.hub-footer p,.hub-kicker,.hub-next-show p { color:var(--muted); }
 .hub-next-show,.hub-link,.hub-roster-band,.hub-share-actions>*,.hub-share select { background:var(--surface-soft); color:var(--slate); border-color:var(--line); }
 .hub-next-show h2 { color:var(--night); }

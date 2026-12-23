@@ -41,7 +41,7 @@ export default function ShowRow({ show }) {
           {showTime(show)}
         </p>
         <Link className="show-details-link" href={showPath(show)} prefetch={false}>
-          Show details ↗
+          Show details
         </Link>
       </div>
       {show.state === 'canceled' ? (

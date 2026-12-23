@@ -68,3 +68,10 @@ Evan asked for an audit so people don't get tired of the same language and featu
 - Band downloads pages repeat the quick facts, bio and video on purpose. Venues get that link by itself, so it has to stand alone.
 
 `tests/copy/say-it-once.test.mjs` fails when one of the retired names comes back.
+
+## December 23, 2026: no emoji
+
+- Evan doesn't want emoji on the site. iPhones draw some plain characters as color emoji, including the diagonal arrow, the play triangle and the envelope, even though they look fine on a computer.
+- Buttons are just words. Where a link or row needs an arrow, use →, ←, ↑ or ↓, which stay plain on every phone. Play, enlarge and link icons are drawn in `components/Icons.js`.
+- Emoji headings in Airtable write-ups are fine. They're for Facebook, and the show pages leave them out.
+- `tests/copy/no-emoji.test.mjs` fails an update that brings one back.

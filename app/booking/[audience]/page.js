@@ -22,13 +22,13 @@ export default async function BuyerPage({ params }) {
   return <Page section="booking">
     <Intro eyebrow={page.eyebrow} title={page.headline}><p>{page.intro}</p></Intro>
     <section className="shell section-bottom">
-      <div className="button-row">{page.eventTypes.map(([label, type]) => <Link key={type} href={`/contact?event=${encodeURIComponent(type)}`} className="button">Book a {label.toLowerCase()} ↗</Link>)}</div>
+      <div className="button-row">{page.eventTypes.map(([label, type]) => <Link key={type} href={`/contact?event=${encodeURIComponent(type)}`} className="button">Book a {label.toLowerCase()}</Link>)}</div>
     </section>
     <section className="shell section-bottom">
       <h2 className="section-title">Find your sound</h2>
       <div className="buyer-band-grid">{bandFits.map(([slug, name, sound, fit]) => <article key={slug} className="buyer-band-card">
         <p className="eyebrow">{sound}</p><h3>{name}</h3><p>{fit}</p>
-        <div className="inline-links"><Link href={`/bands/${slug}`}>Meet the band ↗</Link><Link href={`/press/${slug}`}>Band kit ↗</Link></div>
+        <div className="inline-links"><Link href={`/bands/${slug}`}>Meet the band</Link><Link href={`/press/${slug}`}>Band kit</Link></div>
       </article>)}</div>
     </section>
     <section className="shell section-bottom">
@@ -42,6 +42,6 @@ export default async function BuyerPage({ params }) {
     </section>
     <VenuesPlayed />
     <FanReviews />
-    <section className="shell section-bottom buyer-close"><h2 className="section-title">Want to see us first?</h2><p>Come out to a show, or watch us play on the band pages.</p><div className="button-row"><Link className="button" href="/shows">Find a show ↗</Link><Link className="text-link" href="/contact">Book a band ↗</Link></div></section>
+    <section className="shell section-bottom buyer-close"><h2 className="section-title">Want to see us first?</h2><p>Come out to a show, or watch us play on the band pages.</p><div className="button-row"><Link className="button" href="/shows">Find a show</Link><Link className="text-link" href="/contact">Book a band</Link></div></section>
   </Page>
 }

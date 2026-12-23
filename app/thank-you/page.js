@@ -18,7 +18,7 @@ export default function ThankYouPage() {
     <Page section="booking" sidebar={<aside className="portal-sidebar" aria-label="Booking contact"><PortalBox title="Booking desk">
       <h2>Need to add something?</h2>
       <p>Forgot a detail or need to change one? Send Evan an email.</p>
-      <div className="direct-contact"><a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL} ↗</a></div>
+      <div className="direct-contact"><a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></div>
     </PortalBox></aside>}>
       <Intro eyebrow="Booking inquiries" title="Thanks for reaching out!">
         <p>We appreciate you thinking of us for your event.</p>

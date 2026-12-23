@@ -55,7 +55,7 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
         {['subscribed', 'pending', 'accepted'].includes(state) ? <div className="signup-thanks" role="status" tabIndex={-1} ref={statusRef}>
           <h3>{state === 'subscribed' ? 'You’re on the list.' : state === 'pending' ? 'Check your inbox.' : 'Thanks for signing up.'}</h3>
           <p>{state === 'subscribed' ? 'Thanks for keeping up with us. We’ll see you at a show.' : 'Mailchimp received your signup. If a confirmation email arrives, follow its link to finish joining the list.'}</p>
-          <Link className="text-link" href={bandSlug ? `/shows?band=${bandSlug}` : '/shows'}>Find your next show ↗</Link>
+          <Link className="text-link" href={bandSlug ? `/shows?band=${bandSlug}` : '/shows'}>Find your next show</Link>
         </div> : enabled ? (
           <form
             onSubmit={submit}
@@ -123,9 +123,9 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
             </p>
             {error && <p role="alert" className="form-note">{error}</p>}
             <button className="button" type="submit" disabled={state === 'sending'}>
-              {state === 'sending' ? 'Joining the list…' : 'Sign me up ↗'}
+              {state === 'sending' ? 'Joining the list…' : 'Sign me up'}
             </button>
-            {hosted && <button type="submit" className="text-link" data-hosted="true">Finish on Mailchimp ↗</button>}
+            {hosted && <button type="submit" className="text-link" data-hosted="true">Finish on Mailchimp</button>}
           </form>
         ) : (
           <div className="fan-follow-links">
@@ -139,7 +139,7 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
                 rel="noopener noreferrer"
               >
                 {band.name}
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">→</span>
               </TrackedLink>
             ))}
           </div>

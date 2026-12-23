@@ -15,7 +15,7 @@ export default function ShowPurchaseLinks({ show, band, className = 'button', se
       band={band}
       showId={show.id}
     >
-      {link.label} ↗
+      {link.label}
     </TrackedLink>
   ))
 }

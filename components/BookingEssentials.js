@@ -14,8 +14,8 @@ export default function BookingEssentials({ band }) {
         in DFW and travel nationwide when the show makes sense.
       </p>
       <div className="booking-resource-row">
-        <Link className="button" href={`/contact?band=${band.slug}`}>Book {band.name} ↗</Link>
-        <Link className="text-link" href={`/press/${band.slug}`}>Band kit ↗</Link>
+        <Link className="button" href={`/contact?band=${band.slug}`}>Book {band.name}</Link>
+        <Link className="text-link" href={`/press/${band.slug}`}>Band kit</Link>
       </div>
     </section>
   )

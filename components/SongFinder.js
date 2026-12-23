@@ -30,7 +30,7 @@ export default function SongFinder({onAdd,busy,full,onSuggest,initialQuery=''}) 
     <form onSubmit={search} className="song-finder-form">
       <label className="sr-only" htmlFor={`${id}-query`}>Search for a new song or artist</label>
       <input id={`${id}-query`} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Song, artist, or Spotify track link" minLength={2} maxLength={180} required />
-      <button className="button" type="submit" disabled={searching}>{searching?'Searching…':'Find a song ↗'}</button>
+      <button className="button" type="submit" disabled={searching}>{searching?'Searching…':'Find a song'}</button>
     </form>
     {error && <p className="form-error" role="alert">{error}</p>}
     {results && <div className="song-search-results">
@@ -39,12 +39,12 @@ export default function SongFinder({onAdd,busy,full,onSuggest,initialQuery=''}) 
         <a className="request-song-cover" href={song.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={`Listen to ${song.title} by ${song.artist} on Spotify`}>
           {song.albumArt?<img src={song.albumArt} alt="" loading="lazy" width="64" height="64"/>:<span aria-hidden="true">♪</span>}
         </a>
-        <div className="request-song-info"><strong>{song.title}</strong><small>{song.artist}</small><a className="request-spotify" href={song.spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify ↗</a></div>
+        <div className="request-song-info"><strong>{song.title}</strong><small>{song.artist}</small><a className="request-spotify" href={song.spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a></div>
         <button className="request-vote-button" disabled={busy || full} onClick={async()=>{if(await onAdd(song.spotifyId)){setResults(null);setQuery('')}}} type="button" aria-label={`Request ${song.title} by ${song.artist}`}>Add + vote</button>
       </article>)}</div>
       {full && <p className="form-note">Your three picks are full. Remove one below to add another song.</p>}
     </div>}
-    <button className="song-finder-fallback text-link" type="button" onClick={onSuggest}>Can’t find it? Send us a suggestion ↗</button>
+    <button className="song-finder-fallback text-link" type="button" onClick={onSuggest}>Can’t find it? Send us a suggestion</button>
     <p className="song-finder-note">Only the song and artist appear publicly. You’re helping us choose what to learn, not booking a place in the set.</p>
   </section>
 }

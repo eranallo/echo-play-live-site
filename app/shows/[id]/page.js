@@ -93,7 +93,7 @@ export default async function EventPage({ params }) {
                 {show.startTime ? 'Add to calendar ↓' : 'Save the date ↓'}
               </TrackedLink>
               <a className="button button-outline" href={directions} target="_blank" rel="noopener noreferrer">
-                Get directions ↗
+                Get directions
               </a>
             </div>
             {!hasEntryLink && (
@@ -119,8 +119,8 @@ export default async function EventPage({ params }) {
               <h3>{band.name}{band.note && <span className="event-band-note"> · {band.note}</span>}</h3>
               {(band.text || band.slug) && <p>{band.text || getBand(band.slug)?.description}</p>}
               {band.slug && <div className="inline-links">
-                <Link href={`/bands/${band.slug}`}>Meet the band ↗</Link>
-                {getPerformance(band.slug) && <Link href={`/bands/${band.slug}#watch`}>Watch them live ↗</Link>}
+                <Link href={`/bands/${band.slug}`}>Meet the band</Link>
+                {getPerformance(band.slug) && <Link href={`/bands/${band.slug}#watch`}>Watch them live</Link>}
               </div>}
             </div>
           ))}

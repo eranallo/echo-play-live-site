@@ -38,7 +38,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Let’s work together.</h2>
-          <Link href="/contact">Book a band ↗</Link>
+          <Link href="/contact">Book a band</Link>
           <Link href="/press">Band kits</Link>
           <Link href="/booking/venues-festivals">Venues & festivals</Link>
           <Link href="/booking/private-corporate">Private & corporate events</Link>

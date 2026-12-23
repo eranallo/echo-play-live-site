@@ -84,7 +84,7 @@
       {
         "file": "stacked-color",
         "label": "Stacked, full color",
-        "on": "dark",
+        "on": "light",
         "formats": [
           "png",
           "svg"
@@ -109,7 +109,7 @@
       {
         "file": "one-line-color",
         "label": "One line, full color",
-        "on": "dark",
+        "on": "light",
         "formats": [
           "png",
           "svg"
