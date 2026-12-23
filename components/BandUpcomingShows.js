@@ -15,8 +15,8 @@ export default async function BandUpcomingShows({ slug, slugs = [slug] }) {
           <h2 className="section-title">Upcoming shows</h2>
         </div>
         <div className="inline-links">
-          <Link href={`/shows${query}`} prefetch={false}>All shows ↗</Link>
-          <Link href={`/shows${query}#follow-calendar`} prefetch={false}>Follow our calendar ↗</Link>
+          <Link href={`/shows${query}`} prefetch={false}>All shows →</Link>
+          <Link href={`/shows${query}#follow-calendar`} prefetch={false}>Follow our calendar →</Link>
         </div>
       </div>
       {shows.length ? (
@@ -29,7 +29,7 @@ export default async function BandUpcomingShows({ slug, slugs = [slug] }) {
               ? 'New dates will show up here as soon as they’re announced.'
               : 'We couldn’t load the calendar right now. Please try again shortly.'}
           </p>
-          {result.ok && <Link className="text-link" href={`/shows${query}#stay-in-loop`} prefetch={false}>Get show updates by email ↗</Link>}
+          {result.ok && <Link className="text-link" href={`/shows${query}#stay-in-loop`} prefetch={false}>Get show updates by email</Link>}
         </div>
       )}
     </section>

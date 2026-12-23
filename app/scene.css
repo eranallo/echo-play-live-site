@@ -238,16 +238,14 @@ h1,h2,h3,h4 { font-family:var(--ff-display); font-weight:700; letter-spacing:-.0
 .request-view-switch button[aria-pressed=true] span { color:#fff; }
 .request-vote-button { color:#17648c; border-color:#b0bec9; background:linear-gradient(#fff,#edf2f5); }
 .request-vote-button[aria-pressed=true] { background:#0875ad; color:#fff; }
-/* QR pages are still single-column, with the original band marks on dark artwork. */
+/* QR pages are single-column, with each logo right on the page. */
 .link-hub { --c-bg:#fff; --c-text:#24272b; --c-text-muted:#616970; --c-border:#c7cfd5; background:white; color:#24272b; border-inline:1px solid var(--line); }
 .hub-cover::after { background:linear-gradient(180deg,#0a131855,#fff 100%); }
 .hub-home { color:#22313e; }
-.hub-logo { background:#20272c; border-radius:2px; border:1px solid #46515b; }
 .hub-label,.hub-link small,.hub-roster-band small,.hub-share-content p,.hub-footer p { color:#616970; }
 .hub-next-show,.hub-link,.hub-roster-band,.hub-share-actions>*,.hub-share select { background:linear-gradient(#fff,#edf1f4); color:#285a76; border:1px solid #bdcbd5; border-radius:2px; }
 .hub-next-show h2 { color:#242d33; }
 .hub-kicker,.hub-next-show p { color:#586770; }
-.hub-roster-band>div { background:#20272c; border-radius:2px; }
 .hub-share input { border-color:#96a6b1; border-radius:2px; color:#24272b; background:white; }
 .hub-signup,.hub-share,.hub-footer { border-color:#c8d1d7; }
 .hub-footer .brand-logo { filter:invert(1); }

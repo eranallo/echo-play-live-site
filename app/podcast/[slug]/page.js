@@ -23,7 +23,7 @@ export default async function EpisodePage({ params }) {
       <PodcastPlayer id={episode.buzzsproutId} title={episode.title} />
       <h2 className="section-title">In this episode</h2>
       <div className="episode-notes">{episode.description.split(/\n\s*\n/).filter(Boolean).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
-      <div className="button-row"><a className="text-link" href={buzzsproutEpisodeUrl(episode.buzzsproutId, slug)} target="_blank" rel="noopener noreferrer">Open in Buzzsprout ↗</a><a className="text-link" href={podcast.subscribe.spotify} target="_blank" rel="noopener noreferrer">Follow on Spotify ↗</a></div>
+      <div className="button-row"><a className="text-link" href={buzzsproutEpisodeUrl(episode.buzzsproutId, slug)} target="_blank" rel="noopener noreferrer">Open in Buzzsprout</a><a className="text-link" href={podcast.subscribe.spotify} target="_blank" rel="noopener noreferrer">Follow on Spotify</a></div>
     </section>
   </Page>
 }

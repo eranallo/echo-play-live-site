@@ -26,7 +26,7 @@ export default function CalendarFollow({ band }) {
         </p>
         <div className="button-row">
           <TrackedLink className="button" href={links.apple} event="Calendar follow" band={band?.slug}>iPhone or Mac calendar</TrackedLink>
-          <TrackedLink className="button button-outline" href={links.google} target="_blank" rel="noopener noreferrer" event="Calendar follow" band={band?.slug}>Google Calendar ↗</TrackedLink>
+          <TrackedLink className="button button-outline" href={links.google} target="_blank" rel="noopener noreferrer" event="Calendar follow" band={band?.slug}>Google Calendar</TrackedLink>
           <button type="button" className="button button-outline" onClick={copy}>Copy the link</button>
         </div>
         <p className="form-note" role="status">{copied}</p>

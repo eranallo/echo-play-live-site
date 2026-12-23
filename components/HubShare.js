@@ -30,7 +30,7 @@ export default function HubShare({ name, slug, path }) {
       <div className="hub-share-content">
         <div className="hub-share-actions">
           <button type="button" onClick={() => share()}>
-            Share page ↗
+            Share page
           </button>
           <button type="button" onClick={() => share(true)}>
             Copy link

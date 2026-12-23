@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { track } from '@/lib/track'
 
-export default function ShareShow({ title, path, showId, label = 'Share this show ↗' }) {
+export default function ShareShow({ title, path, showId, label = 'Share this show' }) {
   const [status, setStatus] = useState('')
   const [fallback, setFallback] = useState(false)
   const url = `https://echoplay.live${path}`

@@ -200,13 +200,13 @@ export default function BookingForm({ bands, initialBand = '', initialEvent = ''
         <div className="form-error" ref={statusRef} role="alert" tabIndex={-1}>
           {error}
           <br />
-          <a href={emailLink}>Open an email draft instead ↗</a>
+          <a href={emailLink}>Open an email draft instead</a>
           <br />
           <small>You’ll need to send the draft from your email app.</small>
         </div>
       )}
       <button className="button" type="submit" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending your inquiry…' : 'Send booking inquiry ↗'}
+        {state === 'sending' ? 'Sending your inquiry…' : 'Send booking inquiry'}
       </button>
     </form>
   )

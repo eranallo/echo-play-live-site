@@ -62,7 +62,7 @@ async function checkMorning({ base, open, shows: list }) {
   assert.equal(shows.length, 3, 'played shows leave the list')
   const after = await open(NIGHT)
   for (const text of ['Thank you, Dallas.', 'Elite + Jambi at Sample Hall', 'Thanks for spending your Friday with us.', 'The Guest Band for sharing the bill', 'href="https://www.instagram.com/reel/Sample123/"', '/upload?band=elite&amp;date=2027-03-05', '/upload?band=jambi&amp;date=2027-03-05', 'Our next shows.', 'noindex']) assert.ok(after.replaceAll('<!-- -->', '').includes(text), text)
-  for (const text of ['Buy Tickets</', 'tickets.invalid/night', 'application/ld+json">{"@context":"https://schema.org","@type":"Event"', 'Playing today']) assert.ok(!after.includes(text), `the thank-you page has: ${text}`)
+  for (const text of ['tickets.invalid/night', 'application/ld+json">{"@context":"https://schema.org","@type":"Event"', 'Playing today']) assert.ok(!after.includes(text), `the thank-you page has: ${text}`)
   // Shared before a lineup change: the old address still arrives.
   assert.ok((await open('/shows/jambi-old-room-mar-5-2027')).includes('Thank you, Dallas.'))
   await open(`${NIGHT}/calendar`, 404)

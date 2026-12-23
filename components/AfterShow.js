@@ -38,12 +38,12 @@ export default async function AfterShow({ show }) {
           <div className="button-row event-actions">
             {show.recaps.map((recap) => (
               <TrackedLink key={recap.url} className="button button-outline" href={recap.url} target="_blank" rel="noopener noreferrer" event="Recap click" showId={show.id}>
-                {`See ${show.recaps.length > 1 ? `${nameList(recap.bands)}’s` : 'the'} recap on ${recap.site} ↗`}
+                {`See ${show.recaps.length > 1 ? `${nameList(recap.bands)}’s` : 'the'} recap on ${recap.site}`}
               </TrackedLink>
             ))}
           </div>
         )}
-        <ShareShow title={`${thankYouTitle(show)} ${showTitle(show)}`} path={showPath(show)} showId={show.id} label="Share this page ↗" />
+        <ShareShow title={`${thankYouTitle(show)} ${showTitle(show)}`} path={showPath(show)} showId={show.id} label="Share this page" />
       </section>
       <section className="shell section-bottom event-more">
         {(canUpload || photos.length > 0) && (
@@ -71,7 +71,7 @@ export default async function AfterShow({ show }) {
           {next.map((item) => <ShowRow key={item.id} show={item} />)}
           <p>
             {next.length ? 'Want the rest?' : 'We’ll post new shows as soon as they’re announced.'}{' '}
-            <Link className="text-link" href={`/shows${oneBand ? `?band=${oneBand.slug}` : ''}#follow-calendar`} prefetch={false}>Follow our calendar ↗</Link>
+            <Link className="text-link" href={`/shows${oneBand ? `?band=${oneBand.slug}` : ''}#follow-calendar`} prefetch={false}>Follow our calendar</Link>
           </p>
         </div>
       </section>

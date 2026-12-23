@@ -67,7 +67,7 @@ export default async function BandKitPage({ params }) {
                 Band kit · PDF ↓
               </TrackedLink>
               <Link className="text-link" href={`/contact?band=${slug}`}>
-                Book {kit.name} ↗
+                Book {kit.name}
               </Link>
             </div>
             <span className="kit-edition">3 pages · {KIT_EDITION}</span>
@@ -134,7 +134,7 @@ export default async function BandKitPage({ params }) {
             ))}
           </ul>
           <Link className="text-link" href={`/bands/${slug}#music`}>
-            The songs we play ↗
+            The songs we play
           </Link>
         </div>
       </section>
@@ -176,14 +176,14 @@ export default async function BandKitPage({ params }) {
             <p>Ask for the current stage plot and input list.</p>
           </div>
           <Link className="button" href={`/contact?band=${slug}`}>
-            Book {kit.name} ↗
+            Book {kit.name}
           </Link>
         </div>
       </section>
       <section className="shell section-bottom kit-return-links">
         {Object.entries(kit.social).map(([label, url]) => (
           <a className="text-link" key={label} href={url} target="_blank" rel="noopener noreferrer">
-            {label} ↗
+            {label}
           </a>
         ))}
       </section>

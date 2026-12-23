@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import { ExpandIcon } from '@/components/Icons'
 import { galleryImageLoader } from '@/lib/public/gallery-image.mjs'
 import styles from './BandPhotoGallery.module.css'
 
@@ -69,7 +70,7 @@ export default function BandPhotoGallery({ name, slug, photos }) {
           : '(max-width: 700px) 50vw, 25vw'}
         style={{ objectFit: 'cover', objectPosition: item.position || 'center' }}
       />
-      <span className={styles.enlarge} aria-hidden="true">↗</span>
+      <span className={styles.enlarge} aria-hidden="true"><ExpandIcon /></span>
     </button>
   )
 

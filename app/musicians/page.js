@@ -43,7 +43,7 @@ export default async function MusiciansPage() {
                 <h2 style={{ marginTop: 22 }}>{m.name}</h2>
                 <p>{m.instruments.join(' · ')}</p>
                 <p>{m.bands.map((b) => b.name).join(' / ')}</p>
-                <span className="text-link">Meet {m.name.split(' ')[0]} ↗</span>
+                <span className="text-link">Meet {m.name.split(' ')[0]}</span>
               </Link>
             ))}
           </div>

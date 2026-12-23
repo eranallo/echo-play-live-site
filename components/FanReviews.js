@@ -12,7 +12,7 @@ export default function FanReviews({ band }) {
         <figcaption>
           <strong>{review.author}</strong>
           <span>Recommends {review.bandName} on Facebook</span>
-          {review.source && <TrackedLink href={review.source} event="Review source" band={review.band} target="_blank" rel="noopener noreferrer">Read the recommendation ↗</TrackedLink>}
+          {review.source && <TrackedLink href={review.source} event="Review source" band={review.band} target="_blank" rel="noopener noreferrer">Read the recommendation</TrackedLink>}
         </figcaption>
       </figure>)}
     </div>

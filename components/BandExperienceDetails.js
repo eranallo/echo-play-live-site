@@ -12,7 +12,7 @@ export default function BandExperienceDetails({band}) {
     <p className="muted">What we play now and what we’ve played before, with album art and Spotify links.</p>
     <div className="band-catalog-actions">
       <button className="button" aria-expanded={open} aria-controls={id} onClick={()=>setOpen(!open)}>{open?'Close the songs ↑':'See the songs ↓'}</button>
-      {!band.hidden&&<Link className="text-link" href={`/requests?band=${band.slug}`}>Request a song ↗</Link>}
+      {!band.hidden&&<Link className="text-link" href={`/requests?band=${band.slug}`}>Request a song</Link>}
     </div>
     {open&&<div className="music-library" id={id}>
       {band.tributeMode&&<div className="library-mode" role="group" aria-label="Choose a music library">

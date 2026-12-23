@@ -14,7 +14,7 @@ export default async function MusicianPage({ params }) {
         <div className="inline-links">
           {m.bands.map((b) => (
             <Link key={b.slug} href={`/bands/${b.slug}`}>
-              {b.name} ↗
+              {b.name}
             </Link>
           ))}
         </div>

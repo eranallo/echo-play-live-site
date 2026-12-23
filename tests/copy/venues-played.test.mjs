@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { buildVenuesPlayed, cleanName, pastShowsFormula, loadVenuesPlayed } from '../../lib/public/venues-played.mjs'
+import { VENUE_LOGOS, buildVenuesPlayed, cleanName, pastShowsFormula, loadVenuesPlayed } from '../../lib/public/venues-played.mjs'
 
 const SHOW_VENUE = 'fldh5T0QyJF0a7tFH'
 const NAME = 'fldhQR4NRmOtrywrj'
@@ -61,4 +61,20 @@ test('a failed Airtable lookup hides the section instead of breaking the page', 
   const result = await loadVenuesPlayed({ token: 'x', fetchImpl: async () => ({ ok: false }) })
   assert.deepEqual(result, { ok: false, withLogos: [], byName: [] })
   assert.equal((await loadVenuesPlayed({ token: '' })).ok, false)
+})
+
+// Logos sit right on the light page (Evan, December 23), so a white one can't be used.
+test('white venue logos use their dark copies', async () => {
+  const { default: sharp } = await import('sharp')
+  for (const file of Object.values(VENUE_LOGOS)) {
+    const { data } = await sharp(new URL(`../../public/venues/${file}.png`, import.meta.url).pathname).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    let seen = 0
+    let readable = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 128) continue
+      seen++
+      if (Math.min(data[i], data[i + 1], data[i + 2]) < 150) readable++
+    }
+    assert.ok(readable / seen > 0.5, `${file} is too pale for the page`)
+  }
 })

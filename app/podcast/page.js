@@ -26,7 +26,7 @@ export default async function PodcastPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Listen on Spotify ↗
+            Listen on Spotify
           </a>
           <a
             className="text-link"
@@ -34,7 +34,7 @@ export default async function PodcastPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Apple Podcasts ↗
+            Apple Podcasts
           </a>
           <a
             className="text-link"
@@ -42,7 +42,7 @@ export default async function PodcastPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            All episodes ↗
+            All episodes
           </a>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default async function PodcastPage() {
                 className="text-link"
                 href={ep.slug ? `/podcast/${ep.slug}` : podcast.subscribe.buzzsprout}
               >
-                Listen to the episode ↗
+                Listen to the episode
               </Link>
             </article>
           ))}

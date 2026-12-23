@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { PlayIcon } from '@/components/Icons'
 import { track } from '@/lib/track'
 import { performanceUrl } from '@/lib/public/performances.mjs'
 
@@ -38,7 +39,7 @@ export default function PerformanceVideo({ performance, slug, sectionId = 'watch
           <button ref={playButton} className="performance-play" onClick={play} aria-label={`Watch the performance: ${title}`}>
             <Image src={performance.poster} alt="" fill sizes="(max-width: 760px) 92vw, 1120px" style={{ objectFit: 'cover' }} />
             <span className="performance-shade" />
-            <span className="performance-play-icon" aria-hidden="true">▶</span>
+            <span className="performance-play-icon" aria-hidden="true"><PlayIcon /></span>
             <span className="performance-play-label">Watch the performance</span>
           </button>
         )}
@@ -49,7 +50,7 @@ export default function PerformanceVideo({ performance, slug, sectionId = 'watch
       </div>
       <p className="form-note">
         The video loads from YouTube when you press play. You can also{' '}
-        <a href={performanceUrl(performance)} target="_blank" rel="noopener noreferrer">watch it there ↗</a>.
+        <a href={performanceUrl(performance)} target="_blank" rel="noopener noreferrer">watch it there</a>.
       </p>
     </section>
   )
