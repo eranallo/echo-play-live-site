@@ -10,6 +10,8 @@ export default function BandChooser() {
   const [audience, setAudience] = useState('any')
   const [event, setEvent] = useState('')
   const matches = chooseBands({music, audience})
+  // Nothing picked yet: the page already shows all four, so don't list them again.
+  const undecided = music === 'any' && audience === 'any'
   return (
     <section id="find-band" className="shell section-bottom band-chooser" aria-labelledby={`${id}-title`}>
       <div className="chooser-intro">
@@ -43,19 +45,19 @@ export default function BandChooser() {
           </div>
         </div>
         <div className="chooser-results">
-          <p className="chooser-result-count" role="status">{matches.length === 1 ? 'Start with this band.' : `${matches.length} bands to check out.`}</p>
+          <p className="chooser-result-count" role="status">{undecided ? 'Pick the music or the crowd to see who fits.' : matches.length === 1 ? 'Start with this band.' : `${matches.length} bands to check out.`}</p>
           {music !== 'any' && audience !== 'any' && matches[0].audience !== audience && <p className="chooser-note">Your music choice points here. If you want a different mix of artists, Evan can help you work through it.</p>}
-          <div className="chooser-cards">
+          {!undecided && <div className="chooser-cards">
             {matches.map(band => <article key={band.slug} className="chooser-card">
               <h3>{band.name}</h3>
               <p>{band.description}</p>
               <div className="inline-links">
                 <Link href={`/bands/${band.slug}`}>Meet the band ↗</Link>
-                <Link href={chooserInquiry(band.slug,event)} onClick={() => track('Band chooser inquiry',{band:band.slug})}>Ask about a date ↗</Link>
+                <Link href={chooserInquiry(band.slug,event)} onClick={() => track('Band chooser inquiry',{band:band.slug})}>Book {band.name} ↗</Link>
               </div>
             </article>)}
-          </div>
-          <p className="chooser-note">Availability, pricing and production details are confirmed with Evan. <Link href={chooserInquiry('',event)}>Tell him what you’re planning ↗</Link></p>
+          </div>}
+          <p className="chooser-note">Evan confirms dates, pricing and production. <Link href={chooserInquiry('',event)}>Tell him what you’re planning ↗</Link></p>
         </div>
       </div>
     </section>

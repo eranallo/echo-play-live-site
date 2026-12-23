@@ -41,10 +41,9 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
     >
       <div className="fan-signup-inner">
         <div>
-          <p className="eyebrow">Show updates</p>
           <h2>
             {heading || (selected
-              ? `Get ${selected.shortName} updates.`
+              ? `Get ${selected.name} show updates.`
               : 'We’ll let you know when we’re playing.')}
           </h2>
           <p>
@@ -124,7 +123,7 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
             </p>
             {error && <p role="alert" className="form-note">{error}</p>}
             <button className="button" type="submit" disabled={state === 'sending'}>
-              {state === 'sending' ? 'Joining the list…' : 'Keep me in the loop ↗'}
+              {state === 'sending' ? 'Joining the list…' : 'Sign me up ↗'}
             </button>
             {hosted && <button type="submit" className="text-link" data-hosted="true">Finish on Mailchimp ↗</button>}
           </form>

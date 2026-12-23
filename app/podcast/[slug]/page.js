@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Page, Intro } from '@/components/SiteParts'
 import PodcastPlayer from '@/components/PodcastPlayer'
@@ -15,7 +14,7 @@ export default async function EpisodePage({ params }) {
   const episodes = await getEpisodes()
   const episode = episodes.find(ep => ep.slug === slug)
   if (!episode) notFound()
-  return <Page section="podcast">
+  return <Page section="episode">
     <Intro eyebrow={`Echo Play Podcast${episode.number ? ` · Episode ${episode.number}` : ''}`} title={episode.title}>
       <p>{formatEpisodeDate(episode.date)}{episode.duration ? ` · ${episode.duration}` : ''}</p>
     </Intro>
@@ -26,6 +25,5 @@ export default async function EpisodePage({ params }) {
       <div className="episode-notes">{episode.description.split(/\n\s*\n/).filter(Boolean).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
       <div className="button-row"><a className="text-link" href={buzzsproutEpisodeUrl(episode.buzzsproutId, slug)} target="_blank" rel="noopener noreferrer">Open in Buzzsprout ↗</a><a className="text-link" href={podcast.subscribe.spotify} target="_blank" rel="noopener noreferrer">Follow on Spotify ↗</a></div>
     </section>
-    <section className="shell section-bottom"><Link className="text-link" href="/podcast">← All episodes</Link></section>
   </Page>
 }

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Page } from './SiteParts'
-import PortalSidebar from './PortalSidebar'
 import ShareShow from './ShareShow'
 import TrackedLink from './TrackedLink'
 import ShowRow from './ShowRow'
@@ -24,7 +23,7 @@ export default async function AfterShow({ show }) {
   const oneBand = show.bands.length === 1 ? show.bands[0] : null
   const canUpload = uploadsEnabled()
   return (
-    <Page section="event" sidebar={<PortalSidebar section="after" />}>
+    <Page section="event">
       <section className="shell event-intro">
         <Link className="text-link" href="/shows" prefetch={false}>← All shows</Link>
         <ShowPhotos bands={show.bands} />

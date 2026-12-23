@@ -108,29 +108,25 @@ export default async function EventPage({ params }) {
       <section className="shell section-bottom event-more">
         {show.about && !canceled && (
           <div className="content-panel event-about">
-            <p className="eyebrow">About the show</p>
             <h2>What to expect.</h2>
             {show.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         )}
         <div className="content-panel">
-          <p className="eyebrow">The lineup</p>
-          <h2>{lineup.length === 1 ? 'Meet the band.' : 'Meet the bands.'}</h2>
+          <h2>The lineup.</h2>
           {lineup.map((band) => (
             <div className="event-band" key={band.name}>
               <h3>{band.name}{band.note && <span className="event-band-note"> · {band.note}</span>}</h3>
               {(band.text || band.slug) && <p>{band.text || getBand(band.slug)?.description}</p>}
               {band.slug && <div className="inline-links">
-                <Link href={`/bands/${band.slug}`}>About the band ↗</Link>
+                <Link href={`/bands/${band.slug}`}>Meet the band ↗</Link>
                 {getPerformance(band.slug) && <Link href={`/bands/${band.slug}#watch`}>Watch them live ↗</Link>}
-                <Link href={`/requests?band=${band.slug}`}>Request a song ↗</Link>
               </div>}
             </div>
           ))}
         </div>
         <div className="content-panel">
-          <p className="eyebrow">Before you go</p>
-          <h2>Plan your night.</h2>
+          <h2>Before you go.</h2>
           <p>{[show.venue.name, show.venue.address].filter(Boolean).join(' · ')}</p>
           <p>
             Check with the venue for the latest entry requirements, parking, and accessibility

@@ -35,3 +35,36 @@ New hub click/share analytics include public band/show identifiers only. Form va
 ## September 14 — band-kit buyer focus
 
 Evan asked to review So Long Goodnight first, then use the accepted direction for the other kits. Keep the approved cover personality, but write the EPK body for venue owners and talent buyers evaluating musical fit, performance quality and booking support. Lead with concrete, owner-confirmed experience where available. Describe the musicianship and coordination behind the show in plain language; avoid fan-only in-jokes, exaggerated promises, rankings and guarantees of ticket sales. Make clickable catalog and booking actions explicit. The 2022 founding date and Hurricane Alley milestone in SLGN's revised bio were confirmed directly by Evan on September 14, 2026.
+
+## December 22, 2026: say it once, call it one thing
+
+Evan asked for an audit so people don't get tired of the same language and features showing up in different ways. The rules that came out of it:
+
+**One name for each action, everywhere.**
+
+| Action | What we call it |
+|---|---|
+| Open the booking form | Book a band, or Book [band name] |
+| See the show list | Find a show (first invitation), All shows (links) |
+| Subscribe to the calendar | Follow our calendar |
+| Join the email list | Get show updates by email |
+| Vote for or add a song | Request a song |
+| See a band's songs | The songs we play |
+| Send in fan photos | Share your photos & videos |
+| Read a band's page | Meet the band |
+| See a band's kit | Band kit |
+| Get kit files | Photos, logos & bio |
+| QR pages | Links & QR code |
+| The list of four bands | Our bands (Our other bands on a band's page) |
+
+**Say it once per page.**
+
+- One heading per section. Skip the small line above a heading when it says the same thing.
+- The side menu only carries what the page doesn't. No note that describes the page, and no band list on pages that already show all four bands.
+- A page's own menu covers what's on that page. The side menu covers what's somewhere else.
+- One booking section per page, besides the button in the header and the one at the top of a band page or kit.
+- Fan quotes belong on that band's page and kit, and on the booking pages. Venue logos belong on the home and booking pages.
+- The core values are on the home page and About on purpose (Evan, December 4).
+- Band downloads pages repeat the quick facts, bio and video on purpose. Venues get that link by itself, so it has to stand alone.
+
+`tests/copy/say-it-once.test.mjs` fails when one of the retired names comes back.

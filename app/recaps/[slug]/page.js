@@ -23,7 +23,7 @@ export default async function RecapPage({ params }) {
   return <Page section="recap">
     <Intro eyebrow={`${recap.venue} · ${recap.city} · July 10, 2026`} title={recap.title}><p>{recap.intro}</p></Intro>
     {recap.bands.map(band => <PerformanceVideo key={band} performance={getPerformance(band)} slug={band} sectionId={`watch-${band}`} />)}
-    <section className="shell section-bottom recap-upload"><h2 className="section-title">Were you there?</h2><p>We’d love to see your photos and videos. Pick the July 10 show when you upload. Sharing your files keeps them private; letting us repost them is your choice.</p><Link className="button" href="/upload">Share your photos & videos ↑</Link></section>
-    {recap.bands.map(band => <BandUpcomingShows key={band} slug={band} name={getPerformance(band).band} sectionId={`shows-${band}`} />)}
+    <section className="shell section-bottom recap-upload"><h2 className="section-title">Were you there?</h2><p>We’d love to see your photos and videos. Pick the July 10 show when you upload.</p><Link className="button" href="/upload">Share your photos & videos ↑</Link></section>
+    <BandUpcomingShows slugs={recap.bands} />
   </Page>
 }

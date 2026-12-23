@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Suspense } from 'react'
-import { Page, BookingCta } from '@/components/SiteParts'
+import { Page } from '@/components/SiteParts'
 import { getBand } from '@/lib/bands'
 import BandExperienceDetails from '@/components/BandExperienceDetails'
 import BandHeaderVideo from '@/components/BandHeaderVideo'
@@ -77,27 +77,23 @@ export default async function BandPage({ params }) {
       </section>
       <nav className="band-subnav" aria-label={`${band.name} page sections`}>
         <div className="shell">
-          {!band.hidden && <a href="#shows">Upcoming shows</a>}
+          {!band.hidden && <a href="#shows">Shows</a>}
+          <a href="#experience">About</a>
           {performance && <a href="#watch">Watch live</a>}
           {gallery?.photos.length > 0 && <a href="#photos">Photos</a>}
-          <a href="#experience">About the band</a>
-          <a href="#music">The music</a>
-          {!band.hidden && <Link href={`/requests?band=${band.slug}`}>Song requests ↗</Link>}
-          <Link href="/musicians">The musicians</Link>
-          {!band.hidden && <a href="#booking">Booking essentials</a>}
-          <Link href={`/press/${band.slug}`}>Band kit ↗</Link>
+          <a href="#music">Songs</a>
+          {!band.hidden && <a href="#booking">Booking</a>}
         </div>
       </nav>
       {!band.hidden && (
         <Suspense
           fallback={
             <section id="shows" className="section shell" aria-busy="true">
-              <p className="eyebrow">Upcoming shows</p>
               <h2 className="section-title">Loading upcoming shows…</h2>
             </section>
           }
         >
-          <BandUpcomingShows slug={band.slug} name={band.name} />
+          <BandUpcomingShows slug={band.slug} />
         </Suspense>
       )}
       <section id="experience" className="section shell band-description">
@@ -135,7 +131,7 @@ export default async function BandPage({ params }) {
       <section className="shell section-bottom" id="music">
         <BandExperienceDetails band={clientBand} />
         <div className="follow-bands">
-          <h2>Stay in the loop.</h2>
+          <h2>Follow {band.name}</h2>
           <div className="inline-links">
             {Object.entries(band.social || {})
               .filter(([, url]) => typeof url === 'string' && url.startsWith('https://'))
@@ -157,7 +153,6 @@ export default async function BandPage({ params }) {
       <FanReviews band={slug} />
       {!band.hidden && <BookingEssentials band={band} />}
       {!band.hidden && <FanSignup bandSlug={band.slug} />}
-      <BookingCta />
     </Page>
   )
 }

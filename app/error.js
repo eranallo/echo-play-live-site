@@ -11,7 +11,7 @@ export default function ErrorPage({ reset }) {
       <div className="scene-section-bar portal-module-heading"><h2>Get back to the music</h2></div>
       <div className="button-row">
         <button className="button" onClick={reset}>Try again</button>
-        <Link href="/" className="text-link">Back to the music →</Link>
+        <Link href="/" className="text-link">Home page →</Link>
       </div>
     </section>
   </Page>

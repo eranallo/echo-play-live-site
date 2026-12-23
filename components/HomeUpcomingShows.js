@@ -17,11 +17,11 @@ export default async function HomeUpcomingShows() {
       ) : (
         <div className="home-path-body">
           <h3>{result.ok ? 'More dates are on the way.' : 'We couldn’t load the calendar.'}</h3>
-          <p>{result.ok ? 'Sign up for updates and we’ll let you know when we’re playing.' : 'Please try the show calendar again shortly.'}</p>
+          <p>{result.ok ? 'Sign up for updates and we’ll let you know when we’re playing.' : 'Please try again shortly.'}</p>
         </div>
       )}
       <Link className="home-path-foot" href="/shows#stay-in-loop" prefetch={false}>
-        <span aria-hidden="true">✉</span> Get new dates by email →
+        <span aria-hidden="true">✉</span> Get show updates by email →
       </Link>
     </section>
   )

@@ -10,44 +10,40 @@ export function PortalBox({ title, children, className = '' }) {
   </section>
 }
 
+// A note only earns its place when it says something the page itself doesn't.
+// Pages with nothing to add just get the band list (docs/VOICE_AND_COPY.md).
 const notes = {
-  help: ['Find your way', 'Explore the roster, find an announced show or get in touch about booking.', 'Browse the bands →', '/bands'],
-  bands: ['Find your sound', '90s alternative, 2000s emo and pop punk, TOOL and Deftones. Four bands, each with its own show.', 'Find the right band →', '#find-band'],
-  press: ['Press desk', 'Bios, photography, logos and complete band kits for venues, promoters and media.', 'Request production materials →', '/contact'],
-  booking: ['Booking desk', 'Send Evan your date, venue and the music you have in mind. We’ll work through availability and the details with you.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
-  requests: ['How requests work', 'Choose a band, suggest something new or vote for a song you’d like us to bring back. Your picks help us decide what to learn.', 'Explore the bands →', '/bands'],
-  about: ['Echo Play Live', 'Fort Worth, Texas, since 2023. Four tribute and cover bands, run by musicians.', 'Meet the musicians →', '/musicians'],
-  musicians: ['Meet the players', 'Get to know the musicians, the instruments they play and the bands they’re part of.', 'All musician profiles →', '/musicians'],
-  event: ['Plan your night', 'Find the venue, show time and available ticket or table reservation links in the show details.', 'All announced shows →', '/shows'],
-  after: ['Come see us again', 'Find another date, or have us play your next event.', 'All announced shows →', '/shows'],
-  recap: ['From the show', 'Photos and moments from the stage. Find another date and come see us again.', 'Find a show →', '/shows'],
+  help: ['Find your way', 'Try one of our bands, or see where we’re playing next.', 'Find a show →', '/shows'],
+  bands: ['Not sure which one?', 'Tell us the music and the crowd, and we’ll point you to a band.', 'Find your band →', '#find-band'],
+  press: ['Need something else?', 'For a stage plot, input list or more photos, tell us the show, how you’ll use it and when you need it.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
+  booking: ['Prefer email?', 'Send Evan your date, venue and the music you have in mind.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
+  episode: ['About the podcast', 'Evan Ranallo and Aaron Allen talk about playing in bands, working with venues and the DFW music scene.', '← All episodes', '/podcast'],
   merch: ['See us first', 'Come hang out at a show while we get merch sorted out.', 'Find a show →', '/shows'],
-  podcast: ['Behind the music', 'Conversations about cover bands, tributes and the DFW music scene with Evan Ranallo and Aaron Allen.', 'Meet Echo Play Live →', '/about'],
-  upload: ['Your show footage', 'Choose the show and send photos or videos to the band. Files stay private; permission to repost is your choice.', 'How we handle your files →', '/privacy'],
+  upload: ['Before you send', 'Your files stay private. We only repost them if you say it’s okay.', 'How we handle your files →', '/privacy'],
   privacy: ['Your information', 'Questions about a submission, your choices or your information? Get in touch with Evan.', 'eranallo@echoplay.live ↗', 'mailto:eranallo@echoplay.live'],
+}
+// These pages already list the four bands, or have nothing to do with them.
+const noDirectory = ['bands', 'press', 'booking', 'privacy', 'terms', 'upload']
+
+// Everything here leads off the page; the page's own menu covers what's on it.
+function bandLinks({ slug }, section) {
+  return section === 'kit'
+    ? [['Meet the band', `/bands/${slug}`], ['All shows', `/shows?band=${slug}`], ['Links & QR code', `/${slug}`]]
+    : [['Request a song', `/requests?band=${slug}`], ['Meet the musicians', '/musicians'], ['Band kit', `/press/${slug}`], ['Links & QR code', `/${slug}`]]
 }
 
 export default function PortalSidebar({ section = 'bands', band }) {
-  const note = notes[section] || notes.bands
+  const note = notes[section]
   return <aside className="portal-sidebar" aria-label={band ? `${band.name} information` : 'Page information'}>
-    {band ? <>
-      <PortalBox title="Artist profile">
-        <h3>{band.name}</h3>
-        <p>{band.genre?.join(' / ') || band.label}</p>
-        <Link className="button portal-sidebar-button" href={`/contact?band=${band.slug}`}>Ask about a date ↗</Link>
-        <Link className="text-link" href={section === 'kit' ? `/bands/${band.slug}` : `/press/${band.slug}`}>{section === 'kit' ? 'Visit the band page →' : 'View the band kit →'}</Link>
-      </PortalBox>
-      <PortalBox title="Keep up with the band">
-        <div className="portal-link-list">
-          <Link href={`/shows?band=${band.slug}`}>Announced dates <span aria-hidden="true">→</span></Link>
-          <Link href={`/requests?band=${band.slug}`}>Request a song <span aria-hidden="true">→</span></Link>
-          <Link href={`/${band.slug}`}>Social & quick links <span aria-hidden="true">→</span></Link>
-        </div>
-      </PortalBox>
-    </> : <PortalBox title={note[0]}>
+    {band && <PortalBox title={`More from ${band.name}`}>
+      <div className="portal-link-list">
+        {bandLinks(band, section).map(([label, href]) => <Link key={href} href={href}>{label} <span aria-hidden="true">→</span></Link>)}
+      </div>
+    </PortalBox>}
+    {!band && note && <PortalBox title={note[0]}>
       <p>{note[1]}</p><Link className="text-link" href={note[3]}>{note[2]}</Link>
     </PortalBox>}
-    {section !== 'privacy' && section !== 'upload' && <PortalBox title={band ? 'More from the roster' : 'Artist directory'}>
+    {!noDirectory.includes(section) && <PortalBox title={band ? 'Our other bands' : 'Our bands'}>
       <div className="portal-directory">{publicBandPresentation.filter(item => item.slug !== band?.slug).map(item => <Link key={item.slug} href={`/bands/${item.slug}`}>
         <Image src={bandCardPhoto(item.slug)} width={40} height={40} alt="" />
         <span>{item.name}</span><span aria-hidden="true">›</span>

@@ -7,13 +7,8 @@ export default function PressPage() {
   return (
     <Page section="press">
       <Intro
-        eyebrow="For promoters, venues & media"
-        title={
-          <>
-            Band kits
-            <br />& press.
-          </>
-        }
+        eyebrow="For venues, promoters & media"
+        title="Band kits."
       >
         <p>
           Need a bio, photo or logo for an upcoming show?
@@ -22,7 +17,7 @@ export default function PressPage() {
         </p>
       </Intro>
       <section className="shell section-bottom">
-        <div className="scene-section-bar portal-module-heading"><h2>Band kits</h2><span>For venues & media</span></div>
+        <div className="scene-section-bar portal-module-heading"><h2>Pick a band</h2></div>
         <div className="press-kit-grid">
           {bandKits.map((kit) => (
             <article className="press-kit-card" key={kit.slug}>
@@ -45,7 +40,7 @@ export default function PressPage() {
                 <p>{kit.intro}</p>
                 <div className="kit-actions">
                   <Link className="button" href={`/press/${kit.slug}`}>
-                    View band kit ↗
+                    Band kit ↗
                   </Link>
                   <Link className="text-link" href={kitDownloadsPath(kit.slug)}>
                     Photos, logos & bio ↓
@@ -54,24 +49,6 @@ export default function PressPage() {
               </div>
             </article>
           ))}
-        </div>
-      </section>
-      <section className="shell section-bottom">
-        <div className="production-request">
-          <div>
-            <p className="eyebrow">Production & press requests</p>
-            <h2>Need something else?</h2>
-          </div>
-          <div>
-            <p>
-              For the current stage plot, input list or additional photographs, contact the band’s
-              booking team. Include your event, intended use, and
-              deadline.
-            </p>
-            <Link className="text-link" href="/contact">
-              Request your production & press materials ↗
-            </Link>
-          </div>
         </div>
       </section>
       <section className="shell section-bottom">
@@ -125,7 +102,7 @@ export default function PressPage() {
         </a>
       </section>
       <section className="shell section-bottom">
-        <h2 className="section-title">Need something else?</h2>
+        <h2 className="section-title">Band kit questions</h2>
         <div className="faq-list">
           {FAQ_PRESS.map((f) => (
             <details key={f.q}>

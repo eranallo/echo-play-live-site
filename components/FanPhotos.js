@@ -25,7 +25,7 @@ export default function FanPhotos({ slug, name }) {
   if (!photos.length && !canUpload) return null
   return (
     <section id="fan-photos" className="shell section-bottom">
-      <div className="scene-section-bar portal-module-heading"><h2>From your side of the stage</h2></div>
+      <div className="scene-section-bar portal-module-heading"><h2>Fan photos</h2></div>
       <div className="content-panel">
         <FanPhotoGrid photos={photos} />
         {canUpload && (

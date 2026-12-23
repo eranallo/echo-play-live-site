@@ -33,7 +33,7 @@ test('all four public bands show, hidden bands never do', () => {
 
 test('band facts read as plain lines with no numbering', () => {
   const facts = Object.fromEntries(homeBandCards(bandsList).map((card) => [card.slug, card.facts]))
-  assert.deepEqual(facts['so-long-goodnight'], ['3+ hours per show', '100+ songs'])
+  assert.deepEqual(facts['so-long-goodnight'], ['3 hours per show', '100+ songs'])
   assert.deepEqual(facts['the-dick-beldings'], ['10+ years together'])
   assert.deepEqual(facts.jambi, ['50+ shows', 'Playing since 2019'])
   assert.deepEqual(facts.elite, ['Playing since 2017'])
