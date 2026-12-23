@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import BrandLogo from '@/components/BrandLogo'
+import { BOOKING_EMAIL } from '@/lib/public/booking.mjs'
 import { publicBandPresentation } from '@/lib/public/bands-presentation'
 export default function Footer() {
   return (
@@ -15,6 +16,7 @@ export default function Footer() {
             Come say hi at a show.
           </p>
           <span className="muted">Fort Worth, Texas · Est. 2023</span>
+          <a className="footer-email" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
         </div>
         <div>
           <h2>The bands</h2>
@@ -41,6 +43,7 @@ export default function Footer() {
           <Link href="/booking/venues-festivals">Venues & festivals</Link>
           <Link href="/booking/private-corporate">Private & corporate events</Link>
           <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
         </div>
       </div>
       <div className="shell footer-bottom">

@@ -1,5 +1,11 @@
 import Link from 'next/link'
 import { Page, Intro } from '@/components/SiteParts'
+
+export const metadata = {
+  title: { absolute: 'Page not found | Echo Play Live' },
+  description: 'We couldn’t find this page. Find a band, an upcoming show or our booking contact.',
+}
+
 export default function NotFound() {
   return (
     <Page section="help">
@@ -21,6 +27,9 @@ export default function NotFound() {
         </Link>
         <Link className="text-link" href="/shows">
           Find a show →
+        </Link>
+        <Link className="text-link" href="/contact">
+          Book a band →
         </Link>
       </div>
     </Page>

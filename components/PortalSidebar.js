@@ -20,6 +20,7 @@ const notes = {
   episode: ['About the podcast', 'Evan Ranallo and Aaron Allen talk about playing in bands, working with venues and the DFW music scene.', '← All episodes', '/podcast'],
   merch: ['See us first', 'Come hang out at a show while we get merch sorted out.', 'Find a show →', '/shows'],
   upload: ['Before you send', 'Your files stay private. We only repost them if you say it’s okay.', 'How we handle your files →', '/privacy'],
+  terms: ['Questions?', 'Not sure about something here? Get in touch with Evan.', 'eranallo@echoplay.live', 'mailto:eranallo@echoplay.live'],
   privacy: ['Your information', 'Questions about a submission, your choices or your information? Get in touch with Evan.', 'eranallo@echoplay.live', 'mailto:eranallo@echoplay.live'],
 }
 // These pages already list the four bands, or have nothing to do with them.

@@ -1,8 +1,10 @@
 'use client'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 import DateCheck from './DateCheck'
 import { BOOKING_EMAIL } from '@/lib/public/booking.mjs'
+import { rememberInquiry } from '@/lib/public/inquiry-receipt.mjs'
 export default function BookingForm({ bands, initialBand = '', initialEvent = '', inquirySource = 'Contact page' }) {
   const [form, setForm] = useState({
     name: '',
@@ -19,7 +21,7 @@ export default function BookingForm({ bands, initialBand = '', initialEvent = ''
   })
   const [state, setState] = useState('idle')
   const [error, setError] = useState('')
-  const [receipt, setReceipt] = useState(null)
+  const router = useRouter()
   const statusRef = useRef(null)
   const submissionId = useRef(null)
   const update = (e) => {
@@ -44,10 +46,11 @@ export default function BookingForm({ bands, initialBand = '', initialEvent = ''
       const data = await response.json()
       if (!response.ok || data.success !== true)
         throw new Error(data.error || 'We couldn’t send your inquiry. Please try again.')
-      setReceipt(data)
-      setState('success')
-      requestAnimationFrame(() => statusRef.current?.focus())
+      rememberInquiry({ receipt: data, form })
       window.dispatchEvent(new CustomEvent('epl:inquiry-sent'))
+      // The button stays on "Sending" until the thank-you page opens, so the
+      // same inquiry can't go out twice.
+      router.push('/thank-you')
     } catch (err) {
       setState('error')
       setError(
@@ -58,39 +61,6 @@ export default function BookingForm({ bands, initialBand = '', initialEvent = ''
       requestAnimationFrame(() => statusRef.current?.focus())
     }
   }
-  if (state === 'success')
-    return (
-      <div className="booking-form booking-success" role="status" tabIndex={-1} ref={statusRef}>
-        <div className="success-mark" aria-hidden="true">
-          ✓
-        </div>
-        <h2>Thanks for reaching out!</h2>
-        <p>
-          Your inquiry has been sent to Evan. He’ll review the details and follow up at{' '}
-          <strong>{form.email}</strong>.
-        </p>
-        <p>Your booking still needs to be confirmed.</p>
-        {receipt?.reference && <div className="booking-receipt">
-          <p>Reference: <strong>{receipt.reference}</strong></p>
-          <button className="text-link" type="button" onClick={() => {
-            const text = `Echo Play Live — Booking inquiry sent\nReference: ${receipt.reference}\nSent: ${receipt.receivedAt}\n\nName: ${form.name}\nEmail: ${form.email}\nBand: ${form.band || 'Help me choose'}\nEvent: ${form.eventType}\nPreferred date: ${form.date || 'To discuss'}\nVenue: ${form.venue}\nAudience: ${form.attendance}\nBudget: ${form.budget}\nProduction: ${form.production}\n\n${form.message}\n\nYour booking still needs to be confirmed.\nQuestions or additions: ${receipt.bookingEmail}\nhttps://echoplay.live\n`
-            const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
-            const link = document.createElement('a'); link.href = url; link.download = `${receipt.reference}-inquiry.txt`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
-          }}>Save a copy of your inquiry ↓</button>
-        </div>}
-        <Link className="button" href="/bands">
-          Explore the bands →
-        </Link>
-        {receipt?.bookingEmail && (
-          <p>
-            Need to add something?{' '}
-            <a className="text-link" href={`mailto:${receipt.bookingEmail}`}>
-              Email Evan
-            </a>
-          </p>
-        )}
-      </div>
-    )
   return (
     <form className="booking-form" onSubmit={submit} aria-label="Booking inquiry">
       <fieldset disabled={state === 'sending'} style={{ border:0, padding:0, margin:0, minWidth:0 }}>

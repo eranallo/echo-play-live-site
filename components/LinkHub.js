@@ -199,6 +199,7 @@ export default function LinkHub({ hub }) {
           <p>Thanks for supporting live music.</p>
           <Link href="/">Visit echoplay.live</Link>
           <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
         </footer>
       </div>
     </main>
