@@ -19,6 +19,7 @@ const notes = {
   about: ['Echo Play Live', 'Fort Worth, Texas, since 2023. Four tribute and cover bands, run by musicians.', 'Meet the musicians →', '/musicians'],
   musicians: ['Meet the players', 'Get to know the musicians, the instruments they play and the bands they’re part of.', 'All musician profiles →', '/musicians'],
   event: ['Plan your night', 'Find the venue, show time and available ticket or table reservation links in the show details.', 'All announced shows →', '/shows'],
+  after: ['Come see us again', 'Find another date, or have us play your next event.', 'All announced shows →', '/shows'],
   recap: ['From the show', 'Photos and moments from the stage. Find another date and come see us again.', 'Find a show →', '/shows'],
   merch: ['See us first', 'Come hang out at a show while we get merch sorted out.', 'Find a show →', '/shows'],
   podcast: ['Behind the music', 'Conversations about cover bands, tributes and the DFW music scene with Evan Ranallo and Aaron Allen.', 'Meet Echo Play Live →', '/about'],

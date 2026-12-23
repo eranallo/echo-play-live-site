@@ -1,16 +1,17 @@
 import { pageMetadata } from '@/lib/public/seo.mjs'
 import { notFound, redirect } from 'next/navigation'
-import Image from 'next/image'
 import Link from 'next/link'
 import { Page } from '@/components/SiteParts'
 import ShareShow from '@/components/ShareShow'
 import TrackedLink from '@/components/TrackedLink'
 import ShowPurchaseLinks from '@/components/ShowPurchaseLinks'
 import FanSignup from '@/components/FanSignup'
+import AfterShow from '@/components/AfterShow'
+import ShowPhotos from '@/components/ShowPhotos'
 import { getPublicShow } from '@/lib/public/show-detail'
 import { otherActsText, showAddress, showPath, showPurchaseLinks, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
-import { chicagoDate, publicShowToEventJsonLd } from '@/lib/public/shows-contract.mjs'
-import { bandCardPhoto } from '@/lib/public/band-photos.mjs'
+import { publicShowToEventJsonLd, showDay } from '@/lib/public/shows-contract.mjs'
+import { thankYouTitle } from '@/lib/public/after-show.mjs'
 import { getPerformance } from '@/lib/public/performances.mjs'
 import { getBand } from '@/lib/bands'
 
@@ -22,6 +23,8 @@ export async function generateMetadata({ params }) {
   const { show } = await getPublicShow(id)
   if (!show) return { title: 'Show unavailable', robots: { index: false, follow: false } }
   const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${show.date}T12:00:00Z`))
+  // Kept out of search so the next show's page is what people find.
+  if (show.state === 'played') return pageMetadata({ title: `${thankYouTitle(show).replace(/\.$/, '')} · ${showTitle(show)}`, description: `${showTitle(show)}, ${showDate(show)}. Send us your photos and videos, and see where we’re playing next.`, path: showPath(show), image: showShareImagePath(show), imageAlt: show.bands.map(band => band.name).join(' + '), noindex: true })
   return pageMetadata({ title: `${show.state === 'canceled' ? 'Canceled: ' : ''}${showTitle(show)} · ${date}`, description: `${show.state === 'canceled' ? 'This show has been canceled. ' : ''}${showDate(show)} · ${showTime(show)}. ${otherActsText(show) ? `${otherActsText(show)}. ` : ''}See the lineup and venue details.`, path: showPath(show), image: showShareImagePath(show), imageAlt: show.bands.map(band => band.name).join(' + ') })
 }
 
@@ -34,8 +37,9 @@ export default async function EventPage({ params }) {
   // Older links (coded, or shared before a venue or lineup change) forward to
   // the current address. Temporary on purpose: the address can change again.
   if (id !== showAddress(show)) redirect(showPath(show))
+  if (show.state === 'played') return <AfterShow show={show} />
   const canceled = show.state === 'canceled'
-  const today = show.date === chicagoDate()
+  const today = show.date === showDay()
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([show.venue.name, show.venue.address].filter(Boolean).join(', '))}`
   // Without a write-up the lineup is just our bands, in their own words.
   const lineup = show.lineup || show.bands
@@ -53,22 +57,7 @@ export default async function EventPage({ params }) {
         <Link className="text-link" href="/shows" prefetch={false}>
           ← All shows
         </Link>
-        <div className="event-photos" data-count={show.bands.length}>
-          {show.bands.map((band) => (
-            <div className="event-photo" key={band.slug}>
-              <Image
-                src={bandCardPhoto(band.slug)}
-                alt={band.name}
-                fill
-                priority
-                quality={60}
-                sizes={show.bands.length === 1 ? '(max-width: 1100px) 100vw, 960px' : '(max-width: 1100px) 50vw, 480px'}
-                style={{ objectFit: 'cover', objectPosition: 'center 30%' }}
-              />
-              {show.bands.length > 1 && <span aria-hidden="true">{band.name}</span>}
-            </div>
-          ))}
-        </div>
+        <ShowPhotos bands={show.bands} />
         <p className="eyebrow">{canceled ? 'Canceled show' : today ? 'Playing today' : 'Upcoming show'}</p>
         <h1>{show.bands.map((band) => band.name).join(' + ')}</h1>
         {others && <p className="event-with">{others}</p>}

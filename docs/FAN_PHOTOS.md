@@ -1,6 +1,6 @@
-# Fan photos on band pages
+# Fan photos
 
-Each band page has a "From your side of the stage" section. It shows up to eight fan photos, newest first. Until there are some, it just invites fans to share theirs.
+Each band page has a "From your side of the stage" section. It shows up to eight fan photos, newest first. Until there are some, it just invites fans to share theirs. The same photos also show on that night's thank-you page (`docs/SHOW_PAGES.md`).
 
 ## A photo needs two yeses
 
@@ -16,10 +16,12 @@ Nothing goes from the upload form to the website by itself.
 3. Run the script with the original file:
 
 ```
-node scripts/add-fan-photo.mjs --band jambi --file photo.jpg --alt "Jambi on stage at Legacy Hall" --show "Legacy Hall, Jan 29" --credit "@fanhandle" --approved 2027-02-01 --fan-agreed
+node scripts/add-fan-photo.mjs --band jambi --file photo.jpg --alt "Jambi on stage at Legacy Hall" --show "Legacy Hall, Jan 29" --date 2027-01-29 --credit "@fanhandle" --approved 2027-02-01 --fan-agreed
 ```
 
 It makes a web-size copy, removes hidden details like the location, and adds it to `lib/public/fan-photos.json`. Then open a pull request as usual.
+
+`--date` is the day of the show. It puts the photo on the right thank-you page.
 
 Use the credit the fan typed on the form. If they left it blank, leave `--credit` out.
 

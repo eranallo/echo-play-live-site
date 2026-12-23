@@ -3,6 +3,17 @@
 // content and no credentials. Nothing here touches the real base.
 import { bands } from '../../lib/bands.js'
 
+// EPL_SAMPLE_NOW moves the clock, to open the site during or after a show.
+if (process.env.EPL_SAMPLE_NOW) {
+  const RealDate = Date
+  const shift = RealDate.parse(process.env.EPL_SAMPLE_NOW) - RealDate.now()
+  globalThis.Date = new Proxy(RealDate, {
+    construct: (target, args, newTarget) => Reflect.construct(target, args.length ? args : [target.now() + shift], newTarget),
+    apply: (target) => new target(target.now() + shift).toString(),
+    get: (target, key) => (key === 'now' ? () => target.now() + shift : Reflect.get(target, key)),
+  })
+}
+
 const realFetch = globalThis.fetch
 const day = (offset) => new Date(Date.now() + offset * 86400_000).toISOString().slice(0, 10)
 const VENUE = 'recSampleVenue001'
@@ -33,13 +44,20 @@ const show = (n, date, slugs, extra = {}) => ({
     ...extra,
   },
 })
+// One night shared by two bands, for the after-show page.
+const NIGHT = '2027-03-05'
+const night = (n, slug, extra) => show(n, NIGHT, [slug], { fld9afSkMjIVGmoOv: 'sample-shared-night', fldzBwLiifwQHk7Xn: '2027-03-06T02:30:00.000Z', fldXYjjv1978gheNB: 'https://tickets.invalid/night', fldQ72mYkF19S6bhl: writeUp, ...extra })
 const tables = {
   tblSFV8wY62hD7kCW: () => [
+    night(4, 'elite'),
+    night(5, 'jambi'),
+    show(6, NIGHT, ['so-long-goodnight'], { fld0heDE2MEcp9FF1: 'Cancelled' }),
     show(1, day(30), ['elite'], { fldQ72mYkF19S6bhl: writeUp, fldXYjjv1978gheNB: 'https://tickets.invalid/one' }),
     show(2, day(40), ['jambi']),
     show(3, day(50), ['the-dick-beldings'], { fld0heDE2MEcp9FF1: 'Cancelled', fldQ72mYkF19S6bhl: 'A sample note.' }),
   ],
   tbloDdUHKNdwCYNUW: () => [],
+  tbl3nDjCuxBEjRKfP: () => [{ id: 'recSamplePost0001', fields: { fldyIXeCGhwLnLDz2: ['recSampleShow0004'], fldELhoZPnQT0vXSU: 'https://www.instagram.com/reel/Sample123/?igsh=tracking' } }],
   tble6HQKSixIUdGcH: () => Object.values(bands).map((band) => ({ id: band.airtableId, fields: { fldjFKclWNjTuGOi5: band.name } })),
   tbleV69KlU8tygF5B: () => [{ id: VENUE, fields: { fldhQR4NRmOtrywrj: 'Sample Hall', fldwFdn1PdJfIVt8G: '1 Sample St, Dallas, TX 75201' } }],
 }

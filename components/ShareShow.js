@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { track } from '@/lib/track'
 
-export default function ShareShow({ title, path, showId }) {
+export default function ShareShow({ title, path, showId, label = 'Share this show ↗' }) {
   const [status, setStatus] = useState('')
   const [fallback, setFallback] = useState(false)
   const url = `https://echoplay.live${path}`
@@ -27,7 +27,7 @@ export default function ShareShow({ title, path, showId }) {
   return (
     <div className="share-show">
       <button type="button" className="text-link" onClick={share}>
-        Share this show ↗
+        {label}
       </button>
       <span className="form-note" role="status">
         {status}
