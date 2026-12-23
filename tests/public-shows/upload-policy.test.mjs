@@ -44,7 +44,7 @@ test('unpublishing or canceling a show invalidates its eligibility', () => {
 })
 
 test('source filter uses both publication and an inclusive past-date boundary', () => {
-  assert.equal(buildUploadShowFormula('2026-09-07'), "AND({Publish to Website}=TRUE(),{Date}<='2026-09-07',OR({Status}='Confirmed',{Status}='Completed'))")
+  assert.equal(buildUploadShowFormula('2026-09-07'), "AND({Publish to Website}=TRUE(),{Date}<='2026-09-07',OR({Status}='Confirmed',{Status}='Payout',{Status}='Completed'))")
   assert.throws(() => buildUploadShowFormula("2026-09-07'"))
 })
 

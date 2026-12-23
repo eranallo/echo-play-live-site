@@ -6,6 +6,7 @@ import { mayHavePlayed, nextShowsFor, normalizeRecapUrl, recentShow, thankYouTit
 import { getPlayedShows, getPublicShows } from '../../lib/public/shows.js'
 import { SHOW_FIELD_IDS as F, showDay } from '../../lib/public/shows-contract.mjs'
 import { findShow, showPurchaseLinks, slugShowDate } from '../../lib/public/show-presentation.mjs'
+import { isEligibleUploadShow } from '../../lib/uploads/policy.mjs'
 import { preselectedShow, uploadDate, uploadPath } from '../../lib/uploads/preselect.mjs'
 
 const VENUE = 'recSampleVenue001'
@@ -69,6 +70,15 @@ test('two bands on one night make one thank-you page with no ticket buttons', as
   assert.deepEqual(showPurchaseLinks({ ...shows[0], ticket: { url: 'https://tickets.example/x' } }), [])
   assert.equal(thankYouTitle(shows[0]), 'Thank you, Mansfield.')
   assert.equal(findShow(shows, shows[0].id), shows[0], 'the coded address still finds it')
+})
+
+test('every step after Confirmed keeps the thank-you page and photo form open', async () => {
+  for (const status of ['Confirmed', 'Payout', 'Completed']) {
+    const rows = [row(1, '2027-01-09', 'jambi', { [F.status]: status })]
+    const options = source(rows).options('2027-01-10T15:00:00Z')
+    assert.equal((await getPlayedShows(options)).shows.length, 1, status)
+    assert.equal(isEligibleUploadShow(rows[0].fields, new Date(options.now)), true, status)
+  }
 })
 
 test('canceled, unpublished, on-hold and older shows never get a thank-you page', async () => {

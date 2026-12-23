@@ -50,7 +50,7 @@ At 6 AM Central the next morning, a show's page becomes a thank-you page at the 
 
 **Fan photos** show up once approved. See `docs/FAN_PHOTOS.md`.
 
-**If a show is called off,** set its status to Cancelled before 6 AM the next day, or the page will thank people for coming. Marking a show Completed on the night switches the page right away.
+**If a show is called off,** set its status to Cancelled before 6 AM the next day, or the page will thank people for coming. Marking a show Payout or Completed on the night switches the page right away.
 
 Only shows from January 9, 2027 on get one (`AFTER_SHOW_SINCE` in `lib/public/after-show.mjs`). Older show links say the show isn't on our calendar, as before.
 
