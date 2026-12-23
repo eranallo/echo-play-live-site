@@ -2,7 +2,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Suspense } from 'react'
 import HomeUpcomingShows, { HomeUpcomingShowsLoading } from '@/components/HomeUpcomingShows'
-import FanReviews from '@/components/FanReviews'
 import LatestRecap from '@/components/LatestRecap'
 import VenuesPlayed from '@/components/VenuesPlayed'
 import CoreValues from '@/components/CoreValues'
@@ -48,7 +47,7 @@ export default function HomePage() {
               {bookingIncludes.map(([title, detail]) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
             </ul>
             <div className="home-path-actions">
-              <Link className="button" href={HOME_PATHS.bookers.href}>Start a booking inquiry <span aria-hidden="true">→</span></Link>
+              <Link className="button" href={HOME_PATHS.bookers.href}>Book a band <span aria-hidden="true">→</span></Link>
               <span className="inline-links">
                 <Link href="/booking/venues-festivals">Venues & festivals ↗</Link>
                 <Link href="/booking/private-corporate">Private & corporate ↗</Link>
@@ -83,30 +82,24 @@ export default function HomePage() {
         <aside className="scene-sidebar" aria-label="Get involved">
           <section className="scene-panel scene-community">
             <div className="scene-section-bar"><h2>Get involved</h2></div>
-            <Link href="/requests"><span className="scene-action-icon" aria-hidden="true">♫</span><span><strong>What should we learn next?</strong><small>Request a song. Vote for your favorites.</small></span><span aria-hidden="true">›</span></Link>
-            <Link href="/hub"><span className="scene-action-icon" aria-hidden="true">↗</span><span><strong>Keep up with the bands</strong><small>Official links, social pages & QR codes.</small></span><span aria-hidden="true">›</span></Link>
-          </section>
-          <section className="scene-panel scene-about">
-            <div className="scene-section-bar"><h2>About us</h2><span>Fort Worth, TX</span></div>
-            <div><h2>We’re musicians, too.</h2><p>Echo Play Live is run by players. We book the shows and sort out the details, so our bands can focus on the music and the venues and crews we work with get a band that shows up ready.</p><Link className="text-link" href="/about">Get to know Echo Play Live →</Link></div>
+            <Link href="/requests"><span className="scene-action-icon" aria-hidden="true">♫</span><span><strong>Request a song</strong><small>Vote on what we learn next.</small></span><span aria-hidden="true">›</span></Link>
+            <Link href="/hub"><span className="scene-action-icon" aria-hidden="true">↗</span><span><strong>Links & QR codes</strong><small>Every band’s social pages in one place.</small></span><span aria-hidden="true">›</span></Link>
           </section>
         </aside>
 
         <div className="scene-main-column">
           <section className="scene-panel" aria-labelledby="live-heading">
-            <div className="scene-section-bar"><h2 id="live-heading">From the stage</h2><span>Live performances</span></div>
+            <div className="scene-section-bar"><h2 id="live-heading">Watch us live</h2><Suspense fallback={null}><LatestRecap /></Suspense></div>
             <div className="scene-live-grid">
               {Object.entries(performances).map(([slug, performance]) => <Link className="scene-live-card" href={`/bands/${slug}#watch`} key={slug}>
                 <div className="scene-live-image"><Image src={performance.poster} alt={`${performance.band} performing at Granada Theater`} fill sizes="(max-width: 360px) 90vw, (max-width: 650px) 45vw, (max-width: 900px) 32vw, 470px" style={{objectFit:'cover'}} /><span className="scene-play" aria-hidden="true">▶</span></div>
-                <div><h3>{performance.band} — “{performance.title}”</h3><p>{performance.venue}</p><span>Watch the full performance →</span></div>
+                <div><h3>{performance.band} — “{performance.title}”</h3><p>{performance.venue}</p><span>Watch the full song →</span></div>
               </Link>)}
             </div>
           </section>
-          <Suspense fallback={null}><LatestRecap /></Suspense>
         </div>
       </div>
       <Suspense fallback={null}><VenuesPlayed /></Suspense>
-      <FanReviews />
     </Page>
   )
 }

@@ -19,7 +19,6 @@ import {
   kitPackPath,
   kitPdfPath,
   KIT_EDITION,
-  planningDetails,
 } from '@/lib/press/kit-content.mjs'
 
 export const dynamicParams = false
@@ -68,7 +67,7 @@ export default async function BandKitPage({ params }) {
                 Band kit · PDF ↓
               </TrackedLink>
               <Link className="text-link" href={`/contact?band=${slug}`}>
-                Talk booking ↗
+                Book {kit.name} ↗
               </Link>
             </div>
             <span className="kit-edition">3 pages · {KIT_EDITION}</span>
@@ -86,11 +85,11 @@ export default async function BandKitPage({ params }) {
         </div>
       </section>
       <nav className="shell kit-jump-links" aria-label="Band kit sections">
-        <a href="#overview">The show</a>
-        {performance && <a href="#watch">Watch live</a>}
+        <a href="#overview">About</a>
         <a href="#facts">Quick facts</a>
+        {performance && <a href="#watch">Watch live</a>}
         <a href="#sound">The sound</a>
-        <a href="#materials">Press materials</a>
+        <a href="#materials">Photos & logos</a>
         <a href="#planning">Booking</a>
       </nav>
       <section id="overview" className="shell section-bottom kit-overview">
@@ -117,17 +116,8 @@ export default async function BandKitPage({ params }) {
             </div>
           ))}
         </div>
-        <div className="kit-feature-grid">
-          {kit.features.map(([title, body]) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
       </section>
       <section id="facts" className="shell section-bottom">
-        <p className="eyebrow">At a glance</p>
         <h2 className="section-title">Quick facts</h2>
         <KitFacts kit={kit} />
       </section>
@@ -143,16 +133,14 @@ export default async function BandKitPage({ params }) {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="form-note">{kit.soundNote}</p>
           <Link className="text-link" href={`/bands/${slug}#music`}>
-            {kit.catalogLinkLabel || 'Explore the music'} ↗
+            The songs we play ↗
           </Link>
         </div>
       </section>
       <section id="materials" className="kit-materials section-bottom">
         <div className="shell">
-          <p className="eyebrow">Photos, logos & bios</p>
-          <h2 className="section-title">Download press materials</h2>
+          <h2 className="section-title">Photos, logos & bio</h2>
           <div className="kit-download-grid">
             {[
               ['Everything', `${kit.photos.length} photos, logos, bios & PDF · ZIP, ${fileSize(kit.packBytes)}`, kitPackPath(slug), 'Press pack download', `${slug}-press-pack.zip`],
@@ -173,43 +161,26 @@ export default async function BandKitPage({ params }) {
             Keep logos proportional and unaltered. For additional images or a
             specific format, contact <a href={`mailto:${kit.bookingEmail}`}>{kit.bookingEmail}</a>.
           </p>
-          <Link className="text-link" href={`/bands/${slug}#photos`}>See the full photo gallery ↗</Link>
         </div>
       </section>
       <FanReviews band={slug} />
       <section id="planning" className="shell section-bottom">
-        <p className="eyebrow">Booking & production</p>
-        <h2 className="section-title">Let’s talk about your event.</h2>
-        <div className="kit-planning-grid">
-          {planningDetails.map(([title, body], i) => (
-            <article key={title}>
-              <span>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
+        <h2 className="section-title">Book {kit.name}</h2>
+        <p>
+          Send us the date, venue and city, and how long you’d like us to play. We’ll check the
+          calendar, then go over sound, lighting, stage space, load-in and pricing with you.
+        </p>
         <div className="kit-booking-bar">
           <div>
-            <p className="eyebrow">Get in touch</p>
             <a href={`mailto:${kit.bookingEmail}`}>{kit.bookingEmail}</a>
             <p>Ask for the current stage plot and input list.</p>
           </div>
           <Link className="button" href={`/contact?band=${slug}`}>
-            Start a booking inquiry ↗
+            Book {kit.name} ↗
           </Link>
         </div>
       </section>
       <section className="shell section-bottom kit-return-links">
-        <Link className="text-link" href={`/${slug}`}>
-          Band links & QR code ↗
-        </Link>
-        <Link className="text-link" href={`/bands/${slug}`}>
-          Visit the band page ↗
-        </Link>
-        <Link className="text-link" href={`/shows?band=${slug}`}>
-          Announced shows ↗
-        </Link>
         {Object.entries(kit.social).map(([label, url]) => (
           <a className="text-link" key={label} href={url} target="_blank" rel="noopener noreferrer">
             {label} ↗

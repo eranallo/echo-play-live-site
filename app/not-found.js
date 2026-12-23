@@ -17,7 +17,7 @@ export default function NotFound() {
       </Intro>
       <div className="shell section-bottom button-row">
         <Link className="button" href="/bands">
-          Explore the bands →
+          Meet the bands →
         </Link>
         <Link className="text-link" href="/shows">
           Find a show →

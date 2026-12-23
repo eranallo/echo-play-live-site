@@ -8,8 +8,7 @@ export default async function VenuesPlayed() {
   if (!ok || withLogos.length + byName.length === 0) return null
   return (
     <section className="shell section-bottom venues-played" aria-labelledby="venues-played-title">
-      <p className="eyebrow">Where our bands have played</p>
-      <h2 className="section-title" id="venues-played-title">Stages we know.</h2>
+      <h2 className="section-title" id="venues-played-title">Where we’ve played</h2>
       {withLogos.length > 0 && (
         <ul className="venue-logo-grid">
           {withLogos.map((venue) => (

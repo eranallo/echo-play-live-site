@@ -44,7 +44,7 @@
 .portal-module-heading>span { font-size:11px; color:var(--stone); }
 .portal-main .section-heading-row { gap:10px; align-items:center; }
 .portal-main .section-heading-row .eyebrow { display:none; }
-.portal-main .section-heading-row .text-link { color:var(--amber); font-size:12px; }
+.portal-main .section-heading-row :is(.text-link,.inline-links a) { color:var(--amber); font-size:12px; }
 .portal-main .section-heading-row>p { color:var(--stone); font-size:12px; }
 .portal-main>.section-bottom>.eyebrow:first-child { font:700 12px/1.5 var(--ff-label); }
 .portal-main .button-row { margin-top:16px; }
@@ -255,7 +255,7 @@
   .portal-main .band-grid,.portal-main .press-kit-card,.portal-main .kit-hero-grid,.portal-main .two-columns,.portal-main .musician-grid,.portal-main .buyer-band-grid { grid-template-columns:1fr; }
   .portal-main .press-kit-image { height:200px; min-height:0; }
   .fan-photo-grid { grid-template-columns:1fr 1fr; }
-  .portal-main .section-heading-row { flex-wrap:wrap; }
+  .portal-main .section-heading-row { flex-wrap:wrap; align-items:flex-start; }
   .portal-main .section-heading-row .text-link { min-height:24px; }
   .portal-main .band-detail-hero>.shell { padding:20px; }
   .portal-main .band-detail-hero h1 { font-size:34px; }

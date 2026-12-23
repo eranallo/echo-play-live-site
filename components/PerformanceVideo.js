@@ -21,12 +21,8 @@ export default function PerformanceVideo({ performance, slug, sectionId = 'watch
     <section id={sectionId} className="shell section-bottom performance-section">
       <div className="section-heading-row">
         <div>
-          <p className="eyebrow">From the stage</p>
-          <h2 className="section-title">See {performance.band} live.</h2>
+          <h2 className="section-title">Watch {performance.band} live</h2>
         </div>
-        <a className="text-link" href={performance.channel} target="_blank" rel="noopener noreferrer">
-          More on YouTube ↗
-        </a>
       </div>
       <div className="performance-player">
         {playing ? (
@@ -48,12 +44,12 @@ export default function PerformanceVideo({ performance, slug, sectionId = 'watch
         )}
       </div>
       <div className="performance-caption">
-        <div><h3>“{performance.title}” · {performance.artist}</h3><p>{performance.venue} · Full-song performance</p></div>
+        <div><h3>“{performance.title}” · {performance.artist}</h3><p>{performance.venue} · Full song</p></div>
         {playing && <button className="text-link" onClick={() => setPlaying(false)}>Close video</button>}
       </div>
       <p className="form-note">
-        Press play to load YouTube. You can also{' '}
-        <a href={performanceUrl(performance)} target="_blank" rel="noopener noreferrer">watch directly on YouTube ↗</a>.
+        The video loads from YouTube when you press play. You can also{' '}
+        <a href={performanceUrl(performance)} target="_blank" rel="noopener noreferrer">watch it there ↗</a>.
       </p>
     </section>
   )

@@ -41,8 +41,7 @@ export default function AboutPage() {
             members love, from 90s alternative and 2000s emo to TOOL and Deftones.
           </p>
           <p>
-            We know how much goes into a show before anyone takes the stage. So we rehearse, show up
-            on time and keep the venue and production team in the loop. We want the crowd to have a
+            We know how much goes into a show before anyone takes the stage. We want the crowd to have a
             great night, and we want the people putting it together to want us back. If we can’t do
             a show right, we’ll tell you up front.
           </p>
