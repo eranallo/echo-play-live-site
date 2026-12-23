@@ -7,9 +7,11 @@ export default function BookingEssentials({ band }) {
     <section id="booking" className="shell section-bottom booking-essentials">
       <h2 className="section-title">Book {band.name}</h2>
       <p>
-        One long set or several with breaks, whatever suits your night. We can use your sound
-        system, or bring our own and an engineer for an added fee. We’re based in DFW and travel
-        nationwide when the show makes sense.
+        {band.longerSets
+          ? 'We play 3 hours, as one long set or several with breaks, and can go longer for special events.'
+          : 'We play up to 3 hours, as one long set or several with breaks.'}{' '}
+        We can use your sound system, or bring our own and an engineer for an added fee. We’re based
+        in DFW and travel nationwide when the show makes sense.
       </p>
       <div className="booking-resource-row">
         <Link className="button" href={`/contact?band=${band.slug}`}>Book {band.name} ↗</Link>

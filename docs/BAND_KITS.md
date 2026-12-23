@@ -1,6 +1,6 @@
 # Band kits
 
-**Current edition: December 2026** (`KIT_REVISION` `20261222-regular-lineup`). The newest release notes are at the bottom of this file.
+**Current edition: December 2026** (`KIT_REVISION` `20261222-set-lengths`). The newest release notes are at the bottom of this file.
 
 ## How the kits work now
 
@@ -105,3 +105,4 @@ Evan asked for the kits to match what venues ask for by email, after noticing th
 - **Logos:** Jambi's 2026 logo replaces the old one in the kit, PDF, ZIP, QR page and share image. White is a one-color copy made from the master. Elite and Jambi SVGs were converted from the master EPS and AI files and compared with the original artwork. The Dick Beldings only have a full-color PNG, since no vector or one-color master was found.
 - **Facts:** lineups list regular members. The musicians page can also include fill-ins. "Stages played" lists only shows marked Completed in Airtable. "O'Sheas" and "Granada Theater" follow the venues' own spelling.
 - **PDFs:** page 3 is now a quick facts page. Pictures are sized for the page, which took the files from 2.5 to 4.6 MB down to 0.8 to 1.8 MB.
+- **Set lengths (Evan, December 22):** So Long Goodnight and The Dick Beldings play 3 hours, and can play longer for special events. Jambi and Elite stay at up to 3 hours. Don't write "3+ hours". The words live in `setLength` in `kit-content.mjs`, and `longerSets` in `lib/bands.js` controls the band page.
