@@ -71,5 +71,6 @@ test('show pages put tickets first and forward old links without caching the hop
   const page = read('app/shows/[id]/page.js')
   assert.match(page, /if \(id !== showAddress\(show\)\) redirect\(showPath\(show\)\)/)
   assert.doesNotMatch(page, /permanentRedirect/)
-  assert.match(page, /bandCardPhoto\(band\.slug\)/)
+  assert.match(page, /<ShowPhotos bands=\{show\.bands\}/)
+  assert.match(readFileSync(new URL('../../components/ShowPhotos.js', import.meta.url), 'utf8'), /bandCardPhoto\(band\.slug\)/)
 })

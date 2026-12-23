@@ -200,6 +200,8 @@
 .fan-photo-grid figure>div { position:relative; aspect-ratio:1; overflow:hidden; background:var(--night); }
 .fan-photo-grid figcaption { margin-top:6px; font-size:12px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
 .event-note { margin-top:14px; }
+.portal-main .event-thanks { font-size:16px; line-height:1.6; max-width:60ch; }
+.event-next .show-row+p { margin-top:18px; }
 .event-band+.event-band { margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
 .event-band h3 { font:700 19px/1.25 var(--ff-display); margin-bottom:8px; }
 .event-band .inline-links { margin-top:12px; gap:8px 22px; font-size:13px; }

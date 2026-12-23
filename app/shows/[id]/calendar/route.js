@@ -8,7 +8,7 @@ export async function GET(request, { params }) {
   const result = await getPublicShow(id)
   const headers = { 'Cache-Control': 'no-store, max-age=0' }
   if (!result.ok) return new Response('Calendar temporarily unavailable', { status: 503, headers })
-  if (!result.show) return new Response('Show not found', { status: 404, headers })
+  if (!result.show || result.show.state === 'played') return new Response('Show not found', { status: 404, headers })
   return new Response(showCalendar(result.show), {
     headers: {
       ...headers,

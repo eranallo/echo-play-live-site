@@ -6,16 +6,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import published from '../../lib/public/fan-photos.json' with { type: 'json' }
-import { getFanPhotos } from '../../lib/public/fan-photos.mjs'
+import { getFanPhotos, getShowPhotos } from '../../lib/public/fan-photos.mjs'
 import { addFanPhoto } from '../../scripts/add-fan-photo.mjs'
 
-const photo = { src: '/fan-photos/jambi/a.webp', width: 10, height: 10, alt: 'Jambi on stage', show: 'Legacy Hall', fanAgreed: true, approvedOn: '2027-02-01' }
+const photo = { src: '/fan-photos/jambi/a.webp', width: 10, height: 10, alt: 'Jambi on stage', show: 'Legacy Hall', date: '2027-01-29', fanAgreed: true, approvedOn: '2027-02-01' }
 
 test('a fan photo shows only with the fan’s permission and Evan’s approval', () => {
   assert.equal(getFanPhotos('jambi', { jambi: [photo] }).length, 1)
   assert.equal(getFanPhotos('jambi', { jambi: [{ ...photo, fanAgreed: false }] }).length, 0)
   assert.equal(getFanPhotos('jambi', { jambi: [{ ...photo, approvedOn: '' }] }).length, 0)
   assert.deepEqual(getFanPhotos('constructor'), [])
+  const night = { date: '2027-01-29', bands: [{ slug: 'jambi' }, { slug: 'elite' }] }
+  assert.equal(getShowPhotos(night, { jambi: [photo, { ...photo, date: '2027-01-15' }, { ...photo, approvedOn: '' }] }).length, 1, 'a show page only has its own night')
 })
 
 test('every published fan photo is approved and its file is there', () => {
@@ -35,10 +37,11 @@ test('adding a photo needs both yeses and strips the location', async () => {
     .withMetadata({ orientation: 6 })
     .jpeg()
     .toFile(file)
-  const details = { band: 'jambi', file, alt: 'Jambi on stage', show: 'Legacy Hall', credit: '@fan', approved: '2027-02-01', fanAgreed: true }
+  const details = { band: 'jambi', file, alt: 'Jambi on stage', show: 'Legacy Hall', date: '2027-01-29', credit: '@fan', approved: '2027-02-01', fanAgreed: true }
   await assert.rejects(addFanPhoto({ ...details, fanAgreed: undefined }, root), /agree/)
   await assert.rejects(addFanPhoto({ ...details, approved: '' }, root), /Evan/)
   await assert.rejects(addFanPhoto({ ...details, band: '../x' }, root), /--band/)
+  await assert.rejects(addFanPhoto({ ...details, date: 'Jan 29' }, root), /--date/)
   const entry = await addFanPhoto(details, root)
   assert.deepEqual([entry.width, entry.height], [800, 1600], 'turned upright and sized for the web')
   const saved = await sharp(join(root, 'public', entry.src)).metadata()
