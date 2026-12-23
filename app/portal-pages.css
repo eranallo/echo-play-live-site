@@ -277,8 +277,9 @@
 .link-hub .hub-section-bar { margin:0; background:var(--slate); border-color:var(--slate); padding:10px 12px; }
 .link-hub .hub-section-bar h2 { margin:0; color:var(--warm-white); font:700 12px/1.5 var(--ff-label); text-transform:uppercase; letter-spacing:.045em; }
 .link-hub .hub-roster>.hub-section-bar { display:flex; grid-template-columns:none; margin-bottom:12px; }
-/* Wide logos fill their box, so keep the letters off the edges. */
+/* Wide logos would run edge to edge, so hold them in a little. */
 .link-hub .hub-logo-wide img { padding:10px 16px; }
+.link-hub .hub-roster-band>div img { padding-inline:8px; }
 .link-hub .hub-show-slot { border:1px solid var(--line); }
 .link-hub .hub-show-slot .hub-next-show { border:0; }
 @media(max-width:650px) { .portal-musicians .portal-main .three-columns { grid-template-columns:1fr; } }
@@ -305,9 +306,9 @@
   scroll-margin-top:0;
 }
 
-/* Venues our bands have played (booking pages). Logos are drawn for dark rooms. */
-.venue-logo-grid { list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; }
-.venue-logo-grid li { background:var(--night); border:1px solid var(--line); aspect-ratio:1; display:flex; align-items:center; justify-content:center; padding:10px; }
+/* Venues our bands have played (home and booking pages). Logos sit right on the page. */
+.venue-logo-grid { list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:14px 22px; }
+.venue-logo-grid li { aspect-ratio:1; display:flex; align-items:center; justify-content:center; }
 .venue-logo-grid img { width:100%; height:100%; object-fit:contain; }
 .venue-name-list { margin-top:16px; color:var(--muted); font-size:13px; line-height:1.7; max-width:90ch; }
 /* Confirmed band facts beside the band description. */
@@ -368,7 +369,8 @@
 .download-logo-tile { position:relative; height:130px; border:1px solid var(--line); border-radius:2px; margin-bottom:10px; }
 .download-logo-tile img { object-fit:contain; padding:20px; }
 .download-logo-on-dark { background:var(--night); }
-.download-logo-on-light { background:#fff; }
+/* Dark logos preview on the page itself. White ones need a dark tile to be seen. */
+.download-logo-on-light { background:transparent; }
 .download-bios { display:grid; gap:16px; margin:18px 0; }
 .download-bios article { padding:16px; border:1px solid var(--line); border-radius:2px; background:var(--surface-soft); }
 .download-bios h3 { font-size:19px; margin-bottom:8px; }

@@ -67,7 +67,7 @@ export default function PressPage() {
                 style={{
                   height: 180,
                   position: 'relative',
-                  background: dark ? '#000000' : '#ffffff',
+                  background: dark ? 'var(--night)' : 'transparent',
                   borderRadius: 2,
                   marginBottom: 22,
                 }}

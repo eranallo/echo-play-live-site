@@ -40,3 +40,12 @@ Evan supplied the authoritative [Branding folder](https://drive.google.com/drive
 - **PDF typography:** The supplied Gotham font is embedded in full, without subsetting. `@pdf-lib/fontkit` enables that embedding; it is not included in the public page bundle.
 
 Drive originals and the designer's copyright document remain untouched. The copyright image is not a website download. Existing historical code/assets remain recoverable in Git; the press page only presents the approved black/white identity.
+
+## Logos on the page (December 23, 2026)
+
+Evan wants logos right on the page, with no dark box behind them.
+
+- On light pages, use the dark or full-color version. The QR pages use the black seal, Jambi's dark logo and Elite's black logo (`lib/public/link-hubs.mjs`).
+- White logos are for areas that are already dark, like the header, the footer and the top of a band kit.
+- The only dark tiles left are the previews of white logos on the download pages, because a white logo can't be seen without one.
+- Venue logos follow the same rule. If a venue only has a white logo, add it to `scripts/build-dark-venue-logos.mjs`, run the script, and point `VENUE_LOGOS` in `lib/public/venues-played.mjs` at the `-dark` file. A test catches one that's too pale.
