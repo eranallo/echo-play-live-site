@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { VENUE_LOGOS, buildVenuesPlayed, cleanName, pastShowsFormula, loadVenuesPlayed } from '../../lib/public/venues-played.mjs'
+import { VENUES_CACHE_KEY, VENUE_LOGOS, buildVenuesPlayed, cleanName, pastShowsFormula, loadVenuesPlayed } from '../../lib/public/venues-played.mjs'
 
 const SHOW_VENUE = 'fldh5T0QyJF0a7tFH'
 const NAME = 'fldhQR4NRmOtrywrj'
@@ -77,4 +77,8 @@ test('white venue logos use their dark copies', async () => {
     }
     assert.ok(readable / seen > 0.5, `${file} is too pale for the page`)
   }
+})
+
+test('changing a venue logo starts a new saved list', () => {
+  for (const file of Object.values(VENUE_LOGOS)) assert.ok(VENUES_CACHE_KEY.join().includes(`"${file}"`), file)
 })
