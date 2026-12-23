@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
+import DateCheck from './DateCheck'
 import { BOOKING_EMAIL } from '@/lib/public/booking.mjs'
 import { rememberInquiry } from '@/lib/public/inquiry-receipt.mjs'
 export default function BookingForm({ bands, initialBand = '', initialEvent = '', inquirySource = 'Contact page' }) {
@@ -123,6 +124,7 @@ export default function BookingForm({ bands, initialBand = '', initialEvent = ''
         <div className="field">
           <label htmlFor="date">Preferred date</label>
           <input id="date" name="date" type="date" value={form.date} onChange={update} />
+          <DateCheck date={form.date} band={bands.find((b) => b.name === form.band)} />
         </div>
         <div className="field">
           <label htmlFor="venue">Venue / city</label>

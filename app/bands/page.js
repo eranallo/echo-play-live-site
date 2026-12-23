@@ -1,5 +1,5 @@
 import { pageMetadata } from '@/lib/public/seo.mjs'
-import { Page, Intro, BandCard, BookingCta } from '@/components/SiteParts'
+import { Page, Intro, BandCard } from '@/components/SiteParts'
 import { bandsList } from '@/lib/bands'
 import BandChooser from '@/components/BandChooser'
 export const metadata = pageMetadata({"title": "Tribute & Cover Bands in Dallas–Fort Worth", "description": "Explore Echo Play Live’s four bands: 90s rock, 2000s emo and pop punk, TOOL and Deftones. Find your next show or book a band.", "path": "/bands"})
@@ -7,7 +7,7 @@ export default function BandsPage() {
   return (
     <Page section="bands">
       <Intro
-        eyebrow="The Echo Play Live roster"
+        eyebrow="Tribute & cover bands"
         title={
           <>
             Meet the
@@ -23,7 +23,7 @@ export default function BandsPage() {
         </p>
       </Intro>
       <section className="shell section-bottom">
-        <div className="scene-section-bar portal-module-heading"><h2>The roster</h2><span>{bandsList.length} bands</span></div>
+        <div className="scene-section-bar portal-module-heading"><h2>Our bands</h2><span>{bandsList.length} bands</span></div>
         <div className="band-grid">
           {bandsList.map((band) => (
             <BandCard key={band.slug} band={band} />
@@ -31,7 +31,6 @@ export default function BandsPage() {
         </div>
       </section>
       <BandChooser />
-      <BookingCta />
     </Page>
   )
 }

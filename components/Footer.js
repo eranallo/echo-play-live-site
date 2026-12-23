@@ -32,13 +32,14 @@ export default function Footer() {
           <Link href="/about">Our story</Link>
           <Link href="/musicians">Meet the musicians</Link>
           <Link href="/podcast">Echo Play Podcast</Link>
-          <Link href="/hub">Quick links & QR codes</Link>
-          <Link href="/shows#stay-in-loop">Stay in the loop</Link>
+          <Link href="/merch">Merch (coming soon)</Link>
+          <Link href="/hub">Links & QR codes</Link>
+          <Link href="/shows#stay-in-loop">Get show updates by email</Link>
         </div>
         <div>
           <h2>Let’s work together.</h2>
-          <Link href="/contact">Booking inquiries ↗</Link>
-          <Link href="/press">Press & band kits</Link>
+          <Link href="/contact">Book a band ↗</Link>
+          <Link href="/press">Band kits</Link>
           <Link href="/booking/venues-festivals">Venues & festivals</Link>
           <Link href="/booking/private-corporate">Private & corporate events</Link>
           <Link href="/privacy">Privacy</Link>

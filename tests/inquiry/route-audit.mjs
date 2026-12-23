@@ -11,8 +11,12 @@ for (const path of [
   '/contact',
   '/about',
   '/press',
+  '/press/jambi',
+  '/press/jambi/downloads',
+  '/epk/slgn',
   '/podcast',
   '/musicians',
+  '/merch',
   '/privacy',
   '/terms',
   '/thank-you',
@@ -40,6 +44,9 @@ assert.equal(api.status, 503)
 assert.match(api.headers.get('cache-control'), /no-store/)
 assert.deepEqual((await api.json()).shows, [])
 console.log('PASS missing show credentials fail closed')
+assert.equal((await fetch(base + '/calendar/echo-play-live.ics')).status, 503)
+assert.equal((await fetch(base + '/api/availability?date=2030-01-05')).status, 503)
+console.log('PASS calendar and date check give no answer without show credentials')
 const request = await fetch(base + '/api/inquiry', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', Origin: base },

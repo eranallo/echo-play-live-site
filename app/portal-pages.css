@@ -44,7 +44,7 @@
 .portal-module-heading>span { font-size:11px; color:var(--stone); }
 .portal-main .section-heading-row { gap:10px; align-items:center; }
 .portal-main .section-heading-row .eyebrow { display:none; }
-.portal-main .section-heading-row .text-link { color:var(--amber); font-size:12px; }
+.portal-main .section-heading-row :is(.text-link,.inline-links a) { color:var(--amber); font-size:12px; }
 .portal-main .section-heading-row>p { color:var(--stone); font-size:12px; }
 .portal-main>.section-bottom>.eyebrow:first-child { font:700 12px/1.5 var(--ff-label); }
 .portal-main .button-row { margin-top:16px; }
@@ -108,8 +108,14 @@
 .portal-main .fan-signup-form { margin-top:18px; }
 .portal-main .fan-signup-form>input { font-size:16px; }
 .portal-main>.fan-signup { padding:0; border-color:var(--slate); }
+.show-photos { position:relative; display:grid; gap:2px; width:100%; aspect-ratio:4/3; overflow:hidden; border-radius:2px; background:var(--night); }
+.show-photos[data-count="2"] { grid-template-columns:1fr 1fr; }
+.show-photos[data-count="3"],.show-photos[data-count="4"] { grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
+.show-photos[data-count="3"]>span:first-child { grid-column:1/-1; }
+.show-photos>span { position:relative; overflow:hidden; }
+.show-info .show-with { font-weight:700; }
 .portal-main .show-row {
-  grid-template-columns:62px minmax(0,1fr) auto;
+  grid-template-columns:62px 116px minmax(0,1fr) auto;
   gap:12px 20px;
   margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0;
   padding:16px;
@@ -139,20 +145,21 @@
 .portal-main .production-request h2 { font-size:25px; }
 .portal-main .production-request p { font-size:14px; }
 .portal-main .kit-hero { padding:0; border:1px solid var(--line); }
-.portal-main .kit-hero-grid { width:100%; grid-template-columns:1fr 1fr; gap:0; }
+.portal-main .kit-hero-grid { width:100%; grid-template-columns:minmax(0,1fr); gap:0; }
 .portal-main .kit-hero-copy { padding:24px; }
 .portal-main .kit-hero-copy>.text-link { font-size:12px; margin-bottom:22px; }
 .portal-main .kit-hero-copy h2 { font-size:26px; line-height:1.15; }
 .portal-main .kit-hero-copy>p:not(.eyebrow) { font-size:14px; }
 .portal-main .kit-band-logo { height:80px; margin:14px 0; }
-.portal-main .kit-hero-photo { min-height:300px; height:auto; border-radius:0; }
+/* The band photo keeps its own shape, so nobody gets cropped out of the full-band shot. */
+.portal-main .kit-hero-photo { min-height:0; height:auto; border-radius:0; }
 .portal-main .kit-jump-links { padding:0; gap:0; border:1px solid var(--line); background:var(--surface); display:flex; flex-wrap:wrap; }
 .portal-main .kit-jump-links a { padding:12px; font-size:12px; min-height:44px; border-right:1px solid var(--line); }
 .portal-main .kit-overview { grid-template-columns:1fr; gap:0; }
 .portal-main .kit-overview .eyebrow { margin-bottom:5px; }
 .portal-main .kit-bio { font-size:15px; line-height:1.75; }
 .portal-main .kit-photo-pair { gap:12px; }
-.portal-main .kit-photo-pair>div { min-height:0; height:180px; border-radius:2px; }
+.portal-main .kit-photo-pair>div { min-height:0; aspect-ratio:3/2; border-radius:2px; }
 .portal-main .kit-feature-grid,.portal-main .kit-planning-grid { grid-template-columns:1fr; gap:15px; }
 .portal-main .kit-feature-grid article,.portal-main .kit-planning-grid article { padding:15px; border:1px solid var(--line); border-radius:2px; background:var(--surface-soft); }
 .portal-main .kit-feature-grid h3,.portal-main .kit-planning-grid h3 { font-size:21px; }
@@ -169,9 +176,35 @@
 .portal-main .event-intro { padding:22px; background:#fcfaf6; border:1px solid var(--line); }
 .portal-main .event-intro h1 { font-size:36px; line-height:1.15; }
 .portal-main .event-venue { font-size:22px; margin-block:15px; }
-.portal-main .event-facts { gap:18px; margin-block:22px; flex-wrap:wrap; }
+.portal-main .event-facts { display:flex; flex-wrap:wrap; gap:18px 44px; margin-block:22px; }
 .portal-main .event-facts strong { font-size:19px; }
 .portal-main .event-more { display:grid; grid-template-columns:1fr; gap:16px; }
+.event-photos { display:grid; gap:3px; margin:14px -22px 0; background:var(--night); }
+.event-photos:not([data-count="1"]) { grid-template-columns:1fr 1fr; }
+.event-photo { position:relative; height:clamp(210px,38vw,400px); overflow:hidden; }
+.event-photos:not([data-count="1"]) .event-photo { height:clamp(180px,30vw,320px); }
+.event-photos[data-count="3"] .event-photo:first-child { grid-column:1/-1; }
+.event-photo>span { position:absolute; inset:auto 0 0; padding:34px 14px 10px; font:700 14px/1.3 var(--ff-label); color:var(--warm-white); background:linear-gradient(transparent,rgba(17,25,29,.85)); }
+.event-with { font:700 17px/1.4 var(--ff-label); margin-top:8px; }
+.event-band-note { color:var(--muted); font-size:15px; }
+.portal-main .event-about p:not(.eyebrow) { font-size:15px; }
+.event-about p+p { margin-top:10px; }
+.calendar-follow h3 { font:700 20px/1.25 var(--ff-display); margin-bottom:8px; }
+.calendar-follow .button-row { margin-block:16px 8px; }
+.calendar-follow .form-note { margin-top:8px; overflow-wrap:anywhere; }
+.calendar-follow .form-note:empty,.date-check:empty { display:none; }
+.date-check { margin-top:8px; padding:10px 12px; border-left:3px solid var(--slate); background:var(--surface); font-size:14px; line-height:1.5; color:var(--ink); }
+.date-check[data-status="taken"],.date-check[data-status="past"] { border-left-color:var(--amber); }
+.fan-photo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-block:4px 16px; }
+.fan-photo-grid figure { margin:0; }
+.fan-photo-grid figure>div { position:relative; aspect-ratio:1; overflow:hidden; background:var(--night); }
+.fan-photo-grid figcaption { margin-top:6px; font-size:12px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
+.event-note { margin-top:14px; }
+.portal-main .event-thanks { font-size:16px; line-height:1.6; max-width:60ch; }
+.event-next .show-row+p { margin-top:18px; }
+.event-band+.event-band { margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
+.event-band h3 { font:700 19px/1.25 var(--ff-display); margin-bottom:8px; }
+.event-band .inline-links { margin-top:12px; gap:8px 22px; font-size:13px; }
 .portal-main .vote-band-nav { display:flex; flex-wrap:wrap; gap:0; padding:0; background:var(--surface); border:1px solid var(--line); }
 .portal-main .vote-band-nav a { flex:1; text-align:center; padding:13px 10px; margin:0; font-size:12px; border:0; border-right:1px solid var(--line); border-radius:0; }
 .portal-main .vote-board { padding:18px; border:1px solid var(--line); background:#fcfaf6; }
@@ -191,9 +224,9 @@
 .portal-privacy .section-title { font-size:23px; }
 @media(hover:hover) and (pointer:fine) { .portal-roster-card:hover .portal-band-art img { transform:scale(1.035); } }
 @media(max-width:1100px) {
-  .portal-main .show-row { grid-template-columns:56px minmax(0,1fr); gap:8px 16px; }
-  .portal-main .show-purchase-actions { grid-column:2; flex-direction:row; flex-wrap:wrap; justify-self:start; }
-  .portal-main .show-row>.muted { grid-column:2; }
+  .portal-main .show-row { grid-template-columns:56px 104px minmax(0,1fr); gap:10px 16px; }
+  .portal-main .show-purchase-actions { grid-column:2/-1; flex-direction:row; flex-wrap:wrap; justify-self:start; }
+  .portal-main .show-row>.muted { grid-column:2/-1; }
   .portal-main .press-kit-grid { grid-template-columns:minmax(0,1fr); }
   .portal-main .press-kit-card { grid-template-columns:150px minmax(0,1fr); grid-template-rows:auto; }
   .portal-main .press-kit-image { height:100%; min-height:200px; }
@@ -202,10 +235,11 @@
   .portal-layout { grid-template-columns:190px minmax(0,1fr); gap:16px; }
   .portal-main .band-grid,.portal-main .press-kit-card,.portal-main .kit-hero-grid,.portal-main .two-columns,.portal-main .musician-grid { grid-template-columns:1fr; }
   .portal-main .press-kit-image { height:210px; }
-  .portal-main .kit-hero-photo { height:230px; min-height:0; }
 }
 @media(max-width:650px) {
-  .portal-main .show-row { padding:16px 10px; grid-template-columns:48px minmax(0,1fr); gap:8px 14px; }
+  .portal-main .show-row { padding:16px 10px; grid-template-columns:48px minmax(0,1fr) 84px; gap:8px 14px; align-items:start; }
+  .portal-main .show-row>.show-photos { grid-area:1/3; margin-top:4px; }
+  .portal-main .show-row>.show-info { grid-area:1/2; }
   .portal-main .show-date { padding-right:12px; }
   .portal-main .show-info h2 { font-size:21px; }
   .portal-main .show-info .show-details-link { min-height:44px; }
@@ -220,15 +254,15 @@
   .portal-page .page-intro h1 { font-size:33px; }
   .portal-main .band-grid,.portal-main .press-kit-card,.portal-main .kit-hero-grid,.portal-main .two-columns,.portal-main .musician-grid,.portal-main .buyer-band-grid { grid-template-columns:1fr; }
   .portal-main .press-kit-image { height:200px; min-height:0; }
-  .portal-main .kit-hero-photo { height:220px; min-height:0; }
-  .portal-main .section-heading-row { flex-wrap:wrap; }
+  .fan-photo-grid { grid-template-columns:1fr 1fr; }
+  .portal-main .section-heading-row { flex-wrap:wrap; align-items:flex-start; }
   .portal-main .section-heading-row .text-link { min-height:24px; }
   .portal-main .band-detail-hero>.shell { padding:20px; }
   .portal-main .band-detail-hero h1 { font-size:34px; }
   .portal-main .booking-facts-grid,.portal-main .kit-download-grid { grid-template-columns:1fr; }
-  .portal-main .kit-photo-pair>div { height:150px; }
   .portal-main .event-intro h1 { font-size:31px; }
-  .portal-main .event-facts { display:grid; grid-template-columns:1fr; gap:15px; }
+  .portal-main .event-facts { gap:15px 34px; }
+  .portal-main .event-facts>:first-child { flex-basis:100%; }
   .portal-main .vote-band-nav a { flex:1 0 50%; }
   .portal-main .chooser-music { grid-template-columns:1fr; }
 }
@@ -243,6 +277,8 @@
 .link-hub .hub-section-bar { margin:0; background:var(--slate); border-color:var(--slate); padding:10px 12px; }
 .link-hub .hub-section-bar h2 { margin:0; color:var(--warm-white); font:700 12px/1.5 var(--ff-label); text-transform:uppercase; letter-spacing:.045em; }
 .link-hub .hub-roster>.hub-section-bar { display:flex; grid-template-columns:none; margin-bottom:12px; }
+/* Wide logos fill their box, so keep the letters off the edges. */
+.link-hub .hub-logo-wide img { padding:10px 16px; }
 .link-hub .hub-show-slot { border:1px solid var(--line); }
 .link-hub .hub-show-slot .hub-next-show { border:0; }
 @media(max-width:650px) { .portal-musicians .portal-main .three-columns { grid-template-columns:1fr; } }
@@ -301,4 +337,48 @@
 @media(max-width:650px) {
   .core-values-list { grid-template-columns:1fr; }
   .core-values-list li, .core-values-list li:nth-child(odd):not(:last-child) { border-right:0; }
+}
+
+/* Band kit facts and the quick download pages. */
+.kit-facts { margin-top:18px; border-top:1px solid var(--line); }
+.kit-facts>div { display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+.kit-facts dt { font-size:13px; font-weight:700; }
+.kit-facts dd { margin:0; font-size:15px; line-height:1.6; }
+.kit-facts small { display:block; font-size:13px; color:var(--muted); margin-top:4px; }
+.portal-main .downloads-intro>.text-link { font-size:12px; }
+.portal-main .downloads-intro .eyebrow { margin-top:18px; }
+.portal-main .downloads-intro h1 { font-size:36px; line-height:1.12; letter-spacing:-.025em; margin:6px 0 12px; }
+.portal-main .downloads-intro>p:not(.eyebrow) { font-size:15px; line-height:1.7; max-width:680px; }
+.portal-main .downloads-intro .kit-actions { margin-top:20px; }
+.portal-main .downloads-intro .copy-bio { margin-top:16px; }
+.downloads-intro .copy-bio button { text-align:left; overflow-wrap:anywhere; }
+.download-photo { margin:0; min-width:0; }
+.download-photo>div { position:relative; overflow:hidden; background:var(--night); border-radius:2px; aspect-ratio:3/2; }
+.download-photo img { object-fit:cover; }
+.download-photo figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px; padding:12px 0; }
+.download-photo figcaption>span { flex:1 1 200px; min-width:0; }
+.download-photo strong { display:block; font-size:16px; }
+.download-photo small { display:block; font-size:13px; line-height:1.5; color:var(--muted); }
+.download-photo-lead { margin-top:16px; }
+.download-photo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 16px; margin-top:12px; }
+.download-photo .text-link,.download-logo-grid .inline-links a,.download-social a { min-height:44px; display:inline-flex; align-items:center; }
+.download-logo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 16px; margin-top:18px; }
+.download-logo-grid strong { font-size:14px; }
+.download-logo-grid .inline-links { margin-top:0; gap:4px 16px; font-size:13px; }
+.download-logo-tile { position:relative; height:130px; border:1px solid var(--line); border-radius:2px; margin-bottom:10px; }
+.download-logo-tile img { object-fit:contain; padding:20px; }
+.download-logo-on-dark { background:var(--night); }
+.download-logo-on-light { background:#fff; }
+.download-bios { display:grid; gap:16px; margin:18px 0; }
+.download-bios article { padding:16px; border:1px solid var(--line); border-radius:2px; background:var(--surface-soft); }
+.download-bios h3 { font-size:19px; margin-bottom:8px; }
+.download-bios p { font-size:15px; line-height:1.7; }
+.download-bios .copy-bio { margin-top:12px; }
+.download-social { margin-top:18px; }
+@media(max-width:900px) { .download-logo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) {
+  .portal-main .downloads-intro h1 { font-size:31px; }
+  .kit-facts>div { grid-template-columns:1fr; gap:2px; }
+  .download-photo-grid { grid-template-columns:1fr; }
+  .download-photo-lead .button { width:100%; }
 }

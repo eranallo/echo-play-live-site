@@ -50,7 +50,7 @@ export default function SongVotes({band,initialQuery=''}) {
   const filtered=selected.filter(song=>`${song.title} ${song.artist}`.toLowerCase().includes(query.trim().toLowerCase()))
   const picks=songs.filter(song=>board?.voted.includes(song.id)), pages=Math.ceil(filtered.length/8), currentPage=Math.min(page,Math.max(0,pages-1))
   return <section className="shell section-bottom vote-board request-workspace" aria-labelledby={`${id}-title`} style={{'--request-accent':band.color}}>
-    <div className="vote-heading"><h2 id={`${id}-title`}>{band.name} requests</h2><Link className="text-link" href={`/bands/${band.slug}#music`}>Explore our song catalog ↗</Link></div>
+    <div className="vote-heading"><h2 id={`${id}-title`}>{band.name} requests</h2><Link className="text-link" href={`/bands/${band.slug}#music`}>The songs we play ↗</Link></div>
     <p className="vote-intro">Add something new, back another fan’s idea, or bring an old favorite back. You get three picks per band, and you can change them anytime.</p>
     <div className="request-view-switch" role="group" aria-label="Choose a request chart">
       <button type="button" aria-pressed={view==='learn'} onClick={()=>{setView('learn');setQuery('');setPage(0)}}>Songs to learn <span>{songs.filter(s=>s.kind==='learn').length}</span></button>

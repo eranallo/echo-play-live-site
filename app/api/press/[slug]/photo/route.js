@@ -9,8 +9,9 @@ export async function GET(request, { params }) {
   const band = bandsList.find((item) => item.slug === slug)
   if (!band) return new Response('Band not found', { status: 404 })
   try {
+    // The full-band press photo, kept at this address for links already sent out.
     // Fixed curated assets only; this endpoint never accepts a user-supplied URL/path.
-    const bytes = await readFile(path.join(process.cwd(), 'public', 'press', 'bands', slug, 'cover.jpg'))
+    const bytes = await readFile(path.join(process.cwd(), 'public', 'press', 'bands', slug, 'band.jpg'))
     if (bytes.length > MAX_BYTES || bytes[0] !== 0xff || bytes[1] !== 0xd8)
       throw new Error('Invalid photo')
     return new Response(bytes, {

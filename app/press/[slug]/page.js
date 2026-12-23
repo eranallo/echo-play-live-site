@@ -4,18 +4,21 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Page } from '@/components/SiteParts'
 import TrackedLink from '@/components/TrackedLink'
-import CopyBandBio from '@/components/CopyBandBio'
+import CopyText from '@/components/CopyText'
+import KitFacts from '@/components/KitFacts'
 import FanReviews from '@/components/FanReviews'
 import PerformanceVideo from '@/components/PerformanceVideo'
 import { getPerformance } from '@/lib/public/performances.mjs'
 import {
   bandKits,
+  downloadName,
+  fileSize,
   getBandKit,
   kitAssetPath,
+  kitDownloadsPath,
+  kitPackPath,
   kitPdfPath,
   KIT_EDITION,
-  KIT_REVISION,
-  planningDetails,
 } from '@/lib/press/kit-content.mjs'
 
 export const dynamicParams = false
@@ -57,38 +60,36 @@ export default async function BandKitPage({ params }) {
             <h2>{kit.headline.join(' ')}</h2>
             <p>{kit.intro}</p>
             <div className="kit-actions">
-              <TrackedLink
-                className="button button-light"
-                href={kitPdfPath(slug)}
-                event="Press download"
-                band={slug}
-                download
-              >
-                Download band kit · PDF ↓
+              <Link className="button button-light" href={kitDownloadsPath(slug)}>
+                Photos, logos & bio ↓
+              </Link>
+              <TrackedLink className="text-link" href={kitPdfPath(slug)} event="Press download" band={slug} download>
+                Band kit · PDF ↓
               </TrackedLink>
               <Link className="text-link" href={`/contact?band=${slug}`}>
-                Talk booking ↗
+                Book {kit.name} ↗
               </Link>
             </div>
             <span className="kit-edition">3 pages · {KIT_EDITION}</span>
           </div>
-          <div className="kit-hero-photo">
+          <div className="kit-hero-photo" style={{ aspectRatio: `${kit.bandPhoto.width} / ${kit.bandPhoto.height}` }}>
             <Image
-              src={kitAssetPath(slug, 'cover.jpg')}
-              alt={kit.photoAlts.cover}
+              src={kitAssetPath(slug, kit.bandPhoto.file)}
+              alt={kit.bandPhoto.alt}
               fill
               priority
-              sizes="(max-width: 700px) 100vw, 50vw"
-              style={{ objectFit: 'cover', objectPosition: kit.coverPosition }}
+              sizes="(max-width: 650px) 100vw, 900px"
+              style={{ objectFit: 'cover', objectPosition: `${kit.bandPhoto.focus[0]}% ${kit.bandPhoto.focus[1]}%` }}
             />
           </div>
         </div>
       </section>
       <nav className="shell kit-jump-links" aria-label="Band kit sections">
-        <a href="#overview">The show</a>
+        <a href="#overview">About</a>
+        <a href="#facts">Quick facts</a>
         {performance && <a href="#watch">Watch live</a>}
-          <a href="#sound">The sound</a>
-        <a href="#materials">Press materials</a>
+        <a href="#sound">The sound</a>
+        <a href="#materials">Photos & logos</a>
         <a href="#planning">Booking</a>
       </nav>
       <section id="overview" className="shell section-bottom kit-overview">
@@ -98,31 +99,27 @@ export default async function BandKitPage({ params }) {
         </div>
         <div>
           <p className="kit-bio">{kit.bio}</p>
-          <CopyBandBio bio={kit.bio} />
+          <CopyText text={kit.bio} />
         </div>
       </section>
       <section className="shell section-bottom">
         <div className="kit-photo-pair">
-          {['detail', 'stage'].map((asset, i) => (
-            <div key={asset}>
+          {kit.photoPair.map((photo) => (
+            <div key={photo.file}>
               <Image
-                src={kitAssetPath(slug, `${asset}.jpg`)}
-                alt={kit.photoAlts[asset]}
+                src={kitAssetPath(slug, photo.file)}
+                alt={photo.alt}
                 fill
                 sizes="(max-width: 700px) 100vw, 50vw"
-                style={{ objectFit: 'cover', objectPosition: 'center 35%' }}
+                style={{ objectFit: 'cover', objectPosition: `${photo.focus[0]}% ${photo.focus[1]}%` }}
               />
             </div>
           ))}
         </div>
-        <div className="kit-feature-grid">
-          {kit.features.map(([title, body]) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
+      </section>
+      <section id="facts" className="shell section-bottom">
+        <h2 className="section-title">Quick facts</h2>
+        <KitFacts kit={kit} />
       </section>
       {performance && <PerformanceVideo performance={performance} slug={slug} />}
       <section id="sound" className="shell section-bottom kit-overview">
@@ -136,71 +133,54 @@ export default async function BandKitPage({ params }) {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="form-note">{kit.soundNote}</p>
           <Link className="text-link" href={`/bands/${slug}#music`}>
-            {kit.catalogLinkLabel || 'Explore the music'} ↗
+            The songs we play ↗
           </Link>
         </div>
       </section>
       <section id="materials" className="kit-materials section-bottom">
         <div className="shell">
-          <p className="eyebrow">Photos, logos & bios</p>
-          <h2 className="section-title">Download press materials</h2>
+          <h2 className="section-title">Photos, logos & bio</h2>
           <div className="kit-download-grid">
             {[
-              ['Press pack', 'PDF, three photos, logo & bio · ZIP', `/press/packs/${slug}.zip?v=${KIT_REVISION}`, 'Press pack download'],
-              ['Band kit', 'Three-page PDF', kitPdfPath(slug), 'Press download'],
-              ['Band logo', 'Transparent PNG', kitAssetPath(slug, 'logo.png'), 'Logo download'],
-              ['Press photo', 'High-resolution JPG', `/api/press/${slug}/photo?v=${KIT_REVISION}`, 'Photo download'],
-              ['Band bio', 'Plain text', `/api/press/${slug}/bio`, 'Bio download'],
-            ].map(([title, type, href, event]) => (
-              <TrackedLink key={title} href={href} event={event} band={slug} download>
+              ['Everything', `${kit.photos.length} photos, logos, bios & PDF · ZIP, ${fileSize(kit.packBytes)}`, kitPackPath(slug), 'Press pack download', `${slug}-press-pack.zip`],
+              ['Band kit', `Three-page PDF, ${fileSize(kit.pdfBytes)}`, kitPdfPath(slug), 'Press download', true],
+              ['Full-band photo', `JPG, ${kit.bandPhoto.width} × ${kit.bandPhoto.height}, ${fileSize(kit.bandPhoto.bytes)}`, kitAssetPath(slug, kit.bandPhoto.file), 'Photo download', downloadName(slug, kit.bandPhoto.file)],
+              ['Bios & quick facts', 'Short and full · text file', `/api/press/${slug}/bio`, 'Bio download', true],
+            ].map(([title, type, href, event, download]) => (
+              <TrackedLink key={title} href={href} event={event} band={slug} download={download}>
                 <span>{title} ↓</span>
                 <small>{type}</small>
               </TrackedLink>
             ))}
           </div>
+          <Link className="button" href={kitDownloadsPath(slug)}>
+            See every photo and logo →
+          </Link>
           <p className="form-note">
             Keep logos proportional and unaltered. For additional images or a
             specific format, contact <a href={`mailto:${kit.bookingEmail}`}>{kit.bookingEmail}</a>.
           </p>
-          <Link className="text-link" href={`/bands/${slug}#photos`}>See the full photo gallery ↗</Link>
         </div>
       </section>
       <FanReviews band={slug} />
       <section id="planning" className="shell section-bottom">
-        <p className="eyebrow">Booking & production</p>
-        <h2 className="section-title">Let’s talk about your event.</h2>
-        <div className="kit-planning-grid">
-          {planningDetails.map(([title, body], i) => (
-            <article key={title}>
-              <span>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
+        <h2 className="section-title">Book {kit.name}</h2>
+        <p>
+          Send us the date, venue and city, and how long you’d like us to play. We’ll check the
+          calendar, then go over sound, lighting, stage space, load-in and pricing with you.
+        </p>
         <div className="kit-booking-bar">
           <div>
-            <p className="eyebrow">Get in touch</p>
             <a href={`mailto:${kit.bookingEmail}`}>{kit.bookingEmail}</a>
             <p>Ask for the current stage plot and input list.</p>
           </div>
           <Link className="button" href={`/contact?band=${slug}`}>
-            Start a booking inquiry ↗
+            Book {kit.name} ↗
           </Link>
         </div>
       </section>
       <section className="shell section-bottom kit-return-links">
-        <Link className="text-link" href={`/${slug}`}>
-          Band links & QR code ↗
-        </Link>
-        <Link className="text-link" href={`/bands/${slug}`}>
-          Visit the band page ↗
-        </Link>
-        <Link className="text-link" href={`/shows?band=${slug}`}>
-          Announced shows ↗
-        </Link>
         {Object.entries(kit.social).map(([label, url]) => (
           <a className="text-link" key={label} href={url} target="_blank" rel="noopener noreferrer">
             {label} ↗

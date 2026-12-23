@@ -10,16 +10,11 @@ export default async function ContactPage({ searchParams }) {
   const selected = bandsList.find((b) => b.slug === query?.band)?.name || ''
   const selectedEvent = ['Bar / Venue Show', 'Festival', 'Private Event', 'Corporate Event', 'Other'].includes(query?.event) ? query.event : ''
   return (
-    <Page section="booking" sidebar={<aside className="portal-sidebar"><PortalBox title="Booking desk">
-          <h2>Not sure which band?</h2>
-          <p>
-            Tell us about your crowd and the music you want to hear. We’ll help you pick the right
-            band for your venue, festival, private party or corporate event.
-          </p>
+    <Page section="booking" sidebar={<aside className="portal-sidebar"><PortalBox title="Not sure which band?">
+          <p>Tell us the music and the crowd, and we’ll point you to one.</p>
           <p><Link className="text-link" href="/bands#find-band">Find your band ↗</Link></p>
           <p>Prefer email? Send it straight to Evan.</p>
           <div className="direct-contact">
-            <strong>Booking for all four bands</strong>
             <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL} ↗</a>
           </div>
         </PortalBox></aside>}>
@@ -33,9 +28,7 @@ export default async function ContactPage({ searchParams }) {
         }
       >
         <p>
-          Have a date in mind? Tell us about your event.
-          <br />
-          We’ll check availability and work through the details with you.
+          Tell us about your event. We’ll check the calendar and get back to you.
         </p>
       </Intro>
       <section className="shell booking-layout">

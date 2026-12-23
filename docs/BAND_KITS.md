@@ -1,4 +1,34 @@
-# Band kits — September 2026
+# Band kits
+
+**Current edition: December 2026** (`KIT_REVISION` `20261222-set-lengths`). The newest release notes are at the bottom of this file.
+
+## How the kits work now
+
+| What | Where |
+|---|---|
+| Kit page | `/press/<band>` |
+| Quick download page (photos, logos, bios, facts, ZIP, PDF) | `/press/<band>/downloads` |
+| Easy link for emails | `echoplay.live/epk/<band>`, plus `/epk/slgn` and `/epk/dick-beldings`. `/epk` opens the press hub. |
+| Words and facts | `lib/press/kit-content.mjs` |
+| Photo and logo lists, labels and alt text | `lib/press/media.json` |
+| Real pixel and file sizes (generated, don't edit) | `lib/press/media-sizes.json` |
+
+**Photo rule:** the first photo in every band's list is `band.jpg`, labeled "Full band", and it must show the whole band. It leads the kit page, download page, PDF and press hub, and it is what `/api/press/<band>/photo` sends. Label every other photo for what it really shows. `cover.jpg` is website artwork, so it doesn't need to be the full band.
+
+**Photo on cards, side menus, QR pages and link previews:** `lib/public/band-photos.mjs` picks it. It uses `cover.jpg` unless a band names another file. So Long Goodnight uses `band.jpg`, because its `cover.jpg` shows only Paul and Kevin.
+
+**To change a photo, logo, fact or bio:**
+
+1. Edit the files above. Add photos up to 3000 pixels wide and never enlarge them.
+2. Change `KIT_REVISION` (in `lib/press/revision.mjs`) every time a photo or logo is replaced under the same file name. Otherwise the pages keep showing the saved copy of the old picture. For a new edition, also update `KIT_EDITION` and each `modifiedDate`.
+3. Run these in order: `node scripts/build-band-kits.mjs`, `node scripts/build-press-packs.mjs`, `node scripts/build-press-sizes.mjs`. If a `logo.png`, `cover.jpg` or So Long Goodnight's `band.jpg` changed, also run `node scripts/build-social-images.mjs`.
+4. Look at every PDF page, then run `npm test`. `tests/copy/press-kits.test.mjs` catches wrong sizes, files missing from a ZIP, private details and broken easy links.
+
+**Keep out of the kits:** phone numbers, rates, W-9s, contracts, photo credits (Evan, September 14), any mention of backing tracks, and stage plots or riders that aren't final. The December 2026 tech riders are drafts, so the kits ask people to email for the stage plot and input list.
+
+**Lineups** are written by hand in `kit-content.mjs`. Update them when a band changes.
+
+## September 2026 edition (history)
 
 The press hub now links to a dedicated HTML kit for each of the four public bands. Each kit includes its original band logo, a concise bio, curated photographs, musical identity, selected stage history from existing public copy, downloadable materials and a preselected booking inquiry. The public band pages also link to these kits.
 
@@ -64,3 +94,15 @@ All nine newly rendered pages were visually reviewed. Independent checks confirm
 At Evan's request, revision `20260914-credit-free` removes displayed photo attribution from all four PDF kits, their online pages, the press hub and shared press FAQ, plus the READ-ME instructions in all four ZIP press packs. This supersedes the visible-credit presentation described in earlier release entries. The accepted booking-copy revisions are included. Photos, layout, catalog/booking/video links and QR artwork are preserved. The public kit export now selects only photo alt text from the editorial photo record.
 
 All 12 final PDF pages were rendered and visually inspected. The only rendered differences from the preceding booking-copy drafts are the removed page-two credit lines. All 39 PDF URI links remain unchanged, and the PDFs inside the four press packs exactly match the standalone files. All 107 tests and the production build pass. Local HTTP checks cover 17 pages, four media responses and eight PDF/ZIP downloads; 109 generated page, data and browser-script files contain no photo attribution. These checks do not test third-party link availability. Prepared locally for review; not deployed.
+
+## December 22, 2026: full-band photos and quick download pages
+
+Evan asked for the kits to match what venues ask for by email, after noticing that So Long Goodnight's "high-resolution press photo" showed only Paul and Kevin.
+
+- **Photos:** each kit now leads with a real full-band photo, and every photo is labeled and can be downloaded on its own. So Long Goodnight's is the January 2024 band portrait from Evan's 2025 press kit, and its other new live photos come from Haltom Theater (June 12, 2026). Jambi's and Elite's come from Granada Theater (July 10, 2026). The Dick Beldings' is the same portrait from a cleaner original.
+- **Fill-in musicians:** kits show and list the regular lineup only. Robin Ranallo fills in on vocals for So Long Goodnight, so the kit features James Harrah (Evan, December 22). Don't use photos from The District show, because Robin sang that night.
+- **Photos left out:** Jambi shots with the guest cellist, because the cellist isn't in the band, and Legacy Hall shots, which are only about 1,000 pixels wide.
+- **Logos:** Jambi's 2026 logo replaces the old one in the kit, PDF, ZIP, QR page and share image. White is a one-color copy made from the master. Elite and Jambi SVGs were converted from the master EPS and AI files and compared with the original artwork. The Dick Beldings only have a full-color PNG, since no vector or one-color master was found.
+- **Facts:** lineups list regular members. The musicians page can also include fill-ins. "Stages played" lists only shows marked Completed in Airtable. "O'Sheas" and "Granada Theater" follow the venues' own spelling.
+- **PDFs:** page 3 is now a quick facts page. Pictures are sized for the page, which took the files from 2.5 to 4.6 MB down to 0.8 to 1.8 MB.
+- **Set lengths (Evan, December 22):** So Long Goodnight and The Dick Beldings play 3 hours, and can play longer for special events. Jambi and Elite stay at up to 3 hours. Don't write "3+ hours". The words live in `setLength` in `kit-content.mjs`, and `longerSets` in `lib/bands.js` controls the band page.

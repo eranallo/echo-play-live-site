@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Suspense } from 'react'
-import { Page, BookingCta } from '@/components/SiteParts'
+import { Page } from '@/components/SiteParts'
 import { getBand } from '@/lib/bands'
 import BandExperienceDetails from '@/components/BandExperienceDetails'
 import BandHeaderVideo from '@/components/BandHeaderVideo'
@@ -14,6 +14,7 @@ import PerformanceVideo from '@/components/PerformanceVideo'
 import { getPerformance } from '@/lib/public/performances.mjs'
 import { getBandGallery } from '@/lib/public/gallery.mjs'
 import BandPhotoGallery from '@/components/BandPhotoGallery'
+import FanPhotos from '@/components/FanPhotos'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 export default async function BandPage({ params }) {
@@ -44,7 +45,9 @@ export default async function BandPage({ params }) {
           }
           fill
           priority
-          sizes="100vw"
+          fetchPriority="high"
+          quality={60}
+          sizes="(max-width: 1000px) 100vw, 1000px"
           style={{ objectFit: 'cover', objectPosition: band.heroObjectPosition || 'center' }}
         />
         {band.heroVideo && (
@@ -52,8 +55,7 @@ export default async function BandPage({ params }) {
             key={band.slug}
             src={band.heroVideo}
             mobileSrc={band.heroVideoMobile}
-            poster={band.heroPhoto}
-            objectPosition={band.heroObjectPosition || 'center'}
+            objectPosition={band.heroVideoPosition || band.heroObjectPosition || 'center'}
           />
         )}
         <div className="shell">
@@ -75,27 +77,23 @@ export default async function BandPage({ params }) {
       </section>
       <nav className="band-subnav" aria-label={`${band.name} page sections`}>
         <div className="shell">
-          {!band.hidden && <a href="#shows">Upcoming shows</a>}
+          {!band.hidden && <a href="#shows">Shows</a>}
+          <a href="#experience">About</a>
           {performance && <a href="#watch">Watch live</a>}
           {gallery?.photos.length > 0 && <a href="#photos">Photos</a>}
-          <a href="#experience">About the band</a>
-          <a href="#music">The music</a>
-          {!band.hidden && <Link href={`/requests?band=${band.slug}`}>Song requests ↗</Link>}
-          <Link href="/musicians">The musicians</Link>
-          {!band.hidden && <a href="#booking">Booking essentials</a>}
-          <Link href={`/press/${band.slug}`}>Band kit ↗</Link>
+          <a href="#music">Songs</a>
+          {!band.hidden && <a href="#booking">Booking</a>}
         </div>
       </nav>
       {!band.hidden && (
         <Suspense
           fallback={
             <section id="shows" className="section shell" aria-busy="true">
-              <p className="eyebrow">Upcoming shows</p>
               <h2 className="section-title">Loading upcoming shows…</h2>
             </section>
           }
         >
-          <BandUpcomingShows slug={band.slug} name={band.name} />
+          <BandUpcomingShows slug={band.slug} />
         </Suspense>
       )}
       <section id="experience" className="section shell band-description">
@@ -129,10 +127,11 @@ export default async function BandPage({ params }) {
       </section>
       {performance && <PerformanceVideo performance={performance} slug={slug} />}
       {gallery?.photos.length > 0 && <BandPhotoGallery name={band.name} slug={slug} photos={gallery.photos} />}
+      {!band.hidden && <FanPhotos slug={slug} name={band.name} />}
       <section className="shell section-bottom" id="music">
         <BandExperienceDetails band={clientBand} />
         <div className="follow-bands">
-          <h2>Stay in the loop.</h2>
+          <h2>Follow {band.name}</h2>
           <div className="inline-links">
             {Object.entries(band.social || {})
               .filter(([, url]) => typeof url === 'string' && url.startsWith('https://'))
@@ -154,7 +153,6 @@ export default async function BandPage({ params }) {
       <FanReviews band={slug} />
       {!band.hidden && <BookingEssentials band={band} />}
       {!band.hidden && <FanSignup bandSlug={band.slug} />}
-      <BookingCta />
     </Page>
   )
 }

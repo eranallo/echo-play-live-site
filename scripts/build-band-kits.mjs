@@ -15,8 +15,9 @@ import {
 } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import QRCode from 'qrcode'
+import sharp from 'sharp'
 import { getPerformance, performanceUrl } from '../lib/public/performances.mjs'
-import { bandKits, KIT_EDITION, planningDetails } from '../lib/press/kit-content.mjs'
+import { bandKits, KIT_EDITION, kitDownloadsPath, kitShortLink, quickFacts } from '../lib/press/kit-content.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const W = 612,
@@ -51,8 +52,8 @@ for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlug
   pdf.setSubject(`${kit.label}. Band overview, photography and booking information.`)
   pdf.setCreator('Echo Play Live')
   pdf.setLanguage('en-US')
-  pdf.setCreationDate(new Date('2026-09-07T00:00:00Z'))
-  pdf.setModificationDate(new Date(`${kit.modifiedDate || '2026-09-09'}T00:00:00Z`))
+  pdf.setCreationDate(new Date('2026-12-22T00:00:00Z'))
+  pdf.setModificationDate(new Date(`${kit.modifiedDate}T00:00:00Z`))
   // Static faces keep PDF rendering consistent with the selected website families.
   const bold = await pdf.embedFont(await readFile(path.join(root, 'app/fonts/CabinetGrotesk-Bold.ttf')), {
     subset: false,
@@ -63,11 +64,15 @@ for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlug
   // Amber marks dark surfaces; deep slate provides readable accents on paper.
   const accent = color('#202C32')
   const assets = path.join(root, 'public/press/bands', kit.slug)
-  const [logo, cover, detail, stage, sealWhite, sealBlack, qr] = await Promise.all([
-    pdf.embedPng(await readFile(path.join(assets, 'logo.png'))),
-    pdf.embedJpg(await readFile(path.join(assets, 'cover.jpg'))),
-    pdf.embedJpg(await readFile(path.join(assets, 'detail.jpg'))),
-    pdf.embedJpg(await readFile(path.join(assets, 'stage.jpg'))),
+  // Photos are sized for the page (about 200 dpi) so the PDF is easy to email.
+  // Full-size files are on the download page.
+  const pagePhoto = async (photo, width) =>
+    pdf.embedJpg(await sharp(path.join(assets, photo.file)).resize({ width, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer())
+  const [logo, bandPhoto, left, right, sealWhite, sealBlack, qr] = await Promise.all([
+    pdf.embedPng(await sharp(path.join(assets, 'logo.png')).resize({ width: 1200, height: 700, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer()),
+    pagePhoto(kit.bandPhoto, 1800),
+    pagePhoto(kit.photoPair[0], 1000),
+    pagePhoto(kit.photoPair[1], 1000),
     pdf.embedPng(await readFile(path.join(root, 'public/brand/epl-seal-white.png'))),
     pdf.embedPng(await readFile(path.join(root, 'public/brand/epl-seal-black.png'))),
     pdf.embedPng(
@@ -217,7 +222,7 @@ for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlug
   while (kit.headline.some((s) => bold.widthOfTextAtSize(ascii(s), headSize) > CW)) headSize--
   kit.headline.forEach((s, i) => txt(p1, s, M, 278 + i * 39, headSize, bold, white))
   line(p1, M, 370, 64, amber)
-  imageCover(p1, cover, 0, 390, W, 275, kit.slug === 'elite' ? 0.28 : 0.5)
+  imageCover(p1, bandPhoto, 0, 390, W, 275, kit.bandPhoto.focus[1] / 100)
   txt(p1, kit.label.toUpperCase(), M, 686, 9, bold, white)
   paragraph(p1, kit.intro, M, 709, CW, 10.3, 14, color('#B6B9B8'), regular, 741)
 
@@ -228,8 +233,8 @@ for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlug
   paragraph(p2, kit.bio, M, 175, CW, 11.5, 17, ink, regular, 300)
   const photoTop = 316,
     photoHeight = 184
-  imageCover(p2, detail, M, photoTop, 256, photoHeight, 0.35)
-  imageCover(p2, stage, M + 268, photoTop, 256, photoHeight, 0.4)
+  imageCover(p2, left, M, photoTop, 256, photoHeight, kit.photoPair[0].focus[1] / 100)
+  imageCover(p2, right, M + 268, photoTop, 256, photoHeight, kit.photoPair[1].focus[1] / 100)
   txt(p2, 'THE SOUND', M, 547, 9, bold, accent)
   paragraph(p2, kit.soundTitle, M, 569, 210, 20, 25, ink, bold, 635)
   let soundY = 571
@@ -258,30 +263,29 @@ for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlug
     link(p2, 'Explore the music online', `https://echoplay.live/bands/${kit.slug}#music`, M, 694, 9)
   }
 
-  // 03: Event planning information with actual contact/link annotations.
+  // 03: The facts a venue needs for an offer or a listing, then how to book.
   const p3 = base(3)
   txt(p3, 'FOR VENUES & EVENT PLANNERS', M, 89, 9, bold, accent)
-  txt(p3, "Let's talk about", M, 113, 37, bold)
-  txt(p3, 'your event.', M, 156, 37, bold)
+  txt(p3, 'The quick facts', M, 113, 36, bold)
+  let factY = 172
+  for (const [label, value] of [...quickFacts(kit), ['List the show as', kit.billing]]) {
+    line(p3, M, factY, CW, color('#D3D0CD'))
+    txt(p3, label, M, factY + 8, 10, bold, accent)
+    factY = paragraph(p3, value, M + 130, factY + 7, CW - 130, 11, 15, ink, regular, 500) + 6
+  }
+  line(p3, M, factY, CW, color('#D3D0CD'))
   paragraph(
     p3,
-    "Tell us what you're planning. We'll check availability and work through the details with you.",
+    "Send us the date, venue, city and set length. We'll check availability and work through sound, lighting, load-in, travel and pricing with you. Ask us for the current stage plot and input list.",
     M,
-    218,
-    470,
-    12,
-    18,
+    factY + 14,
+    CW,
+    11,
+    16,
     gray,
     regular,
-    272,
+    548,
   )
-  planningDetails.forEach(([title, body], i) => {
-    const x = M + (i % 2) * 278,
-      top = 284 + Math.floor(i / 2) * 101
-    line(p3, x, top, 246, color('#D3D0CD'))
-    txt(p3, `0${i + 1} / ${title.toUpperCase()}`, x, top + 14, 9, bold, accent)
-    paragraph(p3, body, x, top + 36, 240, 10.5, 15, ink, regular, top + 96)
-  })
   p3.drawRectangle({ x: M, y: H - 683, width: CW, height: 126, color: ink })
   txt(p3, 'BOOKING / ECHO PLAY LIVE', M + 20, 575, 8, bold, amber)
   link(p3, kit.bookingEmail, `mailto:${kit.bookingEmail}`, M + 20, 598, 15, white)
@@ -296,11 +300,11 @@ for (const kit of bandKits.filter(kit => !requestedSlugs.length || requestedSlug
   )
   imageFit(p3, qr, W - M - 109, 572, 92, 92)
   txt(p3, 'SCAN FOR THE ONLINE KIT', W - M - 121, 668, 6.3, bold, white)
-  link(p3, 'Photos, logo & bio', `https://echoplay.live/press/${kit.slug}`, M, 711, 9)
-  let socialX = 278
+  link(p3, `Photos, logos & bio: ${kitShortLink(kit.slug)}`, `https://echoplay.live${kitDownloadsPath(kit.slug)}`, M, 698, 9)
+  let socialX = M
   for (const [label, url] of Object.entries(kit.social)) {
-    link(p3, label, url, socialX, 711, 9)
-    socialX += 107
+    link(p3, label, url, socialX, 719, 9)
+    socialX += bold.widthOfTextAtSize(label, 9) + 22
   }
   const bytes = await pdf.save()
   await writeFile(path.join(root, 'public/press/kits', `${kit.slug}.pdf`), bytes)

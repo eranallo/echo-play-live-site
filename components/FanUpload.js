@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { FILE_TYPES, mediaType, validateUploadSizes } from '@/lib/uploads/files.mjs'
 import { checkSelectedMedia, fingerprintFile, nextChunkEnd, receivedOffset } from '@/lib/uploads/transfer.mjs'
+import { preselectedShow } from '@/lib/uploads/preselect.mjs'
 import { track } from '@/lib/track'
 
 const STORAGE='epl-fan-upload-v1'
@@ -33,7 +34,7 @@ function putFile(url,file,start,end,onProgress,signal) {
     xhr.send(end===start?null:file.slice(start,end))
   })
 }
-export default function FanUpload({bands,initialBand=''}) {
+export default function FanUpload({bands,initialBand='',initialDate=''}) {
   const [shows,setShows]=useState([]), [loading,setLoading]=useState(true), [band,setBand]=useState(initialBand)
   const [show,setShow]=useState(''), [files,setFiles]=useState([]), [details,setDetails]=useState({name:'',email:'',credit:'',authority:false,repost:false})
   const [session,setSession]=useState(null), [token,setToken]=useState(''), [saved,setSaved]=useState(false)
@@ -41,7 +42,7 @@ export default function FanUpload({bands,initialBand=''}) {
   const controller=useRef(null), fileInput=useRef(null)
   useEffect(()=>{
     let active=true
-    fetch('/api/uploads',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error);if(active)setShows(d.shows)}).catch(e=>active&&setMessage(e.message)).finally(()=>active&&setLoading(false))
+    fetch('/api/uploads',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error);if(active){setShows(d.shows);setShow(picked=>picked || preselectedShow(d.shows,initialBand,initialDate))}}).catch(e=>active&&setMessage(e.message)).finally(()=>active&&setLoading(false))
     try{const value=localStorage.getItem(STORAGE);if(/^[a-f0-9]{64}$/.test(value || '')){setToken(value);setSaved(true)}}catch{}
     return ()=>{active=false;controller.current?.abort()}
   },[])

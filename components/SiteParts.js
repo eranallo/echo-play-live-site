@@ -45,20 +45,11 @@ export function BookingCta() {
   return (
     <section className="booking-banner">
       <div className="shell">
-        <p className="eyebrow">For venues, festivals & private events</p>
-        <h2>
-          Let’s book{' '}
-          <br />a show.
-        </h2>
-        <p>
-          Send us your date, venue and the kind of night you want.
-          <br className="desktop-break" /> We’ll check the calendars and put together the right
-          band for it.
-        </p>
+        <h2>Got a stage for us?</h2>
+        <p>Tell us the date and the kind of night you want. We’ll help you pick the band.</p>
         <Link className="button" href="/contact">
-          Let’s talk booking <span aria-hidden="true">↗</span>
+          Book a band <span aria-hidden="true">↗</span>
         </Link>
-        <div className="inline-links buyer-cta-links"><Link href="/booking/venues-festivals">Venues & festivals ↗</Link><Link href="/booking/private-corporate">Private & corporate events ↗</Link></div>
       </div>
     </section>
   )
@@ -75,7 +66,7 @@ export function BandCard({ band }) {
       <div className="portal-band-copy">
         <p className="eyebrow">{band.tributeArtistName ? `${band.tributeArtistName} tribute` : band.genre?.slice(0, 2).join(' / ')}</p>
         <h2>{band.name}</h2><p>{band.tagline}</p>
-        <span className="text-link">Visit artist profile →</span>
+        <span className="text-link">Meet the band →</span>
       </div>
     </Link>
   )

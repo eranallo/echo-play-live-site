@@ -8,9 +8,11 @@ import HubShare from './HubShare'
 import BrandLogo from './BrandLogo'
 import LatestRecap from './LatestRecap'
 import { linkHubs, nextHubShow } from '@/lib/public/link-hubs.mjs'
-import { getPublicShows } from '@/lib/public/shows'
+import { getPlayedShows, getPublicShows } from '@/lib/public/shows'
+import { recentShow } from '@/lib/public/after-show.mjs'
 import { showPath, showTime } from '@/lib/public/show-presentation.mjs'
-import { chicagoDate } from '@/lib/public/shows-contract.mjs'
+import { showDay } from '@/lib/public/shows-contract.mjs'
+import { uploadPath } from '@/lib/uploads/preselect.mjs'
 import { uploadsEnabled } from '@/lib/uploads/service.mjs'
 
 const showsHref = (hub) => (hub.slug === 'hub' ? '/shows' : `/shows?band=${hub.slug}`)
@@ -30,7 +32,7 @@ async function NextShow({ hub }) {
   const result = await getPublicShows()
   const show = result.ok ? nextHubShow(result.shows, hub.slug) : null
   if (!show) return <ShowLink hub={hub} />
-  const today = show.date === chicagoDate(new Date())
+  const today = show.date === showDay()
   const date = new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     month: 'short',
@@ -62,12 +64,24 @@ async function NextShow({ hub }) {
       {today && <div className="hub-today-actions">
         <Link href={showPath(show)}>Show details & directions ↗</Link>
         <ShowPurchaseLinks show={show} band={hub.slug} className="button" />
-        {uploadsEnabled() && <Link href={hub.slug === 'hub' ? '/upload' : `/upload?band=${hub.slug}`} prefetch={false}>Share tonight’s photos ↑</Link>}
+        {uploadsEnabled() && <Link href={uploadPath(hub.slug === 'hub' ? '' : hub.slug, show.date)} prefetch={false}>Share tonight’s photos ↑</Link>}
       </div>}
       <Link className="hub-all-shows" href={showsHref(hub)} prefetch={false}>
-        All upcoming shows →
+        All shows →
       </Link>
     </div>
+  )
+}
+// For a week after a show, the QR page leads back to its thank-you page.
+async function LastShow({ hub }) {
+  const played = await getPlayedShows()
+  const show = recentShow(played.shows, hub.slug, showDay())
+  if (!show) return null
+  return (
+    <TrackedLink className="hub-link" href={showPath(show)} event="Hub last show" band={hub.slug} showId={show.id}>
+      <span><strong>Were you at {show.venue.name}?</strong><small>Send us your photos and see where we’re playing next.</small></span>
+      <span aria-hidden="true">↗</span>
+    </TrackedLink>
   )
 }
 export default function LinkHub({ hub }) {
@@ -104,14 +118,14 @@ export default function LinkHub({ hub }) {
           <p className="hub-intro">{hub.intro}</p>
         </header>
         <section aria-label="Upcoming shows" className="hub-show-slot">
-          <div className="scene-section-bar hub-section-bar"><h2>Show calendar</h2></div>
+          <div className="scene-section-bar hub-section-bar"><h2>Next show</h2></div>
           <Suspense fallback={<ShowLink hub={hub} loading />}>
             <NextShow hub={hub} />
           </Suspense>
         </section>
         {company && (
           <section className="hub-roster">
-            <div className="scene-section-bar hub-section-bar"><h2>Artist directory</h2></div>
+            <div className="scene-section-bar hub-section-bar"><h2>Our bands</h2></div>
             <div>
               {linkHubs
                 .filter((item) => item.slug !== 'hub')
@@ -134,9 +148,11 @@ export default function LinkHub({ hub }) {
           </section>
         )}
         <nav aria-label={`${hub.name} links`} className="hub-links">
-          <div className="scene-section-bar hub-section-bar"><h2>Band links & fan desk</h2></div>
-          <Suspense fallback={null}><LatestRecap band={company ? undefined : hub.slug} compact /></Suspense>
-          {uploadsEnabled() && <Link className="hub-link" href={company?'/upload':`/upload?band=${hub.slug}`} prefetch={false}><span><strong>Share your photos & videos</strong><small>Got a good shot from a show? Send it to us.</small></span><span aria-hidden="true">↑</span></Link>}
+          <div className="scene-section-bar hub-section-bar"><h2>Links</h2></div>
+          <Suspense fallback={null}><LastShow hub={hub} /></Suspense>
+          {company && <Suspense fallback={null}><LatestRecap compact /></Suspense>}
+          {uploadsEnabled() && <Link className="hub-link" href={company?'/upload':`/upload?band=${hub.slug}`} prefetch={false}><span><strong>Share your photos & videos</strong><small>Send us what you shot at the show.</small></span><span aria-hidden="true">↑</span></Link>}
+          <Link className="hub-link" href={`${showsHref(hub)}#follow-calendar`} prefetch={false}><span><strong>Follow our calendar</strong><small>New dates show up on your phone.</small></span><span aria-hidden="true">↗</span></Link>
           {hub.links.map(([label, detail, href]) => (
             <TrackedLink
               key={href}

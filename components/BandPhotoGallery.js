@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { galleryImageLoader } from '@/lib/public/gallery-image.mjs'
 import styles from './BandPhotoGallery.module.css'
@@ -80,10 +79,9 @@ export default function BandPhotoGallery({ name, slug, photos }) {
     <section id="photos" className="shell section-bottom" aria-labelledby="band-photos-heading">
       <div className={styles.heading}>
         <div>
-          <p className="eyebrow">Photos</p>
-          <h2 id="band-photos-heading" className="section-title">A look at {name}.</h2>
+          <h2 id="band-photos-heading" className="section-title">{name} photos</h2>
         </div>
-        <p>{photos.length} photos · Tap to take a closer look.</p>
+        <p>Tap one for a closer look.</p>
       </div>
       {!expanded && <div className={styles.preview}>{photos.slice(0, 5).map((item, index) => tile(item, index, true))}</div>}
       {expanded && (
@@ -119,7 +117,6 @@ export default function BandPhotoGallery({ name, slug, photos }) {
         >
           {expanded ? 'Show fewer photos' : `View all ${photos.length} photos`}
         </button>
-        <Link className="text-link" href={`/press/${slug}#materials`}>Need photos for a show? Band kit ↗</Link>
       </div>
 
       <dialog

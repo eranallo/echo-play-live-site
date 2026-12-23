@@ -32,6 +32,7 @@ export default async function ShowOpengraphImage({ params }) {
     readFile(path.join(process.cwd(), 'public/brand/epl-seal-white.png')),
   ])
   const card = showCardText(result?.show)
+  const played = result?.show?.state === 'played'
   const photo = await bandPhoto(result?.show?.bands?.[0]?.slug)
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
   const bandSize = !card ? 72 : card.bands.length > 40 ? 50 : card.bands.length > 22 ? 62 : 80
@@ -44,7 +45,7 @@ export default async function ShowOpengraphImage({ params }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
           <img src={logoSrc} width={78} height={78} alt="" />
           <div style={{ display: 'flex', fontSize: 22, letterSpacing: '0.08em', color: card?.canceled ? '#B6B9B8' : '#EFC47C' }}>
-            {card ? (card.canceled ? `CANCELED · ${card.date}` : `LIVE · ${card.date}`) : 'LIVE MUSIC THE WAY IT SHOULD FEEL'}
+            {card ? `${card.canceled ? 'CANCELED' : played ? 'THANK YOU' : 'LIVE'} · ${card.date}` : 'LIVE MUSIC THE WAY IT SHOULD FEEL'}
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
@@ -54,7 +55,7 @@ export default async function ShowOpengraphImage({ params }) {
           <div style={{ display: 'flex', fontSize: 32, lineHeight: 1.3 }}>{card ? card.venue : 'Shows across Dallas–Fort Worth'}</div>
           {card && (
             <div style={{ display: 'flex', fontSize: 24, color: '#B6B9B8' }}>
-              {[card.time, card.age].filter(Boolean).join(' · ')}
+              {played ? 'Got photos or videos from the show? Send them to us.' : [card.time, card.age].filter(Boolean).join(' · ')}
             </div>
           )}
         </div>

@@ -65,6 +65,11 @@ export default async function sitemap() {
       priority: 0.65,
       changeFrequency: 'monthly',
     })),
+    ...bandsList.map((b) => ({
+      url: `${SITE_URL}/press/${b.slug}/downloads`,
+      priority: 0.5,
+      changeFrequency: 'monthly',
+    })),
     ...musicianRoutes,
     ...eventRoutes,
     ...recapResult.recaps.map(recap => ({ url: `${SITE_URL}/recaps/${recap.slug}`, priority: 0.6, changeFrequency: 'monthly' })),
