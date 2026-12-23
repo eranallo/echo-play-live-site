@@ -52,7 +52,7 @@ export default function SongRequestModal({open,onClose,band,prefill=null}) {
           </fieldset>
           <p className="form-note">* Required. This note goes privately to the band for review. It doesn’t add a public vote or subscribe you to emails. <Link href="/privacy">Privacy details</Link>.</p>
           {error && <p role="alert" className="form-error">{error}</p>}
-          <button className="button" type="submit" disabled={status==='sending'}>{status==='sending'?'Saving…':'Send song suggestion ↗'}</button>
+          <button className="button" type="submit" disabled={status==='sending'}>{status==='sending'?'Saving…':'Send song suggestion'}</button>
         </form>
       </>}
     </div>

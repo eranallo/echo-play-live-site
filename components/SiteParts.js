@@ -48,7 +48,7 @@ export function BookingCta() {
         <h2>Got a stage for us?</h2>
         <p>Tell us the date and the kind of night you want. We’ll help you pick the band.</p>
         <Link className="button" href="/contact">
-          Book a band <span aria-hidden="true">↗</span>
+          Book a band
         </Link>
       </div>
     </section>

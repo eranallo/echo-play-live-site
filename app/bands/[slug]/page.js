@@ -67,10 +67,10 @@ export default async function BandPage({ params }) {
               className="button button-light"
               href={band.hidden ? `/shows?band=${band.slug}` : '#shows'}
             >
-              Find a show ↗
+              Find a show
             </Link>
             <Link className="glass-link" href={`/contact?band=${band.slug}`}>
-              Book {band.shortName || band.name} ↗
+              Book {band.shortName || band.name}
             </Link>
           </div>
         </div>
@@ -143,8 +143,7 @@ export default async function BandPage({ params }) {
                     bandsintown: 'Bandsintown',
                     youtube: 'YouTube',
                     spotify: 'Spotify',
-                  }[name] || name}{' '}
-                  ↗
+                  }[name] || name}
                 </a>
               ))}
           </div>

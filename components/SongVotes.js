@@ -50,14 +50,14 @@ export default function SongVotes({band,initialQuery=''}) {
   const filtered=selected.filter(song=>`${song.title} ${song.artist}`.toLowerCase().includes(query.trim().toLowerCase()))
   const picks=songs.filter(song=>board?.voted.includes(song.id)), pages=Math.ceil(filtered.length/8), currentPage=Math.min(page,Math.max(0,pages-1))
   return <section className="shell section-bottom vote-board request-workspace" aria-labelledby={`${id}-title`} style={{'--request-accent':band.color}}>
-    <div className="vote-heading"><h2 id={`${id}-title`}>{band.name} requests</h2><Link className="text-link" href={`/bands/${band.slug}#music`}>The songs we play ↗</Link></div>
+    <div className="vote-heading"><h2 id={`${id}-title`}>{band.name} requests</h2><Link className="text-link" href={`/bands/${band.slug}#music`}>The songs we play</Link></div>
     <p className="vote-intro">Add something new, back another fan’s idea, or bring an old favorite back. You get three picks per band, and you can change them anytime.</p>
     <div className="request-view-switch" role="group" aria-label="Choose a request chart">
       <button type="button" aria-pressed={view==='learn'} onClick={()=>{setView('learn');setQuery('');setPage(0)}}>Songs to learn <span>{songs.filter(s=>s.kind==='learn').length}</span></button>
       <button type="button" aria-pressed={view==='catalog'} onClick={()=>{setView('catalog');setQuery('');setPage(0)}}>Bring it back <span>{songs.filter(s=>s.kind==='catalog').length}</span></button>
     </div>
     {view==='learn' && <SongFinder initialQuery={initialQuery} busy={Boolean(busy) || !board} full={picks.length>=3} onAdd={spotifyId=>update('add',undefined,spotifyId)} onSuggest={()=>setSuggesting(true)} />}
-    {view==='catalog' && <div className="request-catalog-intro"><h3>An old favorite deserves another night.</h3><p>These songs are in our repertoire, past or present. A vote here asks us to bring one back or keep it in rotation. It doesn’t mean it’s retired—or on tonight’s setlist.</p><Link className="text-link" href={`/bands/${band.slug}#music`}>Browse the artwork and listen on Spotify ↗</Link></div>}
+    {view==='catalog' && <div className="request-catalog-intro"><h3>An old favorite deserves another night.</h3><p>These songs are in our repertoire, past or present. A vote here asks us to bring one back or keep it in rotation. It doesn’t mean it’s retired—or on tonight’s setlist.</p><Link className="text-link" href={`/bands/${band.slug}#music`}>Browse the artwork and listen on Spotify</Link></div>}
     <div className="vote-status" role="status">{busy==='status'?'Checking the latest votes…':notice}</div>
     {error && <p role="alert" className="form-error">{error}</p>}
     {error && !board && <button type="button" className="button button-outline" disabled={Boolean(busy)} onClick={()=>update()}>Try loading the chart again ↻</button>}
@@ -78,7 +78,7 @@ export default function SongVotes({band,initialQuery=''}) {
             const picked=board.voted.includes(song.id), media=artwork?.[song.id] || song
             return <article className="request-song-card" key={song.id}>
               <div className="request-song-cover">{media.albumArt?<img src={media.albumArt} alt="" width="64" height="64" loading="lazy"/>:<span aria-hidden="true">♪</span>}</div>
-              <div className="request-song-info"><strong>{song.title}</strong><small>{song.artist}</small><span className="request-song-count">{song.votes} {song.votes===1?'vote':'votes'}</span>{media.spotifyUrl&&<a className="request-spotify" href={media.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={`Listen to ${song.title} on Spotify`}>Spotify ↗</a>}</div>
+              <div className="request-song-info"><strong>{song.title}</strong><small>{song.artist}</small><span className="request-song-count">{song.votes} {song.votes===1?'vote':'votes'}</span>{media.spotifyUrl&&<a className="request-spotify" href={media.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={`Listen to ${song.title} on Spotify`}>Spotify</a>}</div>
               <button className="request-vote-button" type="button" aria-pressed={picked} aria-label={`${picked?'Remove your vote for':'Vote for'} ${song.title} by ${song.artist}`} disabled={Boolean(busy)||(!picked&&picks.length>=board.maxVotes)} onClick={()=>update(picked?'remove':'vote',song.id)}>{picked?'Voted ✓':'+ Vote'}</button>
             </article>
           })}</div>

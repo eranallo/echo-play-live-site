@@ -25,7 +25,7 @@ export default function Nav() {
         <div className="nav-actions">
           <Link className="button button-small" href="/contact"
             aria-current={pathname === '/contact' ? 'page' : undefined}>
-            Book a band <span aria-hidden="true">↗</span>
+            Book a band
           </Link>
         </div>
       </div>

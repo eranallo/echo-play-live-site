@@ -40,7 +40,7 @@ export default function PressPage() {
                 <p>{kit.intro}</p>
                 <div className="kit-actions">
                   <Link className="button" href={`/press/${kit.slug}`}>
-                    Band kit ↗
+                    Band kit
                   </Link>
                   <Link className="text-link" href={kitDownloadsPath(kit.slug)}>
                     Photos, logos & bio ↓

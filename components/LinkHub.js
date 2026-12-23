@@ -24,7 +24,7 @@ function ShowLink({ hub, loading = false }) {
         <h2>Upcoming shows</h2>
         <p>{loading ? 'Checking the latest dates…' : 'See announced dates and show information.'}</p>
       </div>
-      <span aria-hidden="true">↗</span>
+      <span aria-hidden="true">→</span>
     </TrackedLink>
   )
 }
@@ -59,10 +59,10 @@ async function NextShow({ hub }) {
           </p>
           {today && <p>{showTime(show)}</p>}
         </div>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">→</span>
       </TrackedLink>
       {today && <div className="hub-today-actions">
-        <Link href={showPath(show)}>Show details & directions ↗</Link>
+        <Link href={showPath(show)}>Show details & directions</Link>
         <ShowPurchaseLinks show={show} band={hub.slug} className="button" />
         {uploadsEnabled() && <Link href={uploadPath(hub.slug === 'hub' ? '' : hub.slug, show.date)} prefetch={false}>Share tonight’s photos ↑</Link>}
       </div>}
@@ -80,7 +80,7 @@ async function LastShow({ hub }) {
   return (
     <TrackedLink className="hub-link" href={showPath(show)} event="Hub last show" band={hub.slug} showId={show.id}>
       <span><strong>Were you at {show.venue.name}?</strong><small>Send us your photos and see where we’re playing next.</small></span>
-      <span aria-hidden="true">↗</span>
+      <span aria-hidden="true">→</span>
     </TrackedLink>
   )
 }
@@ -152,7 +152,7 @@ export default function LinkHub({ hub }) {
           <Suspense fallback={null}><LastShow hub={hub} /></Suspense>
           {company && <Suspense fallback={null}><LatestRecap compact /></Suspense>}
           {uploadsEnabled() && <Link className="hub-link" href={company?'/upload':`/upload?band=${hub.slug}`} prefetch={false}><span><strong>Share your photos & videos</strong><small>Send us what you shot at the show.</small></span><span aria-hidden="true">↑</span></Link>}
-          <Link className="hub-link" href={`${showsHref(hub)}#follow-calendar`} prefetch={false}><span><strong>Follow our calendar</strong><small>New dates show up on your phone.</small></span><span aria-hidden="true">↗</span></Link>
+          <Link className="hub-link" href={`${showsHref(hub)}#follow-calendar`} prefetch={false}><span><strong>Follow our calendar</strong><small>New dates show up on your phone.</small></span><span aria-hidden="true">→</span></Link>
           {hub.links.map(([label, detail, href]) => (
             <TrackedLink
               key={href}
@@ -165,7 +165,7 @@ export default function LinkHub({ hub }) {
                 <strong>{label}</strong>
                 <small>{detail}</small>
               </span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">→</span>
             </TrackedLink>
           ))}
         </nav>
@@ -179,10 +179,10 @@ export default function LinkHub({ hub }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {label} ↗
+              {label}
             </TrackedLink>
           ))}
-          <a href={`mailto:${hub.bookingEmail}`}>Email us ↗</a>
+          <a href={`mailto:${hub.bookingEmail}`}>Email us</a>
         </section>
 
         <details className="hub-signup">
@@ -197,7 +197,7 @@ export default function LinkHub({ hub }) {
             <BrandLogo variant="white" size={65} compact />
           </Link>
           <p>Thanks for supporting live music.</p>
-          <Link href="/">Visit echoplay.live ↗</Link>
+          <Link href="/">Visit echoplay.live</Link>
           <Link href="/privacy">Privacy</Link>
         </footer>
       </div>

@@ -12,10 +12,10 @@ export default async function ContactPage({ searchParams }) {
   return (
     <Page section="booking" sidebar={<aside className="portal-sidebar"><PortalBox title="Not sure which band?">
           <p>Tell us the music and the crowd, and we’ll point you to one.</p>
-          <p><Link className="text-link" href="/bands#find-band">Find your band ↗</Link></p>
+          <p><Link className="text-link" href="/bands#find-band">Find your band</Link></p>
           <p>Prefer email? Send it straight to Evan.</p>
           <div className="direct-contact">
-            <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL} ↗</a>
+            <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
           </div>
         </PortalBox></aside>}>
       <Intro

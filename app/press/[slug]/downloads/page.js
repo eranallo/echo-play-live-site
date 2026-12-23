@@ -189,14 +189,14 @@ export default async function BandDownloadsPage({ params }) {
             <a href={`mailto:${kit.bookingEmail}`}>{kit.bookingEmail}</a>
           </div>
           <Link className="button" href={`/contact?band=${slug}`}>
-            Book {kit.name} ↗
+            Book {kit.name}
           </Link>
         </div>
         <div className="inline-links download-social">
-          <Link href={`/shows?band=${slug}`}>All shows ↗</Link>
+          <Link href={`/shows?band=${slug}`}>All shows</Link>
           {Object.entries(kit.social).map(([label, url]) => (
             <a key={label} href={url} target="_blank" rel="noopener noreferrer">
-              {label} ↗
+              {label}
             </a>
           ))}
         </div>

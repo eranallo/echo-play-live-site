@@ -52,12 +52,12 @@ export default function BandChooser() {
               <h3>{band.name}</h3>
               <p>{band.description}</p>
               <div className="inline-links">
-                <Link href={`/bands/${band.slug}`}>Meet the band ↗</Link>
-                <Link href={chooserInquiry(band.slug,event)} onClick={() => track('Band chooser inquiry',{band:band.slug})}>Book {band.name} ↗</Link>
+                <Link href={`/bands/${band.slug}`}>Meet the band</Link>
+                <Link href={chooserInquiry(band.slug,event)} onClick={() => track('Band chooser inquiry',{band:band.slug})}>Book {band.name}</Link>
               </div>
             </article>)}
           </div>}
-          <p className="chooser-note">Evan confirms dates, pricing and production. <Link href={chooserInquiry('',event)}>Tell him what you’re planning ↗</Link></p>
+          <p className="chooser-note">Evan confirms dates, pricing and production. <Link href={chooserInquiry('',event)}>Tell him what you’re planning</Link></p>
         </div>
       </div>
     </section>
