@@ -57,3 +57,11 @@ test('no QR page sends people to the same place twice', () => {
     assert.equal(new Set(targets).size, targets.length, hub.path)
   }
 })
+
+// Dec 29 2026: everyone on the email list gets the same monthly email.
+test('the email signup promises one monthly email about all four bands', () => {
+  const form = read('components/FanSignup.js')
+  assert.match(form, /About once a month, we’ll email you our upcoming shows and news from all four bands\./)
+  assert.match(form, /<legend>Your favorite bands<\/legend>/)
+  for (const path of sources) assert.doesNotMatch(read(path), /bands you want to hear from/i, path)
+})

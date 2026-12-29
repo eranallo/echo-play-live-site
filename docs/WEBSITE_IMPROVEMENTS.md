@@ -18,6 +18,8 @@ Mailchimp access became available during implementation. The existing Echo Play 
 
 Band pages preselect their own band; the Shows page lets visitors choose any combination. The form sends email, optional interests and optional city directly to Mailchimp in a new tab, where the provider handles validation and subscription state. The exact Mailchimp origin is included in the form-action policy. No Mailchimp scripts, tracking popup or local success claim is added. The privacy page describes the collection. Existing single opt-in settings and contact history are preserved.
 
+**December 29, 2026:** everyone on the list gets the same email, about once a month, covering all four bands. The form says so, and its band checkboxes are labeled “Your favorite bands”. They record favorites in Mailchimp; they don’t change what someone receives. The Mailchimp group itself is still named “Your bands”.
+
 This release does not send a campaign, import subscribers, subscribe booking contacts, create an audience, or change billing. Rendering, required-email validation and integration fields are verified without creating a test subscriber; actual delivery to an inbox is not claimed as tested.
 
 ## Verification
