@@ -20,7 +20,7 @@ export default function MerchPage() {
       </Intro>
       <FanSignup
         heading="Want to know when it’s ready?"
-        intro="Join the email list and pick your bands. We’ll let you know when merch is up, along with new shows."
+        intro="Join the email list. We’ll let you know when merch is up, along with new shows."
       />
     </Page>
   )

@@ -43,12 +43,12 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
         <div>
           <h2>
             {heading || (selected
-              ? `Get ${selected.name} show updates.`
+              ? 'Get our show updates.'
               : 'We’ll let you know when we’re playing.')}
           </h2>
           <p>
             {enabled
-              ? intro || 'Choose the bands you want to hear from, and we’ll email you show announcements and news.'
+              ? intro || 'About once a month, we’ll email you our upcoming shows and news from all four bands.'
               : 'Follow your favorites on Bandsintown for their next show announcement.'}
           </p>
         </div>
@@ -77,7 +77,7 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
             />
             {newsletterForm.bands && (
               <fieldset>
-                <legend>Your bands</legend>
+                <legend>Your favorite bands</legend>
                 <div className="fan-band-choices">
                   {publicBandPresentation
                     .filter((band) => newsletterForm.bands[band.slug])
