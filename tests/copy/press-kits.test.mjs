@@ -87,3 +87,18 @@ test('easy links in emails reach each band’s download page', async () => {
   assert.equal(goes('/epk/slgn'), '/press/so-long-goodnight/downloads')
   assert.equal(goes('/book'), '/contact')
 })
+
+// Dec 29 2026: Evan picked a new official logo and retired the older ones.
+test('Elite’s kit uses the new logo everywhere', async () => {
+  const letters = 'M181 0L328 0L328 21L281 21L281 40L322 40'
+  for (const [name, shape] of [['logo', 328 / 136.287], ['name-only', 3.28]]) {
+    for (const color of ['white', 'black']) {
+      const svg = press(`bands/elite/logos/${name}-${color}.svg`).toString()
+      assert.ok(svg.includes(letters), `${name}-${color}.svg`)
+      const { width, height } = await sharp(press(`bands/elite/logos/${name}-${color}.png`)).metadata()
+      assert.ok(Math.abs(width / height - shape) < 0.01, `${name}-${color}.png`)
+    }
+  }
+  const { width, height } = await sharp(press('bands/elite/logo.png')).metadata()
+  assert.ok(Math.abs(width / height - 328 / 136.287) < 0.01, 'logo.png')
+})

@@ -25,41 +25,41 @@
     "height": 2000
   },
   "bands/elite/logo.png": {
-    "bytes": 9743,
+    "bytes": 23552,
     "width": 962,
-    "height": 404
+    "height": 400
   },
   "bands/elite/logos/logo-black.png": {
-    "bytes": 95604,
+    "bytes": 90744,
     "width": 3000,
-    "height": 1259
+    "height": 1247
   },
   "bands/elite/logos/logo-black.svg": {
-    "bytes": 8196
+    "bytes": 6987
   },
   "bands/elite/logos/logo-white.png": {
-    "bytes": 95002,
+    "bytes": 87866,
     "width": 3000,
-    "height": 1259
+    "height": 1247
   },
   "bands/elite/logos/logo-white.svg": {
-    "bytes": 8196
+    "bytes": 6987
   },
   "bands/elite/logos/name-only-black.png": {
-    "bytes": 28018,
+    "bytes": 31186,
     "width": 3000,
-    "height": 900
+    "height": 915
   },
   "bands/elite/logos/name-only-black.svg": {
-    "bytes": 916
+    "bytes": 390
   },
   "bands/elite/logos/name-only-white.png": {
-    "bytes": 25904,
+    "bytes": 27029,
     "width": 3000,
-    "height": 900
+    "height": 915
   },
   "bands/elite/logos/name-only-white.svg": {
-    "bytes": 916
+    "bytes": 390
   },
   "bands/elite/stage.jpg": {
     "bytes": 1198142,
@@ -235,7 +235,7 @@
     "height": 1365
   },
   "kits/elite.pdf": {
-    "bytes": 793188
+    "bytes": 814586
   },
   "kits/jambi.pdf": {
     "bytes": 786132
@@ -247,7 +247,7 @@
     "bytes": 1761602
   },
   "packs/elite.zip": {
-    "bytes": 6858829
+    "bytes": 6869054
   },
   "packs/jambi.zip": {
     "bytes": 4292824
