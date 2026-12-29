@@ -1,6 +1,6 @@
 # Band kits
 
-**Current edition: December 2026** (`KIT_REVISION` `20261229-elite-logo`). The newest release notes are at the bottom of this file.
+**Current edition: December 2026** (`KIT_REVISION` `20261229-elite-tagline`). The newest release notes are at the bottom of this file.
 
 ## How the kits work now
 
@@ -114,3 +114,4 @@ Evan picked a new official Elite logo, with the T and E joined. It replaces the 
 - The masters are in Elite's shared drive under `Branding/Master/Main Logo`. The website PNGs are 3,000 pixels wide, and `logo.png` is the white version with the tagline.
 - **Don't bring back the older block logo or the script logo.** Both are retired.
 - `tests/copy/press-kits.test.mjs` fails if any Elite logo file stops matching the new artwork.
+- The tagline ("tribute to deftones") was corrected later the same day. ELITE didn't change. The test also checks for the corrected tagline.
