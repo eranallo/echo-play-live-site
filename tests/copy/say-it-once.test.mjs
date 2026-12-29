@@ -63,5 +63,6 @@ test('the email signup promises one monthly email about all four bands', () => {
   const form = read('components/FanSignup.js')
   assert.match(form, /About once a month, we’ll email you our upcoming shows and news from all four bands\./)
   assert.match(form, /<legend>Your favorite bands<\/legend>/)
-  for (const path of sources) assert.doesNotMatch(read(path), /bands you want to hear from/i, path)
+  assert.match(form, /'Get our show updates\.'/)
+  for (const path of sources) assert.doesNotMatch(read(path), /bands you want to hear from|pick your bands|Get \$\{selected\.name\} show updates/i, path)
 })

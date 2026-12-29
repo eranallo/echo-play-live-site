@@ -43,7 +43,7 @@ export default function FanSignup({ bandSlug = '', compact = false, heading, int
         <div>
           <h2>
             {heading || (selected
-              ? `Get ${selected.name} show updates.`
+              ? 'Get our show updates.'
               : 'We’ll let you know when we’re playing.')}
           </h2>
           <p>
