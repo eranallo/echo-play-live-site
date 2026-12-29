@@ -91,10 +91,12 @@ test('easy links in emails reach each band’s download page', async () => {
 // Dec 29 2026: Evan picked a new official logo and retired the older ones.
 test('Elite’s kit uses the new logo everywhere', async () => {
   const letters = 'M181 0L328 0L328 21L281 21L281 40L322 40'
+  const tagline = 'M220.762 136.028L220.762 123.254' // the corrected "tribute to deftones"
   for (const [name, shape] of [['logo', 328 / 136.287], ['name-only', 3.28]]) {
     for (const color of ['white', 'black']) {
       const svg = press(`bands/elite/logos/${name}-${color}.svg`).toString()
       assert.ok(svg.includes(letters), `${name}-${color}.svg`)
+      if (name === 'logo') assert.ok(svg.includes(tagline), `${name}-${color}.svg tagline`)
       const { width, height } = await sharp(press(`bands/elite/logos/${name}-${color}.png`)).metadata()
       assert.ok(Math.abs(width / height - shape) < 0.01, `${name}-${color}.png`)
     }

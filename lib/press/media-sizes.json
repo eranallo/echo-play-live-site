@@ -25,25 +25,25 @@
     "height": 2000
   },
   "bands/elite/logo.png": {
-    "bytes": 23552,
+    "bytes": 23279,
     "width": 962,
     "height": 400
   },
   "bands/elite/logos/logo-black.png": {
-    "bytes": 90744,
+    "bytes": 89804,
     "width": 3000,
     "height": 1247
   },
   "bands/elite/logos/logo-black.svg": {
-    "bytes": 6987
+    "bytes": 14754
   },
   "bands/elite/logos/logo-white.png": {
-    "bytes": 87866,
+    "bytes": 87020,
     "width": 3000,
     "height": 1247
   },
   "bands/elite/logos/logo-white.svg": {
-    "bytes": 6987
+    "bytes": 14754
   },
   "bands/elite/logos/name-only-black.png": {
     "bytes": 31186,
@@ -235,7 +235,7 @@
     "height": 1365
   },
   "kits/elite.pdf": {
-    "bytes": 814586
+    "bytes": 814014
   },
   "kits/jambi.pdf": {
     "bytes": 786132
@@ -247,7 +247,7 @@
     "bytes": 1761602
   },
   "packs/elite.zip": {
-    "bytes": 6869054
+    "bytes": 6882230
   },
   "packs/jambi.zip": {
     "bytes": 4292824
