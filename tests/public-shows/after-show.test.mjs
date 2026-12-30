@@ -81,6 +81,13 @@ test('every step after Confirmed keeps the thank-you page and photo form open', 
   }
 })
 
+test('the January 1 show gets a thank-you page the next morning', async () => {
+  const options = source([row(1, '2027-01-01', 'the-dick-beldings')])
+  assert.equal((await getPlayedShows(options.options('2027-01-02T04:30:00Z'))).shows.length, 0, 'still on stage')
+  assert.equal((await getPlayedShows(options.options('2027-01-02T12:00:00Z'))).shows.length, 1)
+  assert.equal(mayHavePlayed('the-dick-beldings-my-stomping-grounds-jan-1-2027', '2027-01-02'), true)
+})
+
 test('canceled, unpublished, on-hold and older shows never get a thank-you page', async () => {
   const rows = [
     row(1, '2027-01-15', 'jambi', { [F.status]: 'Cancelled' }),

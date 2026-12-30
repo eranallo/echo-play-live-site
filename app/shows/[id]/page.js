@@ -9,7 +9,7 @@ import FanSignup from '@/components/FanSignup'
 import AfterShow from '@/components/AfterShow'
 import ShowPhotos from '@/components/ShowPhotos'
 import { getPublicShow } from '@/lib/public/show-detail'
-import { otherActsText, showAddress, showPath, showPurchaseLinks, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
+import { entryNote, otherActsText, showAddress, showPath, showTitle, showDate, showTime, showShareImagePath } from '@/lib/public/show-presentation.mjs'
 import { publicShowToEventJsonLd, showDay } from '@/lib/public/shows-contract.mjs'
 import { thankYouTitle } from '@/lib/public/after-show.mjs'
 import { getPerformance } from '@/lib/public/performances.mjs'
@@ -44,7 +44,7 @@ export default async function EventPage({ params }) {
   // Without a write-up the lineup is just our bands, in their own words.
   const lineup = show.lineup || show.bands
   const others = otherActsText(show)
-  const hasEntryLink = showPurchaseLinks(show).some((link) => link.event !== 'Facebook RSVP click')
+  const entry = entryNote(show)
   return (
     <Page section="event">
       <script
@@ -96,11 +96,7 @@ export default async function EventPage({ params }) {
                 Get directions
               </a>
             </div>
-            {!hasEntryLink && (
-              <p className="form-note event-note">
-                We don’t have a ticket link for this one yet. Check with {show.venue.name} before you head out.
-              </p>
-            )}
+            {entry && <p className="form-note event-note">{entry}</p>}
           </>
         )}
         <ShareShow title={showTitle(show)} path={showPath(show)} showId={show.id} />
