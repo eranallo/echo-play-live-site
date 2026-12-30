@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fullLineup, parseWriteUp } from '../../lib/public/show-writeup.mjs'
 import { buildPublicShows, prepareShowRows, publicShowToEventJsonLd, SHOW_FIELD_IDS as F } from '../../lib/public/shows-contract.mjs'
-import { otherActsText } from '../../lib/public/show-presentation.mjs'
+import { entryNote, otherActsText } from '../../lib/public/show-presentation.mjs'
 
 const writeUp = `Saturday, January 30th. Elite live at Trees in Dallas, TX.
 
@@ -78,6 +78,27 @@ test('a published show carries its write-up, and Google sees the whole bill', ()
   assert.deepEqual(event.performer.map((act) => act.name), ['The English Channels', 'Elite', 'Third Band'])
   assert.equal(event.description, 'Three bands on one night. It starts early.')
   assert.deepEqual(show.bands.map((band) => band.slug), ['elite'], 'filters and links still use only our bands')
+})
+
+test('the cover line shows only when it is a plain price and there is nothing to buy', () => {
+  const withCover = (line) => `A night out.\n\n📅 EVENT DETAILS 📅\n• Age: 21+ ONLY\n• ${line}\n• Location: Trees`
+  const shown = (line, extra) => build([row('rec00000000000001', bandId, { [F.writeUp]: withCover(line), ...extra })])[0]
+  for (const [line, cover, note] of [
+    ['Cover: $10', '$10', 'It’s $10 at the door. No ticket needed ahead of time.'],
+    ['Cover: No cover', 'Free', 'It’s free to get in. No ticket needed.'],
+    ['cover: free', 'Free', 'It’s free to get in. No ticket needed.'],
+  ]) {
+    assert.equal(shown(line).cover, cover, line)
+    assert.equal(entryNote(shown(line)), note, line)
+  }
+  for (const line of ['Cover: $10 before 9, $15 after', 'Cover: TBA', 'Cover:', 'Tables: $20']) {
+    assert.equal('cover' in shown(line), false, line)
+    assert.equal(entryNote(shown(line)), 'There’s no online ticket link for this show. Check with Trees about the cover before you head out.', line)
+  }
+  const ticketed = shown('Cover: $10', { [F.ticketUrl]: 'https://tickets.example/x' })
+  assert.equal('cover' in ticketed, false, 'the ticket page has the price')
+  assert.equal(entryNote(ticketed), '')
+  assert.equal('cover' in parseWriteUp('Cover: $10\n\nA night out.'), false, 'only the details list counts')
 })
 
 test('a missing or mismatched write-up never hides the show', () => {

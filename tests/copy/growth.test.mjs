@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { podcast } from '../../lib/podcast.js'
 import { subscribeFan } from '../../lib/newsletter-service.mjs'
 import { parseEpisodes } from '../../lib/public/podcast-feed.mjs'
 import { cleanSongCatalog } from '../../lib/public/song-catalog.mjs'
@@ -34,6 +36,12 @@ test('newsletter never executes provider scripts, reflects HTML or reports faile
   const result = await subscribeFan({ ...body, bands: ['unknown'] }, { fetchImpl: async () => { requests++ } })
   assert.equal(result.status, 400); assert.equal(requests, 0)
 })
+test('the podcast share picture is our own file, so it can’t disappear', () => {
+  const url = new URL(podcast.artworkUrl)
+  assert.equal(url.origin, 'https://echoplay.live')
+  assert.ok(existsSync(new URL(`../../public${url.pathname}`, import.meta.url)))
+})
+
 test('podcast episodes use the actual RSS enclosure when there is no link tag and decode literal entities safely', () => {
   const [episode] = parseEpisodes('<rss><item><title>Rock &amp; Talk</title><pubDate>invalid date</pubDate><description><![CDATA[<p>We&apos;re back &#x2014; let&#39;s talk.</p>]]></description><enclosure url="https://www.buzzsprout.com/2377760/episodes/12345-rock-talk.mp3" type="audio/mpeg" /></item></rss>')
   assert.equal(episode.buzzsproutId, '12345'); assert.equal(episode.slug, 'rock-talk')

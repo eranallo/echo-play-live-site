@@ -20,7 +20,7 @@ Each published show has its own page with a band photo, date, doors, start time,
 | RSVP on Facebook | The Facebook event link |
 | Get directions | The venue's name and address |
 
-Tickets come first and get the filled button. With no ticket or table link, the page tells people to check with the venue. When two bands share a bill, put the same links on both rows.
+Tickets come first and get the filled button. With no ticket or table link, the page gives the cover instead: "It's free to get in" or "It's $10 at the door." That comes from the `Cover:` line in the write-up's event details (`Cover: $10` or `Cover: No cover`). Without one, or with anything longer, it tells people to check with the venue. When two bands share a bill, put the same links on both rows.
 
 ## Write-ups and the full lineup
 
@@ -52,7 +52,7 @@ At 6 AM Central the next morning, a show's page becomes a thank-you page at the 
 
 **If a show is called off,** set its status to Cancelled before 6 AM the next day, or the page will thank people for coming. Marking a show Payout or Completed on the night switches the page right away.
 
-Only shows from January 9, 2027 on get one (`AFTER_SHOW_SINCE` in `lib/public/after-show.mjs`). Older show links say the show isn't on our calendar, as before.
+Only shows from January 1, 2027 on get one (`AFTER_SHOW_SINCE` in `lib/public/after-show.mjs`). Older show links say the show isn't on our calendar, as before.
 
 ## The calendar fans follow
 

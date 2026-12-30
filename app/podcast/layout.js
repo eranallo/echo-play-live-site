@@ -26,7 +26,7 @@ export const metadata = {
     images: [{ url: podcast.artworkUrl, alt: `${podcast.title} cover art` }],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary', // the cover is square
     images: [podcast.artworkUrl],
     title: `${podcast.title} | Echo Play Live`,
     description: podcast.description,
