@@ -28,7 +28,7 @@ The next-show card reads the existing approved public show service, skips cancel
 
 Generate print-ready 1200px PNG and scalable SVG codes with `node scripts/build-qr-codes.mjs`. They encode the stable owned page, not a current show or third-party redirect. Keep a white quiet zone and dark modules when printing. Codes do not depend on a separate QR subscription; the domain/site still needs normal maintenance. Machine decoding verifies the generated targets; a physical printed scan is a separate check.
 
-Public company social links use Evan's September 7 owner-supplied Facebook/LinkedIn addresses and the already verified Instagram profile. No social profile or third-party Linktree account is changed by this website release. Existing external Linktree URLs remain separate until their owner replaces them with these owned URLs.
+Public company social links use Evan's September 7 owner-supplied Facebook/LinkedIn addresses and the already verified Instagram profile. They live in `lib/public/company-social.mjs`, which feeds both `/hub` and the "Follow Echo Play Live" links in the site footer. No social profile or third-party Linktree account is changed by this website release. Existing external Linktree URLs remain separate until their owner replaces them with these owned URLs.
 
 New hub click/share analytics include public band/show identifiers only. Form values, email content and private source-system identifiers are not analytics parameters. Existing signup/inquiry providers and consent rules are retained.
 

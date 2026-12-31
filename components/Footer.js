@@ -2,6 +2,7 @@ import Link from 'next/link'
 import BrandLogo from '@/components/BrandLogo'
 import { BOOKING_EMAIL } from '@/lib/public/booking.mjs'
 import { publicBandPresentation } from '@/lib/public/bands-presentation'
+import { companySocial } from '@/lib/public/company-social.mjs'
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -17,6 +18,14 @@ export default function Footer() {
           </p>
           <span className="muted">Fort Worth, Texas · Est. 2023</span>
           <a className="footer-email" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
+          <h2 className="footer-social-title">Follow Echo Play Live</h2>
+          <ul className="footer-social">
+            {Object.entries(companySocial).map(([name, url]) => (
+              <li key={name}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Echo Play Live on ${name}`}>{name}</a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2>The bands</h2>
