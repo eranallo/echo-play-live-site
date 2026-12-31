@@ -27,12 +27,22 @@ test('real bookers are never flagged', () => {
     'Can you add you to our festival directory once we hire you? We list you on our site and our web design team needs a logo.',
     'How much do you charge?',
     'Our directory lists local bands. Are you free in June?',
-  ]) assert.equal(say(message), false, message)
+    'We are a digital marketing agency with an SEO team, looking for a band for a client night. We would list you on our site and in our directory.',
+    'Our web design and SEO company wants to talk about booking you. We can add you to our directory too.',
+  ]) for (const band of ['', 'Jambi']) assert.equal(say(message, { band }), false, message)
 })
 
 test('anyone who gave event details is never flagged, whatever the message says', () => {
-  for (const extra of [{ date: '2027-05-08' }, { band: 'Jambi' }, { attendance: '200' }, { budget: '$2,000' }, { production: 'House sound' }])
-    assert.equal(say(LISTING, extra), false, JSON.stringify(extra))
+  for (const extra of [{ date: '2027-05-08' }, { attendance: '200' }, { budget: '$2,000' }, { production: 'House sound' }])
+    for (const band of ['', 'Jambi']) assert.equal(say(LISTING, { ...extra, band }), false, JSON.stringify(extra))
+})
+
+// Dec 30 2026: a listing ad picked a band, which used to count as an event detail.
+test('picking a band does not hide an obvious ad, but it takes three signs', () => {
+  for (const message of [LISTING, REMINDER]) assert.equal(say(message, { band: 'Jambi' }), true, message)
+  const twoSigns = 'We are a web design agency and lead generation team. I noticed your website design is out of date.'
+  assert.equal(say(twoSigns), true)
+  assert.equal(say(twoSigns, { band: 'Jambi' }), false)
 })
 
 const base = {
@@ -62,6 +72,14 @@ test('an ad is saved with a note and not emailed', async () => {
   assert.equal(calls.saved[0].fldP52KTGs3oFRDVg, 'New', 'it stays in the normal list')
   assert.deepEqual(events, ['airtable_saved', 'ad_not_emailed'])
   assert.doesNotMatch(JSON.stringify(result), /\bad\b/i)
+})
+
+test('an ad that picked a band is held the same way, and keeps the band', async () => {
+  const { calls, fetchImpl } = upstream()
+  await sendInquiry({ ...body, band: 'Jambi' }, { ...base, bands: [{ name: 'Jambi', airtableId: 'rec00000000000001' }], fetchImpl })
+  assert.equal(calls.emails, 0)
+  assert.ok(calls.saved[0].fldPLQgS4DvSocTsX.startsWith(AD_NOTE))
+  assert.deepEqual(calls.saved[0].fldfAt0lCbgEe2C5g, ['rec00000000000001'])
 })
 
 test('an ad that cannot be saved is emailed, so nothing is lost', async () => {
