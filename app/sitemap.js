@@ -26,6 +26,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/contact`, priority: 0.8, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/booking/venues-festivals`, priority: 0.8, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/booking/private-corporate`, priority: 0.8, changeFrequency: 'monthly' },
+    { url: `${SITE_URL}/venue-services`, priority: 0.7, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/about`, priority: 0.6, changeFrequency: 'monthly' },
   ]
 
