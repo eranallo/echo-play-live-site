@@ -115,6 +115,10 @@ h1,h2,h3,h4 { font-family:var(--ff-display); font-weight:700; font-synthesis:non
 .footer-top a,.footer-top .muted,.footer-bottom { color:var(--stone); }
 .footer-top a:hover { color:var(--amber); }
 .footer-bottom { border-color:var(--slate); }
+.footer-top .footer-social-title { margin:18px 0 6px; }
+.footer-social { display:flex; flex-wrap:wrap; gap:0 18px; margin:0; padding:0; list-style:none; }
+.footer-social a { display:inline-flex; align-items:center; min-height:32px; margin:0; }
+.footer-social a:hover { text-decoration:underline; }
 .site-footer a:focus-visible { outline-color:var(--amber); }
 .kit-hero { background:var(--night); color:var(--warm-white); }
 .kit-hero .text-link,.kit-hero-copy>a:not(.button) { color:var(--amber); }
