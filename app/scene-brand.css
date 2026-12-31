@@ -35,7 +35,7 @@ h1,h2,h3,h4 { font-family:var(--ff-display); font-weight:700; font-synthesis:non
 .skip-link { background:var(--amber); color:var(--night); }
 .eyebrow,.scene-welcome p:not(.eyebrow),.scene-about p,.scene-booking-note p { color:var(--muted); }
 .scene-welcome h1 { font-size:38px; letter-spacing:-.025em; }
-.scene-welcome .eyebrow { font-size:10px; letter-spacing:.11em; }
+.scene-welcome .eyebrow { font-size:12px; letter-spacing:.11em; }
 .text-link { color:var(--slate); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--stone); }
 .text-link:hover { color:var(--night); text-decoration-color:var(--night); }
 .button,.booking-banner .button,.fan-signup-form>.button {

@@ -5,7 +5,7 @@ import HomeUpcomingShows, { HomeUpcomingShowsLoading } from '@/components/HomeUp
 import LatestRecap from '@/components/LatestRecap'
 import VenuesPlayed from '@/components/VenuesPlayed'
 import CoreValues from '@/components/CoreValues'
-import { LinkIcon, PlayIcon } from '@/components/Icons'
+import { LinkIcon, MusicIcon, PlayIcon } from '@/components/Icons'
 import { Page } from '@/components/SiteParts'
 import { bandsList } from '@/lib/bands'
 import { performances } from '@/lib/public/performances.mjs'
@@ -83,7 +83,7 @@ export default function HomePage() {
         <aside className="scene-sidebar" aria-label="Get involved">
           <section className="scene-panel scene-community">
             <div className="scene-section-bar"><h2>Get involved</h2></div>
-            <Link href="/requests"><span className="scene-action-icon" aria-hidden="true">♫</span><span><strong>Request a song</strong><small>Vote on what we learn next.</small></span><span aria-hidden="true">›</span></Link>
+            <Link href="/requests"><span className="scene-action-icon" aria-hidden="true"><MusicIcon /></span><span><strong>Request a song</strong><small>Vote on what we learn next.</small></span><span aria-hidden="true">›</span></Link>
             <Link href="/hub"><span className="scene-action-icon" aria-hidden="true"><LinkIcon /></span><span><strong>Links & QR codes</strong><small>Every band’s social pages in one place.</small></span><span aria-hidden="true">›</span></Link>
           </section>
         </aside>
@@ -94,7 +94,7 @@ export default function HomePage() {
             <div className="scene-live-grid">
               {Object.entries(performances).map(([slug, performance]) => <Link className="scene-live-card" href={`/bands/${slug}#watch`} key={slug}>
                 <div className="scene-live-image"><Image src={performance.poster} alt={`${performance.band} performing at Granada Theater`} fill sizes="(max-width: 360px) 90vw, (max-width: 650px) 45vw, (max-width: 900px) 32vw, 470px" style={{objectFit:'cover'}} /><span className="scene-play" aria-hidden="true"><PlayIcon /></span></div>
-                <div><h3>{performance.band} — “{performance.title}”</h3><p>{performance.venue}</p><span>Watch the full song →</span></div>
+                <div><h3>{performance.band}: “{performance.title}”</h3><p>{performance.venue}</p><span>Watch the full song →</span></div>
               </Link>)}
             </div>
           </section>

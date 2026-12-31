@@ -11,6 +11,10 @@ export function ExpandIcon() {
   return <svg {...shape} {...line}><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
 }
 
+export function MusicIcon() {
+  return <svg {...shape} {...line}><path d="M9 18V5.5L20 3v12.5" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="15.5" r="2.5" /></svg>
+}
+
 export function LinkIcon() {
   return <svg {...shape} {...line}><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" /></svg>
 }

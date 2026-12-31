@@ -113,6 +113,20 @@ function serviceOptions(fetchImpl, logger) {
   }
 }
 
+test('end times are read, and a wrong one is left off without hiding the show', async () => {
+  const record = clone(fixture.sourceRecords[0])
+  const start = Date.parse(record.fields[SHOW_FIELD_IDS.startTime])
+  const read = async (hours) => {
+    record.fields[SHOW_FIELD_IDS.endTime] = new Date(start + hours * 3_600_000).toISOString()
+    const fake = makeFixtureFetch({ sourcePages: [[record]], firstOffset: null })
+    const result = await getPublicShows(serviceOptions(fake.fetchImpl, makeLogger().logger))
+    assert.equal(result.shows.length, 1)
+    return result.shows[0].endTime
+  }
+  assert.equal(await read(3), new Date(start + 3 * 3_600_000).toISOString())
+  for (const hours of [-2, 0, 27]) assert.equal(await read(hours), undefined, `${hours} hours`)
+})
+
 test('public venue facts and valid door times survive while private fields and withdrawn shows do not', async () => {
   const record = clone(fixture.sourceRecords[0])
   record.fields[SHOW_FIELD_IDS.doorsTime] = '2026-08-29T23:00:00.000Z'

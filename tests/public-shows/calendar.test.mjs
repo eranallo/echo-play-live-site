@@ -40,6 +40,12 @@ test('calendar keeps the exact instant across the Central daylight-saving bounda
   assert.doesNotMatch(calendar, /DTEND:/)
 })
 
+test('a show with an end time blocks out the right hours, and only with a real start', () => {
+  const endTime = '2026-11-02T06:00:00.000Z'
+  assert.match(showCalendar({ ...show, endTime }, now), /DTSTART:20261102T030000Z\r\nDTEND:20261102T060000Z\r\n/)
+  assert.doesNotMatch(showCalendar({ ...show, startTime: null, endTime }, now), /DTEND/)
+})
+
 test('unknown start time creates an explicit date reminder without inventing midnight', () => {
   const calendar = showCalendar({ ...show, startTime: null }, now)
   assert.match(calendar, /DTSTART;VALUE=DATE:20261101/)
