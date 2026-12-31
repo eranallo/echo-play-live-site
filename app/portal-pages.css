@@ -7,7 +7,7 @@
 .portal-sidebar { display:grid; gap:20px; }
 .portal-page>.page-intro { padding-block:25px; }
 .portal-page .page-intro h1 { font-size:38px; line-height:1.12; letter-spacing:-.025em; margin-top:6px; }
-.portal-page .page-intro .eyebrow { margin-bottom:0; font-size:10px; }
+.portal-page .page-intro .eyebrow { margin-bottom:0; font-size:12px; }
 .portal-page .intro-copy { font-size:14px; line-height:1.65; margin-top:10px; max-width:750px; }
 
 .portal-box { background:#fcfaf6; border:1px solid var(--line); }
@@ -41,7 +41,7 @@
 .portal-main>.section-bottom>.section-title:first-child {
   font:700 12px/1.5 var(--ff-label); text-transform:uppercase; letter-spacing:.05em; color:var(--warm-white);
 }
-.portal-module-heading>span { font-size:11px; color:var(--stone); }
+.portal-module-heading>span { font-size:12px; color:var(--stone); }
 .portal-main .section-heading-row { gap:10px; align-items:center; }
 .portal-main .section-heading-row .eyebrow { display:none; }
 .portal-main .section-heading-row :is(.text-link,.inline-links a) { color:var(--amber); font-size:12px; }
@@ -56,7 +56,7 @@
 .portal-band-art { height:188px; position:relative; overflow:hidden; background:var(--night); }
 .portal-band-art img { transition:transform 400ms var(--scene-ease); }
 .portal-band-copy { padding:15px; }
-.portal-main .portal-roster-card .eyebrow { color:var(--muted); font-size:10px; margin:0 0 7px; }
+.portal-main .portal-roster-card .eyebrow { color:var(--muted); font-size:12px; margin:0 0 7px; }
 .portal-main .portal-roster-card h2 { font-size:25px; line-height:1.12; color:var(--night); }
 .portal-main .portal-roster-card p:not(.eyebrow) { color:var(--muted); font-size:14px; margin:9px 0 13px; }
 .portal-main .portal-roster-card .text-link { color:var(--slate); font-size:12px; }
@@ -80,7 +80,7 @@
 .portal-main .band-detail-hero h1 { font-size:37px; }
 .portal-main .band-detail-hero p:not(.eyebrow) { font-size:15px; margin-block:10px 18px; }
 .portal-main .band-subnav>.shell { width:100%; flex-wrap:wrap; overflow:visible; }
-.portal-main .band-subnav a { padding:10px 12px; font-size:11px; flex:1 0 auto; border-bottom:1px solid var(--line); justify-content:center; }
+.portal-main .band-subnav a { padding:10px 9px; font-size:12px; flex:1 0 auto; border-bottom:1px solid var(--line); justify-content:center; }
 .portal-main .band-description { display:block; }
 .portal-main .band-description>div:first-child:not(.text-body),.portal-main .band-description>h2:first-child { margin-bottom:15px; }
 .portal-main .band-description h2 { font-size:25px; line-height:1.2; }
@@ -137,7 +137,7 @@
 .portal-main .press-kit-card { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
 .portal-main .press-kit-image { width:100%; min-width:0; aspect-ratio:auto; height:210px; min-height:0; border-radius:0; }
 .portal-main .press-kit-copy { display:flex; flex-direction:column; align-items:flex-start; padding:18px; }
-.portal-main .press-kit-copy .eyebrow { margin:0 0 8px; font-size:10px; line-height:1.5; }
+.portal-main .press-kit-copy .eyebrow { margin:0 0 8px; font-size:12px; line-height:1.5; }
 .portal-main .press-kit-copy h2 { margin:0 0 10px; font-size:26px; line-height:1.2; }
 .portal-main .press-kit-copy>p:not(.eyebrow) { margin:0 0 18px; font-size:14px; line-height:1.6; }
 .portal-main .press-kit-copy .kit-actions { margin-top:auto; gap:12px; }
@@ -315,7 +315,7 @@
 .band-facts { list-style:none; margin:18px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
 .band-facts li { border:1px solid var(--line); padding:10px 14px; min-width:120px; }
 .band-facts strong { display:block; font-size:22px; font-weight:700; line-height:1.1; color:var(--ink); }
-.band-facts span { display:block; margin-top:4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.band-facts span { display:block; margin-top:4px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .booking-includes { margin:18px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
 .booking-includes li { border:1px solid var(--line); padding:16px; }
 .booking-includes h3 { font-size:17px; margin-bottom:6px; }

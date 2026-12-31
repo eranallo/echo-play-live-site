@@ -50,7 +50,7 @@ async function NextShow({ hub }) {
         showId={show.id}
       >
         <div>
-          <span className="hub-kicker">{today ? 'Today' : 'Next show'} · {date}</span>
+          <span className="hub-kicker">{today ? `Today · ${date}` : date}</span>
           <h2>{show.venue.name}</h2>
           <p>
             {hub.slug === 'hub'

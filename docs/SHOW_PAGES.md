@@ -60,6 +60,7 @@ Only shows from January 1, 2027 on get one (`AFTER_SHOW_SINCE` in `lib/public/af
 - They read the same list as the Shows page, so an unpublished show can't appear. Unpublish a show and it drops off.
 - Canceled shows stay on with "Canceled:" in front.
 - Phones check for changes on their own schedule, from every few hours to about a day.
+- Each entry ends at the show's End Time in Airtable. If two bands share a night, the later one counts. With no End Time, or one that can't be right, the entry only has a start.
 - If Airtable is down, the calendar returns an error instead of an empty list, so nobody's dates disappear.
 
 ## Photos

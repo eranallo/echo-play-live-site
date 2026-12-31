@@ -49,8 +49,8 @@ const NIGHT = '2027-03-05'
 const night = (n, slug, extra) => show(n, NIGHT, [slug], { fld9afSkMjIVGmoOv: 'sample-shared-night', fldzBwLiifwQHk7Xn: '2027-03-06T02:30:00.000Z', fldXYjjv1978gheNB: 'https://tickets.invalid/night', fldQ72mYkF19S6bhl: writeUp, ...extra })
 const tables = {
   tblSFV8wY62hD7kCW: () => [
-    night(4, 'elite'),
-    night(5, 'jambi'),
+    night(4, 'elite', { fldA4Ss3CMv81BVkw: '2027-03-06T04:00:00.000Z' }),
+    night(5, 'jambi', { fldA4Ss3CMv81BVkw: '2027-03-06T05:30:00.000Z' }),
     show(6, NIGHT, ['so-long-goodnight'], { fld0heDE2MEcp9FF1: 'Cancelled' }),
     show(1, day(30), ['elite'], { fldQ72mYkF19S6bhl: writeUp, fldXYjjv1978gheNB: 'https://tickets.invalid/one' }),
     show(2, day(40), ['jambi']),

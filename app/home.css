@@ -6,7 +6,7 @@
 .home-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#11191df2 0%,#11191dcc 38%,#11191d40 72%,#11191d1a 100%),linear-gradient(transparent 55%,#11191dcc); pointer-events:none; }
 .home-hero-copy { position:relative; z-index:1; width:min(1200px,calc(100% - 96px)); margin-inline:auto; padding:56px 0 44px; }
 .home-hero-copy>* { max-width:620px; }
-.home-hero .eyebrow { color:var(--amber); font-size:11px; letter-spacing:.11em; }
+.home-hero .eyebrow { color:var(--amber); font-size:12px; letter-spacing:.11em; }
 .home-hero h1 { color:var(--warm-white); font-size:46px; line-height:1.06; letter-spacing:-.03em; margin:10px 0 14px; }
 .home-hero p:not(.eyebrow) { color:var(--warm-white); font-size:16px; line-height:1.6; opacity:.92; }
 .home-hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
@@ -28,7 +28,7 @@
 .home-show-list .show-info p { font-size:12px; }
 .home-show-list .show-date { padding-right:12px; }
 .home-show-list .show-date strong { font-size:26px; }
-.home-show-list .show-purchase-actions .button { font-size:11px; padding:9px; min-height:36px; }
+.home-show-list .show-purchase-actions .button { font-size:12px; padding:9px; min-height:36px; }
 .home-path-foot { display:flex; align-items:center; gap:8px; padding:14px 18px; margin-top:auto; border-top:1px solid var(--line); font-size:13px; font-weight:700; color:var(--slate); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--stone); }
 .home-path-foot:hover { background:var(--surface); }
 .home-includes { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:0; border-top:1px solid var(--line); }

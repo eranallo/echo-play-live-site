@@ -53,7 +53,7 @@ async function checkDuring({ open, shows }, when) {
   assert.ok(page.includes('Playing today') && page.includes('Buy Tickets'), `${when}: still the show page`)
   assert.ok(!page.includes('Thank you, Dallas.'), when)
   assert.ok((await open('/jambi')).includes('/upload?band=jambi&amp;date=2027-03-05'), `${when}: the QR page sends photos to tonight`)
-  await open(`${NIGHT}/calendar`)
+  assert.match(await open(`${NIGHT}/calendar`), /DTEND:20270306T053000Z/, `${when}: the calendar entry ends with the last band`)
   console.log(`PASS ${when}`)
 }
 
