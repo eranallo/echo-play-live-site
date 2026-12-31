@@ -40,6 +40,10 @@ export default async function BuyerPage({ params }) {
       <div className="kit-planning-grid">{page.steps.map(([title, body], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
       <p className="form-note">We confirm availability, pricing and production for each event. Sending an inquiry doesn’t lock in the date.</p>
     </section>
+    {page.servicesNote && <section className="shell section-bottom">
+      <h2 className="section-title">{page.servicesNote.title}</h2>
+      <p>{page.servicesNote.body} <Link className="text-link" href="/venue-services">Services for venues</Link></p>
+    </section>}
     <VenuesPlayed />
     <FanReviews />
     <section className="shell section-bottom buyer-close"><h2 className="section-title">Want to see us first?</h2><p>Come out to a show, or watch us play on the band pages.</p><div className="button-row"><Link className="button" href="/shows">Find a show</Link><Link className="text-link" href="/contact">Book a band</Link></div></section>

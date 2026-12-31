@@ -42,6 +42,7 @@ export default function Footer() {
           <Link href="/press">Band kits</Link>
           <Link href="/booking/venues-festivals">Venues & festivals</Link>
           <Link href="/booking/private-corporate">Private & corporate events</Link>
+          <Link href="/venue-services">Services for venues</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </div>

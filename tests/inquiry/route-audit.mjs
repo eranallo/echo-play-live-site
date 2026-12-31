@@ -17,6 +17,7 @@ for (const path of [
   '/podcast',
   '/musicians',
   '/merch',
+  '/venue-services',
   '/privacy',
   '/terms',
   '/thank-you',
