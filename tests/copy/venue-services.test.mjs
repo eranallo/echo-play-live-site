@@ -39,3 +39,8 @@ test('venues can find the page', () => {
 })
 
 test('the copy has no em-dashes', () => assert.doesNotMatch(everything, /—/))
+
+test('the form doesn’t offer results as something we provide', () => {
+  // Evan, Dec 31 2026: too vague, and the page says we can't promise results.
+  assert.deepEqual(venue.HELP_OPTIONS, ['Flyers', 'Ticket pages', 'Facebook events', 'Show sheets'])
+})

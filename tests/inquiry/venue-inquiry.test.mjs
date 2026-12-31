@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { sendInquiry, validateVenueInquiry } from '../../lib/inquiry-service.mjs'
 
-const venue = { form: 'venue-services', venue: 'Fixture Hall', name: 'Fixture Owner', email: 'owner@example.com', showsAMonth: '5 to 8', help: ['Results', 'Flyers'], requestId: 'a03e22d1-43a0-4ac5-8cc8-2b405aa6d801' }
+const venue = { form: 'venue-services', venue: 'Fixture Hall', name: 'Fixture Owner', email: 'owner@example.com', showsAMonth: '5 to 8', help: ['Show sheets', 'Flyers'], requestId: 'a03e22d1-43a0-4ac5-8cc8-2b405aa6d801' }
 const options = { reserve: async () => {}, apiKey: 'fixture-key', from: 'Echo Play Live website <bookings@notify.echoplay.live>', airtableToken: 'fixture-token', now: () => new Date('2026-12-31T18:00:00Z') }
 
 function upstream({ airtableOk = true } = {}) {
@@ -27,7 +27,7 @@ test('a venue message reaches Evan as a venue inquiry, not a booking', async () 
   assert.deepEqual(email.to, ['eranallo@echoplay.live'])
   assert.equal(email.reply_to, venue.email)
   assert.match(email.subject, /^Venue services inquiry · Fixture Hall · EPL-/)
-  assert.match(email.text, /Shows a month: 5 to 8\nWhat would help most: Flyers, Results/)
+  assert.match(email.text, /Shows a month: 5 to 8\nWhat would help most: Flyers, Show sheets/)
   assert.match(email.text, /echoplay\.live\/venue-services/)
   assert.doesNotMatch(email.text + email.html, /booking inquiry|Preferred date|Help me choose/i)
 })
@@ -44,7 +44,7 @@ test('a venue message is saved to Airtable and says it is not a band booking', a
     // doesn't have makes it turn the whole save away.
     fldDlsMWt6W4hpm4C: 'EPL Booking',
     fldmPcrvKjKFuROK8: 'Other',
-    fldT6cKOeH09CFeSK: 'Venue services inquiry, not a band booking\nShows a month: 5 to 8\nWhat would help most: Flyers, Results',
+    fldT6cKOeH09CFeSK: 'Venue services inquiry, not a band booking\nShows a month: 5 to 8\nWhat would help most: Flyers, Show sheets',
     fldPLQgS4DvSocTsX: `Website reference: ${result.body.reference}\nForm: Venue services page`,
     fld1DMPl1hnSQCZms: 'Venue/Bar',
     fldJEEtJupuup4FXx: 'Fixture Hall',
